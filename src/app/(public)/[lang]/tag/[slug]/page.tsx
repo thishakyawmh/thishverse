@@ -1,0 +1,91 @@
+import { notFound } from "next/navigation"
+import { PostCard } from "@/components/post-card"
+import { createClient } from "@/lib/supabase/server"
+import type { Metadata } from "next"
+
+interface TagPageProps {
+    params: Promise<{ slug: string }>
+}
+
+async function getTag(slug: string) {
+    const supabase = await createClient()
+    const { data } = await supabase
+        .from("tags")
+        .select("*")
+        .eq("slug", slug)
+        .single()
+
+    return data
+}
+
+async function getPostsByTag(tagId: string) {
+    const supabase = await createClient()
+
+    const { data } = await supabase
+        .from("post_tags")
+        .select(`
+      post:posts!inner(
+        *,
+        author:profiles!posts_author_id_fkey(id, full_name, avatar_url),
+        categories:post_categories(category:categories(*))
+      )
+    `)
+        .eq("tag_id", tagId)
+        .eq("post.status", "published")
+        .order("post(published_at)", { ascending: false })
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return (data || []).map((item: any) => ({
+        ...item.post,
+        author: item.post.author,
+        categories: item.post.categories?.map((pc: { category: unknown }) => pc.category) || [],
+    }))
+}
+
+export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
+    const { slug } = await params
+    const tag = await getTag(slug)
+
+    if (!tag) {
+        return { title: "Tag Not Found" }
+    }
+
+    return {
+        title: `Posts tagged "${tag.name}"`,
+        description: `Browse all articles tagged with ${tag.name}`,
+    }
+}
+
+export default async function TagPage({ params }: TagPageProps) {
+    const { slug } = await params
+    const tag = await getTag(slug)
+
+    if (!tag) {
+        notFound()
+    }
+
+    const posts = await getPostsByTag(tag.id)
+
+    return (
+        <div className="container mx-auto px-6 md:px-8 py-8 sm:py-12">
+            <div className="mb-10">
+                <p className="text-muted-foreground mb-2">Posts tagged</p>
+                <h1 className="text-3xl md:text-4xl font-bold">#{tag.name}</h1>
+            </div>
+
+            {posts.length > 0 ? (
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {posts.map((post) => (
+                        <PostCard key={post.id} post={post} />
+                    ))}
+                </div>
+            ) : (
+                <div className="text-center py-12">
+                    <p className="text-muted-foreground text-lg">
+                        No articles with this tag yet.
+                    </p>
+                </div>
+            )}
+        </div>
+    )
+}
