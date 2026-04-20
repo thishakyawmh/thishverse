@@ -1,0 +1,92 @@
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+    title: "Privacy Policy",
+    description: "ThishVerse Privacy Policy - How we collect, use, and protect your information.",
+}
+
+export default function PrivacyPage() {
+    return (
+        <div className="container mx-auto px-6 md:px-8 py-12">
+            <div className="max-w-3xl mx-auto prose dark:prose-invert">
+                <h1>Privacy Policy</h1>
+                <p className="lead">
+                    Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                </p>
+
+                <h2>Introduction</h2>
+                <p>
+                    At ThishVerse, we respect your privacy and are committed to protecting your personal data.
+                    This privacy policy explains how we collect, use, and safeguard your information when you
+                    visit our website.
+                </p>
+
+                <h2>Information We Collect</h2>
+                <h3>Information you provide</h3>
+                <ul>
+                    <li><strong>Account Information:</strong> When you sign in with Google, we receive your name, email address, and profile picture.</li>
+                    <li><strong>Comments:</strong> When you leave a comment, we store the content along with your user information.</li>
+                    <li><strong>Contact Form:</strong> If you contact us, we collect your name, email, and message content.</li>
+                </ul>
+
+                <h3>Information collected automatically</h3>
+                <ul>
+                    <li><strong>Usage Data:</strong> We track page views using anonymous visitor IDs stored in your browser&apos;s local storage.</li>
+                    <li><strong>Cookies:</strong> We use essential cookies for authentication and session management.</li>
+                </ul>
+
+                <h2>How We Use Your Information</h2>
+                <p>We use the information we collect to:</p>
+                <ul>
+                    <li>Provide and maintain our service</li>
+                    <li>Allow you to interact with content (likes, comments)</li>
+                    <li>Analyze usage patterns to improve our content</li>
+                    <li>Respond to your inquiries</li>
+                    <li>Send you updates (only if you opt in)</li>
+                </ul>
+
+                <h2>Data Security</h2>
+                <p>
+                    We implement appropriate security measures to protect your personal information.
+                    Your data is stored securely using industry-standard encryption and access controls.
+                </p>
+
+                <h2>Third-Party Services</h2>
+                <p>We use the following third-party services:</p>
+                <ul>
+                    <li><strong>Google OAuth:</strong> For authentication</li>
+                    <li><strong>Supabase:</strong> For database and authentication services</li>
+                    <li><strong>Google AdSense:</strong> For displaying advertisements (when enabled)</li>
+                </ul>
+
+                <h2>Your Rights</h2>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access your personal data</li>
+                    <li>Request correction of your data</li>
+                    <li>Request deletion of your data</li>
+                    <li>Object to processing of your data</li>
+                    <li>Withdraw consent at any time</li>
+                </ul>
+
+                <h2>Children&apos;s Privacy</h2>
+                <p>
+                    Our service is not directed to anyone under the age of 13. We do not knowingly
+                    collect personal information from children under 13.
+                </p>
+
+                <h2>Changes to This Policy</h2>
+                <p>
+                    We may update this privacy policy from time to time. We will notify you of any
+                    changes by posting the new policy on this page and updating the &quot;Last updated&quot; date.
+                </p>
+
+                <h2>Contact Us</h2>
+                <p>
+                    If you have questions about this privacy policy, please contact us at{" "}
+                    <a href="mailto:privacy@thishverse.com">privacy@thishverse.com</a>.
+                </p>
+            </div>
+        </div>
+    )
+}
