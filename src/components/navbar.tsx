@@ -69,13 +69,13 @@ export function Navbar() {
                     <div className="flex-1 flex justify-start">
                         <Link href={`/${lang}`} className="flex items-center gap-3 group">
                             <div className="relative h-10 w-10 transition-all duration-300 group-hover:scale-110">
-                                <Image 
-                                    src="/images/logo.png" 
-                                    alt="ThishVerse Logo" 
-                                    fill 
+                                <Image
+                                    src="/images/logo.png"
+                                    alt="ThishVerse Logo"
+                                    fill
                                     sizes="40px"
                                     className="object-contain drop-shadow-sm group-hover:drop-shadow-md"
-                                    priority
+                                    loading="eager"
                                 />
                             </div>
                             <div className="flex flex-col text-left">
@@ -126,7 +126,7 @@ export function Navbar() {
                                             <span className="text-lg">🌍</span>
                                             <span className="font-bold text-sm">Global Edition</span>
                                         </div>
-                                        <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">English • International updates</span>
+                                        <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">Read in English</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild className={`flex flex-col items-start gap-1 p-3 mt-1 rounded-xl cursor-pointer ${lang === 'si' ? 'bg-primary/5 border-primary/10' : ''}`}>
@@ -135,7 +135,7 @@ export function Navbar() {
                                             <span className="text-lg">🇱🇰</span>
                                             <span className="font-bold text-sm">Sri Lankan Edition</span>
                                         </div>
-                                        <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">සිංහල • Local updates & guides</span>
+                                        <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">සිංහලෙන් කියවන්න</span>
                                     </Link>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
@@ -154,9 +154,9 @@ export function Navbar() {
                         <ThemeToggle />
 
                         {/* Auth */}
-                        {loading ? (
+                        {loading && !profile ? (
                             <div className="h-9 w-9 rounded-full bg-muted animate-pulse" />
-                        ) : user ? (
+                        ) : (user || profile) ? (
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <Button
@@ -289,7 +289,7 @@ export function Navbar() {
                 {/* Search Bar Mobile */}
                 {searchOpen && (
                     <div className="pb-4 animate-in slide-in-from-top-2 duration-200">
-                        <form action="/posts" method="get" className="relative group">
+                        <form action={`/${lang}/posts`} method="get" className="relative group">
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             <Input
                                 name="search"

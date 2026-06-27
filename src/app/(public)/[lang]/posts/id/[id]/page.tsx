@@ -2,11 +2,11 @@ import { createClient } from "@/lib/supabase/server"
 import { redirect, notFound } from "next/navigation"
 
 interface PostByIdPageProps {
-    params: Promise<{ id: string }>
+    params: Promise<{ id: string; lang: string }>
 }
 
 export default async function PostByIdPage({ params }: PostByIdPageProps) {
-    const { id } = await params
+    const { id, lang } = await params
     const supabase = await createClient()
 
     // Look up the post by its unique ID
@@ -22,5 +22,5 @@ export default async function PostByIdPage({ params }: PostByIdPageProps) {
     }
 
     // Redirect to the canonical slug-based URL
-    redirect(`/posts/${post.slug}`)
+    redirect(`/${lang}/posts/${post.slug}`)
 }

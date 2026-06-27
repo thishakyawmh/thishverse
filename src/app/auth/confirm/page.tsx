@@ -16,6 +16,24 @@ export default function ConfirmPage() {
         // Uses the singleton client — same instance as auth-provider
         const supabase = createClient()
 
+        const searchParams = new URLSearchParams(window.location.search)
+        const code = searchParams.get('code')
+        const next = searchParams.get('next') ?? '/en'
+
+        if (code) {
+            supabase.auth.exchangeCodeForSession(code)
+                .then(({ data, error }) => {
+                    if (!error && data.session) {
+                        console.log("✅ Client-side exchange successful:", data.session.user.email)
+                        router.replace(next)
+                    } else {
+                        console.error("❌ Client-side exchange failed:", error?.message)
+                        router.replace(`/auth/error?error=${encodeURIComponent(error?.message || 'Exchange failed')}`)
+                    }
+                })
+            return
+        }
+
         // Check immediately for an existing session (implicit flow populates it from the URL hash)
         supabase.auth.getSession().then(({ data: { session } }) => {
             if (session) {

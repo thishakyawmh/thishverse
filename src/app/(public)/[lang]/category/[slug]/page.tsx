@@ -2,9 +2,10 @@ import { notFound } from "next/navigation"
 import { PostCard } from "@/components/post-card"
 import { createClient } from "@/lib/supabase/server"
 import type { Metadata } from "next"
+export const revalidate = 3600 // Revalidate at most once per hour
 
 interface CategoryPageProps {
-    params: Promise<{ slug: string }>
+    params: Promise<{ slug: string; lang: string }>
 }
 
 async function getCategory(slug: string) {
@@ -18,7 +19,7 @@ async function getCategory(slug: string) {
     return data
 }
 
-async function getPostsByCategory(categoryId: string) {
+async function getPostsByCategory(categoryId: string, lang: string) {
     const supabase = await createClient()
 
     const { data } = await supabase
@@ -32,6 +33,7 @@ async function getPostsByCategory(categoryId: string) {
     `)
         .eq("category_id", categoryId)
         .eq("post.status", "published")
+        .eq("post.language", lang)
         .order("post(published_at)", { ascending: false })
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -57,14 +59,14 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
-    const { slug } = await params
+    const { slug, lang } = await params
     const category = await getCategory(slug)
 
     if (!category) {
         notFound()
     }
 
-    const posts = await getPostsByCategory(category.id)
+    const posts = await getPostsByCategory(category.id, lang)
 
     return (
         <div className="container mx-auto px-6 md:px-8 py-12">
@@ -78,7 +80,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             {posts.length > 0 ? (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {posts.map((post) => (
-                        <PostCard key={post.id} post={post} />
+                        <PostCard key={post.id} post={post} lang={lang} />
                     ))}
                 </div>
             ) : (

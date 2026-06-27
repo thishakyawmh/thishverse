@@ -28,6 +28,7 @@ interface CommentWithRelations {
         id: string
         title: string
         slug: string
+        language: string
     } | null
 }
 
@@ -47,7 +48,7 @@ export default function AdminCommentsPage() {
         status,
         created_at,
         user:profiles!comments_user_id_fkey(id, full_name, avatar_url, email),
-        post:posts!comments_post_id_fkey(id, title, slug)
+        post:posts!comments_post_id_fkey(id, title, slug, language)
       `)
             .order("created_at", { ascending: false })
 
@@ -244,7 +245,7 @@ export default function AdminCommentsPage() {
                                                 {comment.post && (
                                                     <div className="pt-2 border-t">
                                                         <Link
-                                                            href={`/posts/${comment.post.slug}`}
+                                                            href={`/${comment.post.language || "en"}/posts/${comment.post.slug}`}
                                                             target="_blank"
                                                             className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
                                                         >

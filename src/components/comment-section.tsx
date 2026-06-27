@@ -114,7 +114,7 @@ export function CommentSection({ postId, initialComments }: CommentSectionProps)
                             <p className="text-muted-foreground mb-3">
                                 Sign in to join the conversation
                             </p>
-                            <Button onClick={signInWithGoogle}>
+                            <Button type="button" onClick={signInWithGoogle}>
                                 Continue with Google
                             </Button>
                         </div>

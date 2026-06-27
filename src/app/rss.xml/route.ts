@@ -14,6 +14,7 @@ export async function GET() {
       slug,
       excerpt,
       published_at,
+      language,
       author:profiles!posts_author_id_fkey(full_name)
     `)
     .eq("status", "published")
@@ -25,12 +26,14 @@ export async function GET() {
       const pubDate = post.published_at ? new Date(post.published_at).toUTCString() : new Date().toUTCString()
       const authorData = post.author as unknown as { full_name: string } | null
       const author = authorData?.full_name || siteName
+      const postLang = post.language || "en"
+      const postLink = `${baseUrl}/${postLang}/posts/${post.slug}`
 
       return `
     <item>
       <title><![CDATA[${post.title}]]></title>
-      <link>${baseUrl}/posts/${post.slug}</link>
-      <guid isPermaLink="true">${baseUrl}/posts/${post.slug}</guid>
+      <link>${postLink}</link>
+      <guid isPermaLink="true">${postLink}</guid>
       <description><![CDATA[${post.excerpt || ""}]]></description>
       <pubDate>${pubDate}</pubDate>
       <author>${author}</author>

@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Get all published posts
     const { data: posts } = await supabase
         .from("posts")
-        .select("slug, updated_at")
+        .select("slug, language, updated_at")
         .eq("status", "published")
         .order("published_at", { ascending: false })
 
@@ -22,39 +22,45 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .from("tags")
         .select("slug")
 
-    // Static pages
-    const staticPages = [
-        { url: baseUrl, lastModified: new Date(), changeFrequency: "daily" as const, priority: 1 },
-        { url: `${baseUrl}/posts`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.9 },
-        { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-        { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-        { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
-        { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
-    ]
+    const langs = ["en", "si"]
 
-    // Post pages
+    // Static pages in both languages
+    const staticPages = langs.flatMap((lang) => [
+        { url: `${baseUrl}/${lang}`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 1 },
+        { url: `${baseUrl}/${lang}/posts`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.9 },
+        { url: `${baseUrl}/${lang}/about`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
+        { url: `${baseUrl}/${lang}/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
+        { url: `${baseUrl}/${lang}/privacy`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
+        { url: `${baseUrl}/${lang}/terms`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
+    ])
+
+    // Post pages with correct post language prefix
     const postPages = (posts || []).map((post) => ({
-        url: `${baseUrl}/posts/${post.slug}`,
+        url: `${baseUrl}/${post.language || "en"}/posts/${post.slug}`,
         lastModified: new Date(post.updated_at),
         changeFrequency: "weekly" as const,
         priority: 0.8,
     }))
 
-    // Category pages
-    const categoryPages = (categories || []).map((category) => ({
-        url: `${baseUrl}/category/${category.slug}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.6,
-    }))
+    // Category pages in both languages
+    const categoryPages = (categories || []).flatMap((category) =>
+        langs.map((lang) => ({
+            url: `${baseUrl}/${lang}/category/${category.slug}`,
+            lastModified: new Date(),
+            changeFrequency: "weekly" as const,
+            priority: 0.6,
+        }))
+    )
 
-    // Tag pages
-    const tagPages = (tags || []).map((tag) => ({
-        url: `${baseUrl}/tag/${tag.slug}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.5,
-    }))
+    // Tag pages in both languages
+    const tagPages = (tags || []).flatMap((tag) =>
+        langs.map((lang) => ({
+            url: `${baseUrl}/${lang}/tag/${tag.slug}`,
+            lastModified: new Date(),
+            changeFrequency: "weekly" as const,
+            priority: 0.5,
+        }))
+    )
 
     return [...staticPages, ...postPages, ...categoryPages, ...tagPages]
 }

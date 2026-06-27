@@ -11,13 +11,13 @@ export const LANGUAGE_CONFIG: Record<Language, {
         name: "English",
         flag: "🌍",
         label: "Global Edition",
-        description: "Technology stories, tutorials & insights for the global community",
+        description: "Read in English",
     },
     si: {
         name: "Sri Lankan",
         flag: "🇱🇰",
         label: "Sri Lankan Edition",
-        description: "Tech tutorials, local industry updates & guides for the Sri Lankan community",
+        description: "සිංහලෙන් කියවන්න",
     },
 }
 
