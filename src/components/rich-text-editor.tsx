@@ -68,8 +68,8 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
                     levels: [1, 2, 3],
                 },
             }),
-            Underline.extend({ name: 'customUnderline' }),
-            Link.extend({ name: 'customLink' }).configure({
+            Underline,
+            Link.configure({
                 openOnClick: false,
                 HTMLAttributes: {
                     class: "text-primary underline",

@@ -2,9 +2,10 @@ import { notFound } from "next/navigation"
 import { PostCard } from "@/components/post-card"
 import { createClient } from "@/lib/supabase/server"
 import type { Metadata } from "next"
+export const revalidate = 3600 // Revalidate at most once per hour
 
 interface TagPageProps {
-    params: Promise<{ slug: string }>
+    params: Promise<{ slug: string; lang: string }>
 }
 
 async function getTag(slug: string) {
@@ -18,7 +19,7 @@ async function getTag(slug: string) {
     return data
 }
 
-async function getPostsByTag(tagId: string) {
+async function getPostsByTag(tagId: string, lang: string) {
     const supabase = await createClient()
 
     const { data } = await supabase
@@ -32,6 +33,7 @@ async function getPostsByTag(tagId: string) {
     `)
         .eq("tag_id", tagId)
         .eq("post.status", "published")
+        .eq("post.language", lang)
         .order("post(published_at)", { ascending: false })
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -57,14 +59,14 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
 }
 
 export default async function TagPage({ params }: TagPageProps) {
-    const { slug } = await params
+    const { slug, lang } = await params
     const tag = await getTag(slug)
 
     if (!tag) {
         notFound()
     }
 
-    const posts = await getPostsByTag(tag.id)
+    const posts = await getPostsByTag(tag.id, lang)
 
     return (
         <div className="container mx-auto px-6 md:px-8 py-8 sm:py-12">
@@ -76,7 +78,7 @@ export default async function TagPage({ params }: TagPageProps) {
             {posts.length > 0 ? (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {posts.map((post) => (
-                        <PostCard key={post.id} post={post} />
+                        <PostCard key={post.id} post={post} lang={lang} />
                     ))}
                 </div>
             ) : (

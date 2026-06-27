@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server"
 import { getLanguageConfig, type Language } from "@/lib/language"
 import { ArrowRight, Sparkles, TrendingUp, Zap, BookOpen, Globe } from "lucide-react"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 3600 // Revalidate at most once per hour
 
 async function getFeaturedPosts(lang: Language) {
     const supabase = await createClient()
@@ -84,7 +84,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[120px] -z-1" />
                 
                 <div className="container mx-auto px-6 md:px-8 relative z-10 py-12 sm:py-20">
-                    <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-center">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-16 items-center">
                         {/* Hero Content - Left Aligned */}
                         <div className="text-left order-2 lg:order-1">
                             <Badge className="mb-6 px-5 py-2 rounded-full bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 transition-all text-xs sm:text-sm backdrop-blur-md shadow-lg shadow-primary/5 w-fit">
@@ -104,7 +104,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
                             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter mb-4 uppercase flex flex-col items-start gap-1 sm:gap-2 wrap-break-word" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
                                 <span className="opacity-90 leading-none">Welcome to</span>
-                                <span className="gradient-text text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-none py-2 drop-shadow-xl">
+                                <span className="gradient-text text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-none py-2 drop-shadow-xl whitespace-nowrap">
                                     ThishVerse
                                 </span>
                             </h1>
@@ -137,7 +137,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[80%] bg-primary/20 blur-[100px] -z-1 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[80%] bg-purple-500/10 blur-[120px] -z-1" />
                                 
-                                <div className="relative w-full h-full overflow-hidden flex justify-center lg:justify-end [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]">
+                                <div className="relative w-full h-full overflow-hidden flex justify-center lg:justify-end mask-[linear-gradient(to_bottom,black_85%,transparent_100%)]">
                                     <Image
                                         src="/images/hero.png"
                                         alt="ThishVerse Hero"
@@ -167,9 +167,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                             <div className="lg:col-span-8 group">
                                 {heroPost ? (
                                     <Link href={`/${lang}/posts/${heroPost.slug}`} className="block relative aspect-video overflow-hidden rounded-3xl sm:rounded-[3rem] shadow-2xl transition-all duration-700 bg-card/50 backdrop-blur-sm border border-border/50">
-                                        {heroPost.cover_url ? (
+                                        {heroPost.cover_image_url ? (
                                             <Image
-                                                src={heroPost.cover_url}
+                                                src={heroPost.cover_image_url}
                                                 alt={heroPost.title}
                                                 fill
                                                 sizes="(max-width: 1024px) 100vw, 66vw"
@@ -240,9 +240,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                             href={`/${lang}/posts/${post.slug}`}
                                             className="group relative flex-1 overflow-hidden rounded-3xl sm:rounded-[2.5rem] bg-card/30 backdrop-blur-sm border border-border/50 hover:border-primary/30 transition-all duration-300"
                                         >
-                                            {post.cover_url ? (
+                                            {post.cover_image_url ? (
                                                 <Image
-                                                    src={post.cover_url}
+                                                    src={post.cover_image_url}
                                                     alt={post.title}
                                                     fill
                                                     sizes="(max-width: 1024px) 100vw, 33vw"
@@ -337,7 +337,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
                         {recentPosts.length > 0 ? (
                             recentPosts.map((post) => (
-                                <PostCard key={post.id} post={post} />
+                                <PostCard key={post.id} post={post} lang={lang} />
                             ))
                         ) : (
                             <div className="col-span-full py-20 text-center">

@@ -20,7 +20,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: "ThishVerse — Explore the Universe of Technology",
+    default: "ThishVerse - Explore the Universe of Technology",
     template: "%s | ThishVerse",
   },
   description: "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech — Global & Sri Lankan editions.",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: process.env.NEXT_PUBLIC_SITE_URL,
     siteName: "ThishVerse",
-    title: "ThishVerse — Explore the Universe of Technology",
+    title: "ThishVerse - Explore the Universe of Technology",
     description: "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech.",
   },
   twitter: {

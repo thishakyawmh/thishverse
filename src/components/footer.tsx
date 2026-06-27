@@ -3,14 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import Image from "next/image"
-import { Heart, Phone, Facebook, Youtube, Send, Globe } from "lucide-react"
-
-const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "Blog", href: "/posts" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
-]
+import { Code, Phone, Facebook, Youtube, Send, Globe } from "lucide-react"
 
 const socialLinks = [
     { label: "WhatsApp", href: "https://wa.me/yourphonenumber", icon: Phone },
@@ -24,8 +17,6 @@ export function Footer() {
     const lang = pathname.split("/")[1] === "si" ? "si" : "en"
     const currentYear = new Date().getFullYear()
 
-    const localizedNavLinks = navLinks.map(l => ({ ...l, href: `/${lang}${l.href === "/" ? "" : l.href}` }))
-
     return (
         <footer className="relative bg-card border-t">
             {/* Decorative gradient line */}
@@ -33,15 +24,15 @@ export function Footer() {
 
             <div className="container mx-auto px-6 md:px-8 py-10 sm:py-12">
                 {/* Main Footer Content */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-8">
                     {/* Brand */}
                     <div className="flex flex-col items-center md:items-start gap-4">
                         <Link href={`/${lang}`} className="flex items-center gap-2.5 group">
                             <div className="relative h-10 w-10 flex items-center justify-center transition-transform group-hover:scale-110">
-                                <Image 
-                                    src="/images/logo.png" 
-                                    alt="ThishVerse Logo" 
-                                    fill 
+                                <Image
+                                    src="/images/logo.png"
+                                    alt="ThishVerse Logo"
+                                    fill
                                     sizes="40px"
                                     className="object-contain"
                                 />
@@ -58,29 +49,12 @@ export function Footer() {
                         {/* Language Sections */}
                         <div className="flex gap-2 mt-1">
                             <span className="lang-badge lang-badge-en">
-                                <Globe className="h-3 w-3" />
                                 🌍 English
                             </span>
                             <span className="lang-badge lang-badge-si">
                                 🇱🇰 සිංහල
                             </span>
                         </div>
-                    </div>
-
-                    {/* Navigation */}
-                    <div className="flex flex-col items-center md:items-start gap-3">
-                        <h4 className="text-xs sm:text-sm font-semibold text-foreground uppercase tracking-wider">Navigate</h4>
-                        <nav className="flex flex-col items-center md:items-start gap-2">
-                            {localizedNavLinks.map((link) => (
-                                <Link
-                                    key={link.label}
-                                    href={link.href}
-                                    className="text-[13px] sm:text-sm text-muted-foreground hover:text-primary transition-colors link-underline"
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </nav>
                     </div>
 
                     {/* Social & Connect */}
@@ -119,8 +93,16 @@ export function Footer() {
                         <Link href={`/${lang}/terms`} className="hover:text-primary transition-colors">
                             Terms
                         </Link>
-                        <span className="flex items-center gap-1">
-                            Made with <Heart className="h-3 w-3 text-primary fill-primary" /> in Sri Lanka
+                        <span className="flex items-center gap-1 font-medium">
+                            <Code className="h-3.5 w-3.5 text-primary" /> By{" "}
+                            <a
+                                href="https://www.thishakya.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-primary transition-colors underline decoration-primary/30 hover:decoration-primary underline-offset-4"
+                            >
+                                Thish
+                            </a>.
                         </span>
                     </div>
                 </div>

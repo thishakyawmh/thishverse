@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Users, Globe, Lightbulb, Heart, Code, Cpu } from "lucide-react"
@@ -32,7 +33,8 @@ const values = [
     },
 ]
 
-export default function AboutPage() {
+export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
+    const { lang } = await params
     return (
         <div className="container mx-auto px-6 md:px-8 py-12 wrap-break-word">
             <div className="max-w-3xl mx-auto">
@@ -147,12 +149,12 @@ export default function AboutPage() {
                     <p className="text-muted-foreground mb-8 max-w-md mx-auto font-medium">
                         Have a story idea, feedback, or just want to say hello? We&apos;d love to hear from you.
                     </p>
-                    <a
-                        href="/contact"
+                    <Link
+                        href={`/${lang}/contact`}
                         className="inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-10 py-4 text-sm font-black uppercase tracking-widest transition-all hover:scale-105 shadow-xl shadow-primary/20"
                     >
                         Contact Us
-                    </a>
+                    </Link>
                 </div>
             </div>
         </div>

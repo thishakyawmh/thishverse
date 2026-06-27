@@ -19,8 +19,10 @@ import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
 import type { Comment, Profile } from "@/lib/types"
 
+export const revalidate = 3600 // Revalidate at most once per hour
+
 interface PostPageProps {
-    params: Promise<{ slug: string }>
+    params: Promise<{ slug: string; lang: string }>
 }
 
 async function getPost(slug: string) {
@@ -71,7 +73,7 @@ async function getComments(postId: string) {
     return (data || []) as (Comment & { user: Profile })[]
 }
 
-async function getRelatedPosts(postId: string) {
+async function getRelatedPosts(postId: string, lang: string) {
     const supabase = await createClient()
 
     const { data } = await supabase
@@ -81,6 +83,7 @@ async function getRelatedPosts(postId: string) {
       categories:post_categories(category:categories(*))
     `)
         .eq("status", "published")
+        .eq("language", lang)
         .neq("id", postId)
         .order("published_at", { ascending: false })
         .limit(3)
@@ -125,7 +128,7 @@ async function CommentsWrapper({ postId }: { postId: string }) {
 }
 
 export default async function PostPage({ params }: PostPageProps) {
-    const { slug } = await params
+    const { slug, lang } = await params
     const post = await getPost(slug)
 
     if (!post) {
@@ -133,7 +136,7 @@ export default async function PostPage({ params }: PostPageProps) {
     }
 
     const readingTime = getReadingTime(post.content)
-    const relatedPosts = await getRelatedPosts(post.id)
+    const relatedPosts = await getRelatedPosts(post.id, lang)
 
     // Structured data for SEO
     const structuredData = {
@@ -165,7 +168,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <article className="container mx-auto px-6 md:px-8 py-6 sm:py-8 md:py-12 wrap-break-word">
                 {/* Back link */}
                 <Link
-                    href="/posts"
+                    href={`/${lang}/posts`}
                     className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-4 sm:mb-6 transition-colors text-sm sm:text-base"
                 >
                     <ArrowLeft className="h-4 w-4" />
@@ -283,7 +286,7 @@ export default async function PostPage({ params }: PostPageProps) {
                                 </p>
                                 <div className="flex items-center gap-2">
                                     <CopyLinkButton postId={post.id} variant="outline" />
-                                    <LikeButton postId={post.id} initialLikeCount={post.like_count} />
+                                    <LikeButton postId={post.id} initialLikes={post.like_count} />
                                 </div>
                             </div>
                         </div>
@@ -303,7 +306,7 @@ export default async function PostPage({ params }: PostPageProps) {
                                 <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Related Articles</h2>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
                                     {relatedPosts.map((relatedPost) => (
-                                        <PostCard key={relatedPost.id} post={relatedPost} />
+                                        <PostCard key={relatedPost.id} post={relatedPost} lang={lang} />
                                     ))}
                                 </div>
                             </section>
