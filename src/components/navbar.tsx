@@ -124,7 +124,7 @@ export function Navbar() {
                                     <Link href={pathname.replace(`/${lang}`, '/en') || '/en'}>
                                         <div className="flex items-center gap-2">
                                             <span className="text-lg">🌍</span>
-                                            <span className="font-bold text-sm">Global Edition</span>
+                                            <span className="font-bold text-sm">Global</span>
                                         </div>
                                         <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">Read in English</span>
                                     </Link>
@@ -133,7 +133,7 @@ export function Navbar() {
                                     <Link href={pathname.replace(`/${lang}`, '/si') || '/si'}>
                                         <div className="flex items-center gap-2">
                                             <span className="text-lg">🇱🇰</span>
-                                            <span className="font-bold text-sm">Sri Lankan Edition</span>
+                                            <span className="font-bold text-sm">Sri Lankan</span>
                                         </div>
                                         <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">සිංහලෙන් කියවන්න</span>
                                     </Link>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -275,6 +276,23 @@
   font-family: var(--font-heading);
 }
 
+.prose p {
+  line-height: 1.85;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose li {
+  line-height: 1.75;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose ul, .prose ol {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
 .prose code {
   @apply bg-muted px-1.5 py-0.5 rounded-md text-sm font-medium;
 }
@@ -449,4 +467,41 @@
     radial-gradient(1px 1px at 90% 10%, hsl(0 0% 100% / 0.4), transparent),
     radial-gradient(1px 1px at 50% 50%, hsl(0 0% 100% / 0.2), transparent),
     radial-gradient(1px 1px at 75% 35%, hsl(280 65% 60% / 0.2), transparent);
+}
+
+/* ═══════════════════════════════════════════════
+   ThishVerse — Table Styles (Editor + Renderer)
+   ═══════════════════════════════════════════════ */
+
+.prose table {
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  display: table;
+  width: 100%;
+  border: 1px solid hsl(var(--border));
+}
+
+.prose table th,
+.prose table td {
+  border: 1px solid hsl(var(--border));
+  padding: 10px 14px;
+  line-height: 1.6;
+  min-width: 5rem;
+  position: relative;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.prose table th {
+  background-color: hsl(var(--muted) / 0.5);
+  font-weight: bold;
+  text-align: left;
+}
+
+.prose table tr:nth-child(even) {
+  background-color: hsl(var(--muted) / 0.2);
+}
+
+.prose table p {
+  margin: 0;
 }

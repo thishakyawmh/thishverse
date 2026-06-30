@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Separator } from "@/components/ui/separator"
 import { MarkdownRenderer } from "@/components/markdown-renderer"
-import { TableOfContents } from "@/components/table-of-contents"
 import { ViewTracker } from "@/components/view-tracker"
 import { LikeButton } from "@/components/like-button"
 import { CopyLinkButton } from "@/components/copy-link-button"
@@ -14,7 +13,7 @@ import { CommentSection, CommentSectionSkeleton } from "@/components/comment-sec
 import { PostCard } from "@/components/post-card"
 import { ImageCarousel } from "@/components/image-carousel"
 import { createClient } from "@/lib/supabase/server"
-import { formatDate, getReadingTime } from "@/lib/utils"
+import { formatDate, getReadingTime, transformGoogleDriveUrl } from "@/lib/utils"
 import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
 import type { Comment, Profile } from "@/lib/types"
@@ -175,9 +174,9 @@ export default async function PostPage({ params }: PostPageProps) {
                     Back to all posts
                 </Link>
 
-                <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+                <div className="w-full max-w-5xl">
                     {/* Main Content */}
-                    <div className="flex-1 min-w-0 max-w-3xl">
+                    <div className="w-full">
                         {/* Header */}
                         <header className="mb-6 sm:mb-8">
                             {/* Categories */}
@@ -194,13 +193,13 @@ export default async function PostPage({ params }: PostPageProps) {
                             )}
 
                             {/* Title */}
-                            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-3 sm:mb-4 wrap-break-word">
+                            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-3 sm:mb-4 wrap-break-word">
                                 {post.title}
                             </h1>
 
                             {/* Excerpt */}
                             {post.excerpt && (
-                                <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-4 sm:mb-6">
+                                <p className="text-sm sm:text-base md:text-lg text-muted-foreground/80 mb-4 sm:mb-6 font-medium leading-relaxed">
                                     {post.excerpt}
                                 </p>
                             )}
@@ -239,9 +238,7 @@ export default async function PostPage({ params }: PostPageProps) {
                             </div>
                         </header>
 
-                        <div className="lg:hidden mb-6">
-                            <TableOfContents content={post.content} />
-                        </div>
+
 
 
 
@@ -249,7 +246,7 @@ export default async function PostPage({ params }: PostPageProps) {
                         {post.cover_image_url && (
                             <div className="relative aspect-video mb-8 rounded-xl overflow-hidden">
                                 <Image
-                                    src={post.cover_image_url}
+                                    src={transformGoogleDriveUrl(post.cover_image_url)}
                                     alt={post.title}
                                     fill
                                     className="object-cover"
@@ -312,13 +309,6 @@ export default async function PostPage({ params }: PostPageProps) {
                             </section>
                         )}
                     </div>
-
-                    {/* Sidebar - desktop only */}
-                    <aside className="hidden lg:block w-72 xl:w-80 shrink-0">
-                        <div className="sticky top-24 space-y-6">
-                            <TableOfContents content={post.content} />
-                        </div>
-                    </aside>
                 </div>
             </article>
 

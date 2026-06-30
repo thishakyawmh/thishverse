@@ -55,3 +55,21 @@ export function generateExcerpt(content: string, maxLength: number = 160): strin
   
   return truncate(plainText, maxLength)
 }
+
+export function transformGoogleDriveUrl(url: string | null | undefined): string {
+  if (!url) return ""
+  
+  if (url.includes("drive.google.com") || url.includes("docs.google.com")) {
+    const fileIdMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)
+    if (fileIdMatch && fileIdMatch[1]) {
+      return `https://drive.google.com/uc?export=download&id=${fileIdMatch[1]}`
+    }
+    
+    const idParamMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/)
+    if (idParamMatch && idParamMatch[1]) {
+      return `https://drive.google.com/uc?export=download&id=${idParamMatch[1]}`
+    }
+  }
+  
+  return url
+}
