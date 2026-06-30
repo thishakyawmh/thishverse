@@ -18,7 +18,6 @@ import {
     MessageSquare,
     Users,
     FolderOpen,
-    Tag,
     Menu,
     LogOut,
     Home,
@@ -30,7 +29,6 @@ const allSidebarItems = [
     { label: "Dashboard", href: "/admin", icon: LayoutDashboard, roles: ["admin", "content_manager"] },
     { label: "Posts", href: "/admin/posts", icon: FileText, roles: ["admin", "content_manager"] },
     { label: "Categories", href: "/admin/categories", icon: FolderOpen, roles: ["admin"] },
-    { label: "Tags", href: "/admin/tags", icon: Tag, roles: ["admin"] },
     { label: "Comments", href: "/admin/comments", icon: MessageSquare, roles: ["admin"] },
     { label: "Users", href: "/admin/users", icon: Users, roles: ["admin"] },
 ]

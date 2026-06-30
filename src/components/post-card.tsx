@@ -3,7 +3,7 @@ import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { CopyLinkButton } from "@/components/copy-link-button"
-import { formatDate } from "@/lib/utils"
+import { formatDate, transformGoogleDriveUrl } from "@/lib/utils"
 import { Clock, Eye, Heart, ArrowUpRight } from "lucide-react"
 import type { Post, Category } from "@/lib/types"
 
@@ -29,7 +29,7 @@ export function PostCard({ post, variant = "default", lang = "en" }: PostCardPro
                 <div className="relative w-24 h-24 rounded-xl overflow-hidden shrink-0 ring-1 ring-border/50 shadow-sm">
                     {post.cover_image_url ? (
                         <Image
-                            src={post.cover_image_url}
+                            src={transformGoogleDriveUrl(post.cover_image_url)}
                             alt={post.title}
                             fill
                             sizes="96px"
@@ -98,7 +98,7 @@ export function PostCard({ post, variant = "default", lang = "en" }: PostCardPro
             <div className="relative aspect-[16/10] overflow-hidden">
                 {post.cover_image_url ? (
                     <Image
-                        src={post.cover_image_url}
+                        src={transformGoogleDriveUrl(post.cover_image_url)}
                         alt={post.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

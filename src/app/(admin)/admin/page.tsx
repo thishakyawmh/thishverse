@@ -16,19 +16,19 @@ export const dynamic = "force-dynamic"
 
 async function getDashboardStats(userId?: string) {
     const supabase = await createClient()
-    const { data } = await supabase.rpc("get_dashboard_stats", { target_user_id: userId || null })
+    const { data } = await supabase.rpc("get_dashboard_stats", userId ? { target_user_id: userId } : {})
     return data?.[0] || { total_posts: 0, total_views: 0, total_likes: 0, total_comments: 0, pending_comments: 0, total_users: 0 }
 }
 
 async function getAnalytics(days: number = 7, userId?: string) {
     const supabase = await createClient()
-    const { data } = await supabase.rpc("get_analytics", { days_back: days, target_user_id: userId || null })
+    const { data } = await supabase.rpc("get_analytics", userId ? { days_back: days, target_user_id: userId } : { days_back: days })
     return data || []
 }
 
 async function getTopPosts(userId?: string) {
     const supabase = await createClient()
-    const { data } = await supabase.rpc("get_top_posts_by_views", { limit_count: 5, target_user_id: userId || null })
+    const { data } = await supabase.rpc("get_top_posts_by_views", userId ? { limit_count: 5, target_user_id: userId } : { limit_count: 5 })
     return data || []
 }
 

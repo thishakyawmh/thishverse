@@ -6,6 +6,7 @@ import { PostCard } from "@/components/post-card"
 import { createClient } from "@/lib/supabase/server"
 import { getLanguageConfig, type Language } from "@/lib/language"
 import { ArrowRight, Sparkles, TrendingUp, Zap, BookOpen, Globe } from "lucide-react"
+import { transformGoogleDriveUrl } from "@/lib/utils"
 
 export const revalidate = 3600 // Revalidate at most once per hour
 
@@ -169,7 +170,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                     <Link href={`/${lang}/posts/${heroPost.slug}`} className="block relative aspect-video overflow-hidden rounded-3xl sm:rounded-[3rem] shadow-2xl transition-all duration-700 bg-card/50 backdrop-blur-sm border border-border/50">
                                         {heroPost.cover_image_url ? (
                                             <Image
-                                                src={heroPost.cover_image_url}
+                                                src={transformGoogleDriveUrl(heroPost.cover_image_url)}
                                                 alt={heroPost.title}
                                                 fill
                                                 sizes="(max-width: 1024px) 100vw, 66vw"
@@ -242,7 +243,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                         >
                                             {post.cover_image_url ? (
                                                 <Image
-                                                    src={post.cover_image_url}
+                                                    src={transformGoogleDriveUrl(post.cover_image_url)}
                                                     alt={post.title}
                                                     fill
                                                     sizes="(max-width: 1024px) 100vw, 33vw"

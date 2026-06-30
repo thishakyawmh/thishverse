@@ -23,7 +23,7 @@ import { Separator } from "@/components/ui/separator"
 import { GalleryEditor } from "@/components/image-carousel"
 import { createClient } from "@/lib/supabase/client"
 import { useAuth } from "@/components/auth-provider"
-import { slugify } from "@/lib/utils"
+import { slugify, transformGoogleDriveUrl } from "@/lib/utils"
 import { toast } from "sonner"
 import { ArrowLeft, Save, Loader2, Images } from "lucide-react"
 import type { Category, Tag } from "@/lib/types"
@@ -41,7 +41,7 @@ export default function NewPostPage() {
 
     const [isLoading, setIsLoading] = useState(false)
     const [categories, setCategories] = useState<Category[]>([])
-    const [tags, setTags] = useState<Tag[]>([])
+    const [tagInput, setTagInput] = useState("")
 
     const [formData, setFormData] = useState({
         title: "",
@@ -60,12 +60,8 @@ export default function NewPostPage() {
 
     useEffect(() => {
         const fetchData = async () => {
-            const [categoriesRes, tagsRes] = await Promise.all([
-                supabase.from("categories").select("*").order("name"),
-                supabase.from("tags").select("*").order("name"),
-            ])
+            const categoriesRes = await supabase.from("categories").select("*").order("name")
             setCategories(categoriesRes.data || [])
-            setTags(tagsRes.data || [])
         }
         fetchData()
     }, [supabase])
@@ -87,12 +83,24 @@ export default function NewPostPage() {
         }))
     }
 
-    const toggleTag = (tagId: string) => {
-        setFormData((prev) => ({
+    const handleAddTag = () => {
+        const trimmed = tagInput.trim()
+        if (!trimmed) return
+
+        const isDuplicate = formData.selectedTags.some(t => t.toLowerCase() === trimmed.toLowerCase())
+        if (!isDuplicate) {
+            setFormData(prev => ({
+                ...prev,
+                selectedTags: [...prev.selectedTags, trimmed]
+            }))
+        }
+        setTagInput("")
+    }
+
+    const handleRemoveTag = (indexToRemove: number) => {
+        setFormData(prev => ({
             ...prev,
-            selectedTags: prev.selectedTags.includes(tagId)
-                ? prev.selectedTags.filter((id) => id !== tagId)
-                : [...prev.selectedTags, tagId],
+            selectedTags: prev.selectedTags.filter((_, idx) => idx !== indexToRemove)
         }))
     }
 
@@ -124,7 +132,7 @@ export default function NewPostPage() {
                 slug: formData.slug || slugify(formData.title),
                 excerpt: formData.excerpt,
                 content: formData.content,
-                cover_image_url: formData.cover_image_url || null,
+                cover_image_url: transformGoogleDriveUrl(formData.cover_image_url) || null,
                 author_id: user.id,
                 status,
                 featured: formData.featured,
@@ -161,13 +169,62 @@ export default function NewPostPage() {
             }
 
             if (formData.selectedTags.length > 0) {
-                console.log("🏷️ Inserting tags...", formData.selectedTags)
-                const tagInserts = formData.selectedTags.map((tagId) => ({
-                    post_id: post.id,
-                    tag_id: tagId,
-                }))
-                const { error: tagError } = await supabase.from("post_tags").insert(tagInserts)
-                if (tagError) console.error("⚠️ Tag insertion failed:", tagError)
+                console.log("🏷️ Resolving tag IDs for names:", formData.selectedTags)
+                
+                // 1. Fetch existing tags matching selected tag names
+                const { data: existingTags, error: fetchError } = await supabase
+                    .from("tags")
+                    .select("id, name")
+                    .in("name", formData.selectedTags)
+                
+                if (fetchError) {
+                    console.error("⚠️ Fetching existing tags failed:", fetchError)
+                    throw fetchError
+                }
+
+                const existingTagNames = existingTags?.map(t => t.name.toLowerCase()) || []
+                const existingTagMap = new Map(existingTags?.map(t => [t.name.toLowerCase(), t.id]) || [])
+
+                // 2. Identify which tags are new
+                const newTagNames = formData.selectedTags.filter(
+                    name => !existingTagNames.includes(name.toLowerCase())
+                )
+
+                const resolvedTagIds: string[] = [...existingTagMap.values()]
+
+                // 3. Create missing tags
+                if (newTagNames.length > 0) {
+                    const newTagsPayload = newTagNames.map(name => ({
+                        name,
+                        slug: slugify(name)
+                    }))
+
+                    const { data: createdTags, error: createError } = await supabase
+                        .from("tags")
+                        .insert(newTagsPayload)
+                        .select("id")
+
+                    if (createError) {
+                        console.error("⚠️ Dynamic tag creation failed:", createError)
+                        throw createError
+                    }
+                    if (createdTags) {
+                        resolvedTagIds.push(...createdTags.map(t => t.id))
+                    }
+                }
+
+                // 4. Link the resolved tag IDs with the new post in post_tags
+                if (resolvedTagIds.length > 0) {
+                    const tagInserts = resolvedTagIds.map((tagId) => ({
+                        post_id: post.id,
+                        tag_id: tagId,
+                    }))
+                    const { error: linkError } = await supabase.from("post_tags").insert(tagInserts)
+                    if (linkError) {
+                        console.error("⚠️ Tag link insertion failed:", linkError)
+                        throw linkError
+                    }
+                }
             }
 
             console.log("✨ Post creation complete! Redirecting...")
@@ -308,7 +365,7 @@ export default function NewPostPage() {
                             {formData.cover_image_url && (
                                 <div className="relative aspect-video bg-muted rounded-lg overflow-hidden">
                                     <Image
-                                        src={formData.cover_image_url}
+                                        src={transformGoogleDriveUrl(formData.cover_image_url)}
                                         alt="Cover preview"
                                         fill
                                         sizes="(max-width: 400px) 100vw, 400px"
@@ -377,18 +434,44 @@ export default function NewPostPage() {
                         <CardHeader>
                             <CardTitle>Tags</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <div className="flex flex-wrap gap-2">
-                                {tags.map((tag) => (
-                                    <Badge
-                                        key={tag.id}
-                                        variant={formData.selectedTags.includes(tag.id) ? "default" : "outline"}
-                                        className="cursor-pointer"
-                                        onClick={() => toggleTag(tag.id)}
-                                    >
-                                        {tag.name}
-                                    </Badge>
-                                ))}
+                        <CardContent className="space-y-4">
+                            <div className="flex gap-2">
+                                <Input
+                                    placeholder="Type a tag and press Enter..."
+                                    value={tagInput}
+                                    onChange={(e) => setTagInput(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault()
+                                            handleAddTag()
+                                        }
+                                    }}
+                                />
+                                <Button type="button" variant="outline" onClick={handleAddTag}>
+                                    Add
+                                </Button>
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                                {formData.selectedTags.length === 0 ? (
+                                    <span className="text-xs text-muted-foreground italic">No tags added yet.</span>
+                                ) : (
+                                    formData.selectedTags.map((tag, idx) => (
+                                        <Badge
+                                            key={idx}
+                                            variant="secondary"
+                                            className="flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-semibold"
+                                        >
+                                            {tag}
+                                            <button
+                                                type="button"
+                                                onClick={() => handleRemoveTag(idx)}
+                                                className="text-muted-foreground hover:text-destructive font-bold text-sm ml-1 leading-none"
+                                            >
+                                                &times;
+                                            </button>
+                                        </Badge>
+                                    ))
+                                )}
                             </div>
                         </CardContent>
                     </Card>
