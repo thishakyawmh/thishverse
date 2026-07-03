@@ -36,6 +36,8 @@ const baseNavLinks = [
 
 export function Navbar() {
     const pathname = usePathname()
+    const segments = pathname.split("/").filter(Boolean)
+    const isBlogPostPage = segments.length >= 3 && segments[1] === "posts" && segments[2] !== "id"
     const lang = (pathname.split("/")[1] === "si" ? "si" : "en") as Language
     const langConfig = LANGUAGE_CONFIG[lang]
     const otherLang = lang === "en" ? "si" : "en"
@@ -111,35 +113,37 @@ export function Navbar() {
                     {/* Right Side Actions */}
                     <div className="flex-1 flex justify-end items-center gap-1.5 sm:gap-2">
                         {/* Compact Language Switcher */}
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="outline" size="sm" className="hidden sm:flex rounded-full gap-2 text-[10px] font-black uppercase tracking-widest px-3 border-border/50 hover:border-primary/50 hover:bg-primary/5">
-                                    <span className="text-xs">{langConfig.flag}</span>
-                                    {lang.toUpperCase()}
-                                    <ChevronDown className="h-3 w-3 opacity-50" />
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-border/50">
-                                <DropdownMenuItem asChild className={`flex flex-col items-start gap-1 p-3 rounded-xl cursor-pointer ${lang === 'en' ? 'bg-primary/5 border-primary/10' : ''}`}>
-                                    <Link href={pathname.replace(`/${lang}`, '/en') || '/en'}>
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-lg">🌍</span>
-                                            <span className="font-bold text-sm">Global</span>
-                                        </div>
-                                        <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">Read in English</span>
-                                    </Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild className={`flex flex-col items-start gap-1 p-3 mt-1 rounded-xl cursor-pointer ${lang === 'si' ? 'bg-primary/5 border-primary/10' : ''}`}>
-                                    <Link href={pathname.replace(`/${lang}`, '/si') || '/si'}>
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-lg">🇱🇰</span>
-                                            <span className="font-bold text-sm">Sri Lankan</span>
-                                        </div>
-                                        <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">සිංහලෙන් කියවන්න</span>
-                                    </Link>
-                                </DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                        {!isBlogPostPage && (
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="outline" size="sm" className="hidden sm:flex rounded-full gap-2 text-[10px] font-black uppercase tracking-widest px-3 border-border/50 hover:border-primary/50 hover:bg-primary/5">
+                                        <span className="text-xs">{langConfig.flag}</span>
+                                        {lang.toUpperCase()}
+                                        <ChevronDown className="h-3 w-3 opacity-50" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-border/50">
+                                    <DropdownMenuItem asChild className={`flex flex-col items-start gap-1 p-3 rounded-xl cursor-pointer ${lang === 'en' ? 'bg-primary/5 border-primary/10' : ''}`}>
+                                        <Link href={pathname.replace(`/${lang}`, '/en') || '/en'}>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-lg">🌍</span>
+                                                <span className="font-bold text-sm">Global</span>
+                                            </div>
+                                            <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">Read in English</span>
+                                        </Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem asChild className={`flex flex-col items-start gap-1 p-3 mt-1 rounded-xl cursor-pointer ${lang === 'si' ? 'bg-primary/5 border-primary/10' : ''}`}>
+                                        <Link href={pathname.replace(`/${lang}`, '/si') || '/si'}>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-lg">🇱🇰</span>
+                                                <span className="font-bold text-sm">Sri Lankan</span>
+                                            </div>
+                                            <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">සිංහලෙන් කියවන්න</span>
+                                        </Link>
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        )}
 
                         {/* Search */}
                         <Button
@@ -240,16 +244,18 @@ export function Navbar() {
                                         </SheetHeader>
 
                                         {/* Mobile Language Selector */}
-                                        <div className="grid grid-cols-2 gap-2 mb-8 p-1 bg-muted/50 rounded-2xl">
-                                            <Link href={pathname.replace(`/${lang}`, '/en') || '/en'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center gap-0.5 py-3 rounded-xl transition-all ${lang === 'en' ? 'bg-card shadow-sm text-primary ring-1 ring-primary/20 scale-[1.02]' : 'text-muted-foreground opacity-60'}`}>
-                                                <span className="text-xl">🌍</span>
-                                                <span className="text-[10px] font-black uppercase tracking-widest">Global</span>
-                                            </Link>
-                                            <Link href={pathname.replace(`/${lang}`, '/si') || '/si'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center gap-0.5 py-3 rounded-xl transition-all ${lang === 'si' ? 'bg-card shadow-sm text-primary ring-1 ring-primary/20 scale-[1.02]' : 'text-muted-foreground opacity-60'}`}>
-                                                <span className="text-xl">🇱🇰</span>
-                                                <span className="text-[10px] font-black uppercase tracking-widest">Sri Lankan</span>
-                                            </Link>
-                                        </div>
+                                        {!isBlogPostPage && (
+                                            <div className="grid grid-cols-2 gap-2 mb-8 p-1 bg-muted/50 rounded-2xl">
+                                                <Link href={pathname.replace(`/${lang}`, '/en') || '/en'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center gap-0.5 py-3 rounded-xl transition-all ${lang === 'en' ? 'bg-card shadow-sm text-primary ring-1 ring-primary/20 scale-[1.02]' : 'text-muted-foreground opacity-60'}`}>
+                                                    <span className="text-xl">🌍</span>
+                                                    <span className="text-[10px] font-black uppercase tracking-widest">Global</span>
+                                                </Link>
+                                                <Link href={pathname.replace(`/${lang}`, '/si') || '/si'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center gap-0.5 py-3 rounded-xl transition-all ${lang === 'si' ? 'bg-card shadow-sm text-primary ring-1 ring-primary/20 scale-[1.02]' : 'text-muted-foreground opacity-60'}`}>
+                                                    <span className="text-xl">🇱🇰</span>
+                                                    <span className="text-[10px] font-black uppercase tracking-widest">Sri Lankan</span>
+                                                </Link>
+                                            </div>
+                                        )}
 
                                         <nav className="flex flex-col gap-2">
                                             {navLinks.map((link) => {

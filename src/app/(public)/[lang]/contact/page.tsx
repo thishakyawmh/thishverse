@@ -34,7 +34,7 @@ export default function ContactPage() {
                                 <div>
                                     <h3 className="font-semibold mb-1">Email</h3>
                                     <p className="text-sm text-muted-foreground">
-                                        hello@thishverse.com
+                                        info@thishverse.com
                                     </p>
                                 </div>
                             </CardContent>
