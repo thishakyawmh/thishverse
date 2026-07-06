@@ -89,102 +89,80 @@ export function PostCard({ post, variant = "default", lang = "en" }: PostCardPro
     }
 
     return (
-        <article className="group relative flex flex-col bg-card rounded-3xl border border-border/50 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+        <article className="group relative flex flex-col bg-card rounded-xl border border-border/80 overflow-hidden transition-all duration-200 hover:border-primary/20">
             <Link href={`/${lang}/posts/${post.slug}`} className="absolute inset-0 z-10">
                 <span className="sr-only">View Post</span>
             </Link>
 
             {/* Image Section */}
-            <div className="relative aspect-[16/10] overflow-hidden">
+            <div className="relative aspect-video overflow-hidden border-b border-border/50">
                 {post.cover_image_url ? (
                     <Image
                         src={transformGoogleDriveUrl(post.cover_image_url)}
                         alt={post.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                        className="object-cover transition-transform duration-500 group-hover:scale-102"
                         priority={post.featured}
                     />
                 ) : (
                     <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-primary/5 to-accent/10 flex items-center justify-center">
-                        <span className="text-4xl font-black text-primary/5 uppercase tracking-tighter">ThishVerse</span>
+                        <span className="text-2xl font-bold text-primary/5 uppercase tracking-wider">ThishVerse</span>
                     </div>
                 )}
                 
-                {/* Decorative Overlays */}
-                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
-                <div className="absolute inset-0 ring-1 ring-inset ring-white/10" />
-
                 {/* Status Badges */}
-                <div className="absolute top-4 left-4 z-20 flex gap-2">
+                <div className="absolute top-3 left-3 z-20 flex gap-1.5">
                     {post.categories?.[0] && (
-                        <Badge className="bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-md shadow-lg font-bold text-[10px] uppercase tracking-wider px-2.5 py-1">
+                        <Badge className="bg-primary/95 text-primary-foreground border-none font-semibold text-[9px] uppercase tracking-wider px-2 py-0.5 shadow-none rounded-md">
                             {post.categories[0].name}
                         </Badge>
                     )}
                     {post.featured && (
-                        <Badge className="bg-primary text-primary-foreground border-0 shadow-lg font-bold text-[10px] uppercase tracking-wider px-2.5 py-1">
+                        <Badge className="bg-amber-500 text-white border-none font-semibold text-[9px] uppercase tracking-wider px-2 py-0.5 shadow-none rounded-md">
                             Featured
                         </Badge>
                     )}
                 </div>
-
-                {/* Bottom-right Reveal Icon */}
-                <div className="absolute bottom-4 right-4 z-20 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                    <div className="p-2.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-xl">
-                        <ArrowUpRight className="h-5 w-5" />
-                    </div>
-                </div>
             </div>
 
             {/* Content Section */}
-            <div className="flex flex-col flex-1 p-6">
+            <div className="flex flex-col flex-1 p-5">
                 {/* Meta Row */}
-                <div className="flex items-center gap-4 mb-4 text-[11px] font-bold uppercase tracking-widest text-muted-foreground/70">
-                    <span className="flex items-center gap-1.5">
+                <div className="flex items-center gap-3 mb-3 text-xs text-muted-foreground/80 font-medium">
+                    <span className="flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5" />
                         {formatDate(post.published_at || post.created_at)}
                     </span>
                     {post.view_count !== undefined && post.view_count > 0 && (
-                        <span className="flex items-center gap-1.5">
+                        <span className="flex items-center gap-1">
                             <Eye className="h-3.5 w-3.5" />
                             {post.view_count}
-                        </span>
-                    )}
-                    {post.like_count !== undefined && post.like_count > 0 && (
-                        <span className="flex items-center gap-1.5 text-primary/80">
-                            <Heart className="h-3.5 w-3.5 fill-current" />
-                            {post.like_count}
                         </span>
                     )}
                 </div>
 
                 {/* Title & Excerpt */}
-                <div className="mb-6 flex-1">
-                    <h3 className="text-xl font-semibold leading-[1.2] mb-3 group-hover:text-primary transition-colors duration-300 tracking-tight line-clamp-2">
+                <div className="mb-4 flex-1">
+                    <h3 className="text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-primary transition-colors duration-200 line-clamp-2">
                         {post.title}
                     </h3>
-                    <p className="text-muted-foreground/80 text-sm leading-relaxed line-clamp-2 italic">
+                    <p className="text-muted-foreground/85 text-xs sm:text-sm leading-relaxed line-clamp-2">
                         {post.excerpt}
                     </p>
                 </div>
 
                 {/* Footer Section */}
-                <div className="flex items-center justify-between pt-5 border-t border-border/40 mt-auto">
+                <div className="flex items-center justify-between pt-4 border-t border-border/50 mt-auto">
                     {author && (
-                        <div className="flex items-center gap-3">
-                            <div className="relative">
-                                <Avatar className="h-9 w-9 ring-2 ring-primary/10 transition-transform duration-300 group-hover:scale-105">
-                                    <AvatarImage src={author.avatar_url || ""} />
-                                    <AvatarFallback className="bg-primary/5 text-primary text-xs font-bold leading-none">
-                                        {author.full_name?.charAt(0) || "A"}
-                                    </AvatarFallback>
-                                </Avatar>
-                            </div>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium leading-none mb-1 group-hover:text-primary transition-colors">{author.full_name}</span>
-                                <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">Author</span>
-                            </div>
+                        <div className="flex items-center gap-2">
+                            <Avatar className="h-7 w-7">
+                                <AvatarImage src={author.avatar_url || ""} />
+                                <AvatarFallback className="bg-primary/5 text-primary text-xs font-semibold">
+                                    {author.full_name?.charAt(0) || "A"}
+                                </AvatarFallback>
+                            </Avatar>
+                            <span className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">{author.full_name}</span>
                         </div>
                     )}
                     <div className="z-20">

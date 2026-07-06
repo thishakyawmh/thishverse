@@ -3,19 +3,16 @@ export type Language = (typeof SUPPORTED_LANGUAGES)[number]
 
 export const LANGUAGE_CONFIG: Record<Language, {
     name: string
-    flag: string
     label: string
     description: string
 }> = {
     en: {
         name: "English",
-        flag: "🌍",
         label: "Global Edition",
         description: "Read in English",
     },
     si: {
         name: "Sri Lankan",
-        flag: "🇱🇰",
         label: "Sri Lankan Edition",
         description: "සිංහලෙන් කියවන්න",
     },

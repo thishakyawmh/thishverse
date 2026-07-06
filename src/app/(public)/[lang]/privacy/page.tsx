@@ -84,7 +84,7 @@ export default function PrivacyPage() {
                 <h2>Contact Us</h2>
                 <p>
                     If you have questions about this privacy policy, please contact us at{" "}
-                    <a href="mailto:privacy@thishverse.com">privacy@thishverse.com</a>.
+                    <a href="mailto:info@thishverse.com">info@thishverse.com</a>.
                 </p>
             </div>
         </div>

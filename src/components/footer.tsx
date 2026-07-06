@@ -2,14 +2,17 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import Image from "next/image"
-import { Code, Phone, Facebook, Youtube, Send, Globe } from "lucide-react"
+import { Phone } from "lucide-react"
+
+const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={props.className}>
+        <path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.76.457 3.473 1.328 4.988l-1.352 4.938 5.053-1.326c1.464.799 3.111 1.22 4.802 1.22l.004-.001c5.506 0 9.987-4.482 9.987-9.989 0-2.67-1.04-5.18-2.928-7.069C17.18 3.04 14.67 2 12.012 2zm0 18.283c-1.492 0-2.955-.402-4.237-1.162l-.304-.18-3.151.826.84-3.072-.197-.314a8.232 8.232 0 0 1-1.262-4.394c0-4.544 3.696-8.24 8.246-8.24 2.2 0 4.269.858 5.824 2.414 1.554 1.556 2.41 3.626 2.41 5.827-.004 4.545-3.7 8.241-8.246 8.241z" />
+    </svg>
+)
 
 const socialLinks = [
-    { label: "WhatsApp", href: "https://wa.me/yourphonenumber", icon: Phone },
-    { label: "Telegram", href: "https://t.me/yourusername", icon: Send },
-    { label: "Facebook", href: "https://facebook.com/yourpage", icon: Facebook },
-    { label: "YouTube", href: "https://youtube.com/@yourchannel", icon: Youtube },
+    { label: "Call", href: "tel:+94710506202", icon: Phone },
+    { label: "WhatsApp", href: "https://wa.me/94710506202", isWhatsApp: true },
 ]
 
 export function Footer() {
@@ -18,93 +21,69 @@ export function Footer() {
     const currentYear = new Date().getFullYear()
 
     return (
-        <footer className="relative bg-card border-t">
-            {/* Decorative gradient line */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
-
-            <div className="container mx-auto px-6 md:px-8 py-10 sm:py-12">
-                {/* Main Footer Content */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-8">
-                    {/* Brand */}
-                    <div className="flex flex-col items-center md:items-start gap-4">
-                        <Link href={`/${lang}`} className="flex items-center gap-2.5 group">
-                            <div className="relative h-10 w-10 flex items-center justify-center transition-transform group-hover:scale-110">
-                                <Image
-                                    src="/images/logo.png"
-                                    alt="ThishVerse Logo"
-                                    fill
-                                    sizes="40px"
-                                    className="object-contain"
-                                />
-                            </div>
-                            <span className="text-lg sm:text-xl font-black tracking-tighter" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
-                                <span className="gradient-text uppercase">Thish</span>
-                                <span className="uppercase">Verse</span>
-                            </span>
-                        </Link>
-                        <p className="text-sm text-muted-foreground text-center md:text-left max-w-xs leading-relaxed font-medium">
-                            Empowering the community through shared technology knowledge, expert deep dives, and tutorials.
-                        </p>
-
-                        {/* Language Sections */}
-                        <div className="flex gap-2 mt-1">
-                            <span className="lang-badge lang-badge-en">
-                                🌍 English
-                            </span>
-                            <span className="lang-badge lang-badge-si">
-                                🇱🇰 සිංහල
-                            </span>
+        <footer className="bg-card border-t py-6 sm:py-8 text-xs text-muted-foreground">
+            <div className="container mx-auto px-6 md:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                {/* Brand & Copyright */}
+                <div className="flex flex-col sm:flex-row items-center gap-4">
+                    <Link href={`/${lang}`} className="flex items-center gap-2 group">
+                        <div className="relative h-6 w-6">
+                            <img
+                                src="/images/logo.png?v=3"
+                                alt="ThishVerse Logo"
+                                className="h-full w-full object-contain"
+                            />
                         </div>
-                    </div>
-
-                    {/* Social & Connect */}
-                    <div className="flex flex-col items-center md:items-start gap-3">
-                        <h4 className="text-xs sm:text-sm font-semibold text-foreground uppercase tracking-wider">Connect</h4>
-                        <div className="flex items-center gap-2.5">
-                            {socialLinks.map((social) => (
-                                <a
-                                    key={social.label}
-                                    href={social.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="h-9 w-9 rounded-xl bg-muted flex items-center justify-center hover:bg-primary/10 hover:text-primary transition-all duration-200 hover:-translate-y-0.5"
-                                    aria-label={social.label}
-                                >
-                                    <social.icon className="h-4 w-4" />
-                                </a>
-                            ))}
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-2 font-medium">
-                            Follow us for the latest updates
-                        </p>
-                    </div>
+                        <span className="text-base font-bold tracking-tight" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                            <span className="gradient-text">THISH</span>
+                            <span className="text-foreground">VERSE</span>
+                        </span>
+                    </Link>
+                    <span className="hidden sm:inline text-muted-foreground/30">|</span>
+                    <p>© {currentYear} ThishVerse. All rights reserved.</p>
                 </div>
 
-                {/* Divider */}
-                <div className="h-px bg-linear-to-r from-transparent via-border to-transparent" />
+                {/* Quick Navigation Links */}
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                    <Link href={`/${lang}/privacy`} className="hover:text-primary transition-colors">
+                        Privacy
+                    </Link>
+                    <Link href={`/${lang}/terms`} className="hover:text-primary transition-colors">
+                        Terms
+                    </Link>
+                </div>
 
-                {/* Bottom Bar */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 text-xs text-muted-foreground">
-                    <p>© {currentYear} ThishVerse. All rights reserved.</p>
-                    <div className="flex flex-wrap items-center justify-center gap-4">
-                        <Link href={`/${lang}/privacy`} className="hover:text-primary transition-colors">
-                            Privacy
-                        </Link>
-                        <Link href={`/${lang}/terms`} className="hover:text-primary transition-colors">
-                            Terms
-                        </Link>
-                        <span className="flex items-center gap-1 font-medium">
-                            <Code className="h-3.5 w-3.5 text-primary" /> By{" "}
+                {/* Socials & Developer Link */}
+                <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2">
+                        {socialLinks.map((social) => (
                             <a
-                                href="https://www.thishakya.com"
+                                key={social.label}
+                                href={social.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="hover:text-primary transition-colors underline decoration-primary/30 hover:decoration-primary underline-offset-4"
+                                className="h-7 w-7 rounded-lg bg-muted flex items-center justify-center hover:bg-primary/10 hover:text-primary transition-all duration-200"
+                                aria-label={social.label}
                             >
-                                Thish
-                            </a>.
-                        </span>
+                                {social.isWhatsApp ? (
+                                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                                ) : (
+                                    social.icon && <social.icon className="h-3.5 w-3.5" />
+                                )}
+                            </a>
+                        ))}
                     </div>
+                    <span className="text-muted-foreground/30">|</span>
+                    <span className="flex items-center gap-1 font-medium">
+                        By{" "}
+                        <a
+                            href="https://www.thishakya.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-primary transition-colors underline decoration-primary/30 hover:decoration-primary underline-offset-4"
+                        >
+                            Thish
+                        </a>
+                    </span>
                 </div>
             </div>
         </footer>

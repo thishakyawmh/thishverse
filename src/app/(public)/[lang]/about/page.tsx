@@ -42,11 +42,11 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                 <div className="text-center mb-12">
                     <div className="flex justify-center mb-6">
                         <div className="relative h-20 w-20 flex items-center justify-center transition-transform hover:scale-110">
-                            <Image 
-                                src="/images/logo.png" 
-                                alt="ThishVerse Logo" 
-                                width={80} 
-                                height={80} 
+                            <Image
+                                src="/images/logo.png"
+                                alt="ThishVerse Logo"
+                                width={80}
+                                height={80}
                                 className="object-contain"
                                 style={{ height: 'auto' }}
                             />
@@ -56,7 +56,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                         About <span className="gradient-text">ThishVerse</span>
                     </h1>
                     <p className="text-xl text-muted-foreground font-medium italic opacity-70">
-                        Explore the universe of technology.
+                        Decoding the Unknown.
                     </p>
                 </div>
 

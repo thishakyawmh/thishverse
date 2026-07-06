@@ -90,7 +90,7 @@ export default function TermsPage() {
                 <h2>10. Contact</h2>
                 <p>
                     For questions about these Terms of Service, please contact us at{" "}
-                    <a href="mailto:legal@thishverse.com">legal@thishverse.com</a>.
+                    <a href="mailto:info@thishverse.com">info@thishverse.com</a>.
                 </p>
             </div>
         </div>
