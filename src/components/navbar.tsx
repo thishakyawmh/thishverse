@@ -71,17 +71,14 @@ export function Navbar() {
                     <div className="flex-1 flex justify-start">
                         <Link href={`/${lang}`} className="flex items-center gap-3 group">
                             <div className="relative h-10 w-10 transition-all duration-300 group-hover:scale-110">
-                                <Image
-                                    src="/images/logo.png"
+                                <img
+                                    src="/images/logo.png?v=3"
                                     alt="ThishVerse Logo"
-                                    fill
-                                    sizes="40px"
-                                    className="object-contain drop-shadow-sm group-hover:drop-shadow-md"
-                                    loading="eager"
+                                    className="h-full w-full object-contain drop-shadow-sm group-hover:drop-shadow-md"
                                 />
                             </div>
                             <div className="flex flex-col text-left">
-                                <span className="text-lg sm:text-xl font-black tracking-tighter" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                                <span className="text-lg sm:text-xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
                                     <span className="gradient-text">THISH</span>
                                     <span className="text-foreground">VERSE</span>
                                 </span>
@@ -90,7 +87,7 @@ export function Navbar() {
                     </div>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center gap-1">
+                    <nav className="hidden md:flex items-center gap-6">
                         {navLinks.map((link) => {
                             const isActive = pathname === link.href
                             return (
@@ -98,10 +95,10 @@ export function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     className={cn(
-                                        "px-4 py-2 text-sm font-bold tracking-tight rounded-full transition-all duration-200",
+                                        "text-sm font-medium transition-colors duration-200",
                                         isActive
-                                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                                            ? "text-primary font-semibold"
+                                            : "text-muted-foreground hover:text-foreground"
                                     )}
                                 >
                                     {link.label}
@@ -116,8 +113,7 @@ export function Navbar() {
                         {!isBlogPostPage && (
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="outline" size="sm" className="hidden sm:flex rounded-full gap-2 text-[10px] font-black uppercase tracking-widest px-3 border-border/50 hover:border-primary/50 hover:bg-primary/5">
-                                        <span className="text-xs">{langConfig.flag}</span>
+                                    <Button variant="outline" size="sm" className="hidden sm:flex rounded-lg gap-2 text-xs font-semibold px-3 border-border/50 hover:bg-accent">
                                         {lang.toUpperCase()}
                                         <ChevronDown className="h-3 w-3 opacity-50" />
                                     </Button>
@@ -126,7 +122,6 @@ export function Navbar() {
                                     <DropdownMenuItem asChild className={`flex flex-col items-start gap-1 p-3 rounded-xl cursor-pointer ${lang === 'en' ? 'bg-primary/5 border-primary/10' : ''}`}>
                                         <Link href={pathname.replace(`/${lang}`, '/en') || '/en'}>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-lg">🌍</span>
                                                 <span className="font-bold text-sm">Global</span>
                                             </div>
                                             <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">Read in English</span>
@@ -135,7 +130,6 @@ export function Navbar() {
                                     <DropdownMenuItem asChild className={`flex flex-col items-start gap-1 p-3 mt-1 rounded-xl cursor-pointer ${lang === 'si' ? 'bg-primary/5 border-primary/10' : ''}`}>
                                         <Link href={pathname.replace(`/${lang}`, '/si') || '/si'}>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-lg">🇱🇰</span>
                                                 <span className="font-bold text-sm">Sri Lankan</span>
                                             </div>
                                             <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none">සිංහලෙන් කියවන්න</span>
@@ -216,7 +210,7 @@ export function Navbar() {
                             <Button
                                 onClick={signInWithGoogle}
                                 size="sm"
-                                className="rounded-full px-5 btn-gradient text-white border-0 font-bold tracking-tight shadow-md shadow-primary/20 hover:shadow-lg transition-all"
+                                className="rounded-lg px-4 bg-primary text-primary-foreground font-semibold transition-all hover:opacity-90 shadow-none border-0"
                             >
                                 Sign In
                             </Button>
@@ -230,14 +224,14 @@ export function Navbar() {
                                         <Menu className="h-5 w-5" />
                                     </Button>
                                 </SheetTrigger>
-                                <SheetContent side="right" className="w-[85%] sm:w-[350px] p-0 rounded-l-3xl overflow-hidden border-none shadow-2xl">
-                                    <div className="bg-linear-to-b from-primary/5 to-transparent h-full flex flex-col p-6">
-                                        <SheetHeader className="mb-8">
+                                <SheetContent side="right" className="w-[80%] sm:w-[320px] p-0 rounded-l-2xl overflow-hidden border-none shadow-xl">
+                                    <div className="bg-background h-full flex flex-col p-6">
+                                        <SheetHeader className="mb-6">
                                             <SheetTitle className="text-left flex items-center gap-2">
-                                                <div className="relative h-8 w-8">
-                                                    <Image src="/images/logo.png" alt="Logo" fill className="object-contain" />
+                                                <div className="relative h-7 w-7">
+                                                    <img src="/images/logo.png?v=3" alt="Logo" className="h-full w-full object-contain" />
                                                 </div>
-                                                <span className="text-lg font-black tracking-tighter">
+                                                <span className="text-lg font-bold tracking-tight">
                                                     <span className="gradient-text">THISH</span>VERSE
                                                 </span>
                                             </SheetTitle>
@@ -245,19 +239,17 @@ export function Navbar() {
 
                                         {/* Mobile Language Selector */}
                                         {!isBlogPostPage && (
-                                            <div className="grid grid-cols-2 gap-2 mb-8 p-1 bg-muted/50 rounded-2xl">
-                                                <Link href={pathname.replace(`/${lang}`, '/en') || '/en'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center gap-0.5 py-3 rounded-xl transition-all ${lang === 'en' ? 'bg-card shadow-sm text-primary ring-1 ring-primary/20 scale-[1.02]' : 'text-muted-foreground opacity-60'}`}>
-                                                    <span className="text-xl">🌍</span>
-                                                    <span className="text-[10px] font-black uppercase tracking-widest">Global</span>
+                                            <div className="grid grid-cols-2 gap-2 mb-6 p-1 bg-muted/40 rounded-xl">
+                                                <Link href={pathname.replace(`/${lang}`, '/en') || '/en'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center py-2.5 rounded-lg transition-all ${lang === 'en' ? 'bg-card shadow-xs text-primary ring-1 ring-primary/10' : 'text-muted-foreground opacity-60'}`}>
+                                                    <span className="text-[11px] font-semibold">Global</span>
                                                 </Link>
-                                                <Link href={pathname.replace(`/${lang}`, '/si') || '/si'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center gap-0.5 py-3 rounded-xl transition-all ${lang === 'si' ? 'bg-card shadow-sm text-primary ring-1 ring-primary/20 scale-[1.02]' : 'text-muted-foreground opacity-60'}`}>
-                                                    <span className="text-xl">🇱🇰</span>
-                                                    <span className="text-[10px] font-black uppercase tracking-widest">Sri Lankan</span>
+                                                <Link href={pathname.replace(`/${lang}`, '/si') || '/si'} onClick={() => setMobileMenuOpen(false)} className={`flex flex-col items-center justify-center py-2.5 rounded-lg transition-all ${lang === 'si' ? 'bg-card shadow-xs text-primary ring-1 ring-primary/10' : 'text-muted-foreground opacity-60'}`}>
+                                                    <span className="text-[11px] font-semibold">සිංහලෙන්</span>
                                                 </Link>
                                             </div>
                                         )}
 
-                                        <nav className="flex flex-col gap-2">
+                                        <nav className="flex flex-col gap-1">
                                             {navLinks.map((link) => {
                                                 const isActive = pathname === link.href
                                                 return (
@@ -266,10 +258,10 @@ export function Navbar() {
                                                         href={link.href}
                                                         onClick={() => setMobileMenuOpen(false)}
                                                         className={cn(
-                                                            "px-5 py-3.5 rounded-2xl text-[15px] font-black tracking-tight transition-all",
+                                                            "px-4 py-2.5 rounded-xl text-sm font-semibold transition-all",
                                                             isActive
-                                                                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 translate-x-1"
-                                                                : "text-muted-foreground hover:bg-muted hover:translate-x-1"
+                                                                ? "bg-primary/10 text-primary"
+                                                                : "text-muted-foreground hover:bg-muted"
                                                         )}
                                                     >
                                                         {link.label}
@@ -280,7 +272,7 @@ export function Navbar() {
 
                                         <div className="mt-auto space-y-4">
                                             {!user && (
-                                                <Button onClick={signInWithGoogle} className="w-full rounded-2xl py-5 btn-gradient text-white border-0 font-bold text-base shadow-lg">
+                                                <Button onClick={signInWithGoogle} className="w-full rounded-xl py-4 bg-primary text-primary-foreground font-semibold text-sm shadow-none">
                                                     Get Started
                                                 </Button>
                                             )}

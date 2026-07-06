@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { PostCard } from "@/components/post-card"
 import { createClient } from "@/lib/supabase/server"
 import { getLanguageConfig, type Language } from "@/lib/language"
@@ -79,51 +80,36 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     return (
         <div className="min-h-screen">
             {/* Hero Section */}
-            <section className="relative overflow-hidden hero-pattern starfield min-h-[85vh] flex flex-col items-center justify-center pt-8">
-                {/* Background Glows */}
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] -z-1" />
-                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[120px] -z-1" />
-                
-                <div className="container mx-auto px-6 md:px-8 relative z-10 py-12 sm:py-20">
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-16 items-center">
+            <section className="relative border-b py-8 md:py-12 bg-muted/10">
+                <div className="container mx-auto px-6 md:px-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-10 items-center">
                         {/* Hero Content - Left Aligned */}
                         <div className="text-left order-2 lg:order-1">
-                            <Badge className="mb-6 px-5 py-2 rounded-full bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 transition-all text-xs sm:text-sm backdrop-blur-md shadow-lg shadow-primary/5 w-fit">
-                                <div className="relative h-4 w-4 mr-2.5">
-                                    <Image 
-                                        src="/images/logo.png" 
-                                        alt="Logo" 
-                                        fill 
-                                        sizes="16px"
-                                        className="object-contain animate-[spin_6s_linear_infinite]" 
-                                    />
-                                </div>
-                                <span className="font-black uppercase tracking-widest leading-none">
-                                    {isSriLankan ? "Tech for Sri Lanka" : "Connect with the Future"}
+                            <Badge className="mb-3 px-3 py-1 bg-primary/10 text-primary border-none shadow-none rounded-lg text-xs font-semibold w-fit">
+                                <span className="uppercase tracking-wider">
+                                    {isSriLankan ? "Decoding the Unknown" : "Decoding the Unknown"}
                                 </span>
                             </Badge>
 
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter mb-4 uppercase flex flex-col items-start gap-1 sm:gap-2 wrap-break-word" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
-                                <span className="opacity-90 leading-none">Welcome to</span>
-                                <span className="gradient-text text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-none py-2 drop-shadow-xl whitespace-nowrap">
-                                    ThishVerse
-                                </span>
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-3 wrap-break-word" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                                <span className="opacity-90 leading-tight">Welcome to </span>
+                                <span className="gradient-text whitespace-nowrap">ThishVerse</span>
                             </h1>
 
-                            <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed font-medium">
+                            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mb-5 leading-relaxed font-normal">
                                 {isSriLankan
-                                    ? "තාක්ෂණික දැනුමෙන් ඔබව සන්නද්ධ කරමින්, ලොව සහ ශ්‍රී ලංකාව තාක්ෂණයෙන් යා කරයි."
-                                    : "Empowering our community through tech knowledge. Bridging the world with Sri Lanka."
+                                    ? "Unlocking the world's best tech secrets for Sri Lanka."
+                                    : "Discovering the hidden corners of modern technology."
                                 }
                             </p>
 
-                            <div className="flex flex-col sm:flex-row items-center lg:items-start justify-start gap-4">
-                                <Button asChild size="lg" className="h-auto rounded-full px-8 py-4 text-base font-black uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-105 transition-all w-full sm:w-auto">
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 w-full sm:w-fit">
+                                <Button asChild className="rounded-full w-full sm:w-auto px-6 py-3.5 sm:h-14 sm:px-10 text-sm sm:text-base font-semibold transition-all shadow-none">
                                     <Link href={`/${lang}/posts`}>
-                                        Start Reading <ArrowRight className="ml-2 h-4 w-4" />
+                                        Start Reading
                                     </Link>
                                 </Button>
-                                <Button variant="outline" size="lg" className="h-auto rounded-full px-8 py-4 text-base font-black uppercase tracking-widest backdrop-blur-sm border-2 w-full sm:w-auto">
+                                <Button variant="outline" className="rounded-full w-full sm:w-auto px-6 py-3.5 sm:h-14 sm:px-10 text-sm sm:text-base font-semibold transition-all border-border shadow-none">
                                     <Link href={`/${lang}/about`}>
                                         Our Story
                                     </Link>
@@ -132,21 +118,17 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                         </div>
 
                         {/* Hero Image - Right Side */}
-                        <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end items-center">
-                            <div className="relative w-full max-w-[450px] sm:max-w-[550px] lg:max-w-[650px] group">
-                                {/* Atmospheric Dual Glows */}
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[80%] bg-primary/20 blur-[100px] -z-1 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[80%] bg-purple-500/10 blur-[120px] -z-1" />
-                                
-                                <div className="relative w-full h-full overflow-hidden flex justify-center lg:justify-end mask-[linear-gradient(to_bottom,black_85%,transparent_100%)]">
+                        <div className="relative order-1 lg:order-2 flex justify-center lg:justify-start items-center">
+                            <div className="relative w-full max-w-[400px] lg:max-w-[500px]">
+                                <div className="relative w-full overflow-hidden flex justify-center lg:justify-start">
                                     <Image
-                                        src="/images/hero.png"
+                                        src="/images/hero.webp"
                                         alt="ThishVerse Hero"
-                                        width={1200}
-                                        height={1200}
+                                        width={800}
+                                        height={800}
                                         unoptimized
-                                        sizes="(max-width: 1024px) 100vw, 650px"
-                                        className="h-auto w-full object-contain group-hover:scale-105 transition-transform duration-700 select-none pointer-events-none drop-shadow-[0_0_80px_rgba(var(--color-primary),0.3)]"
+                                        sizes="(max-width: 1024px) 100vw, 500px"
+                                        className="h-auto w-full object-contain select-none pointer-events-none"
                                         priority
                                     />
                                 </div>
@@ -154,121 +136,118 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                         </div>
                     </div>
                 </div>
-
-                {/* Bottom Section Glow */}
-                <div className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-background via-background/80 to-transparent z-20" />
             </section>
 
             {/* Featured & Latest Content (Only show if there are posts) */}
-            <section className="py-20 sm:py-24">
+            <section className="pt-10 sm:pt-12 pb-20 sm:pb-24">
                 <div className="container mx-auto px-6 md:px-8">
                     {(heroPost || recentPosts.length > 0) && (
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12 sm:mt-24">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6 sm:mt-8">
                             {/* Main Featured Post */}
                             <div className="lg:col-span-8 group">
                                 {heroPost ? (
-                                    <Link href={`/${lang}/posts/${heroPost.slug}`} className="block relative aspect-video overflow-hidden rounded-3xl sm:rounded-[3rem] shadow-2xl transition-all duration-700 bg-card/50 backdrop-blur-sm border border-border/50">
-                                        {heroPost.cover_image_url ? (
-                                            <Image
-                                                src={transformGoogleDriveUrl(heroPost.cover_image_url)}
-                                                alt={heroPost.title}
-                                                fill
-                                                sizes="(max-width: 1024px) 100vw, 66vw"
-                                                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                                priority
-                                            />
-                                        ) : (
-                                            <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-purple-500/15 to-accent/20" />
-                                        )}
-                                        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent" />
-
-                                        <div className="absolute top-6 left-6 sm:top-8 sm:left-8">
-                                            <Badge className="bg-primary text-primary-foreground px-4 py-2 rounded-xl shadow-xl shadow-primary/30 font-black uppercase tracking-widest">
-                                                <Zap className="h-4 w-4 mr-2" />
-                                                Featured
-                                            </Badge>
+                                    <Link href={`/${lang}/posts/${heroPost.slug}`} className="block overflow-hidden rounded-2xl bg-card border border-border/80 shadow-xs hover:shadow-md hover:border-primary/20 transition-all duration-300">
+                                        <div className="relative aspect-video w-full overflow-hidden border-b border-border/50">
+                                            {heroPost.cover_image_url ? (
+                                                <Image
+                                                    src={transformGoogleDriveUrl(heroPost.cover_image_url)}
+                                                    alt={heroPost.title}
+                                                    fill
+                                                    sizes="(max-width: 1024px) 100vw, 66vw"
+                                                    className="object-cover transition-transform duration-500 group-hover:scale-103"
+                                                    priority
+                                                />
+                                            ) : (
+                                                <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-purple-500/15 to-accent/20" />
+                                            )}
+                                            <div className="absolute top-4 left-4">
+                                                <Badge className="bg-primary text-primary-foreground px-3 py-1 rounded-lg font-semibold text-xs border-0 shadow-none">
+                                                    Featured
+                                                </Badge>
+                                            </div>
                                         </div>
 
-                                        <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-12">
+                                        <div className="p-6 sm:p-8">
                                             {heroPost.categories?.[0] && (
-                                                <span className="category-badge mb-4 bg-primary/20 text-primary-foreground backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest">
+                                                <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">
                                                     {heroPost.categories[0].name}
                                                 </span>
                                             )}
-                                            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white mb-4 line-clamp-2 uppercase tracking-tighter group-hover:text-primary transition-colors leading-[0.9]">
+                                            <h2 className="text-xl sm:text-2xl font-bold mb-3 line-clamp-2 leading-tight group-hover:text-primary transition-colors">
                                                 {heroPost.title}
                                             </h2>
-                                            <p className="text-white/80 line-clamp-2 mb-6 text-lg font-medium max-w-xl">
+                                            <p className="text-muted-foreground line-clamp-2 mb-4 text-sm sm:text-base leading-relaxed">
                                                 {heroPost.excerpt}
                                             </p>
-                                            <div className="flex items-center gap-4">
+                                            <div className="flex items-center gap-3 text-xs text-muted-foreground mt-4">
                                                 {heroPost.author && (
-                                                    <div className="flex items-center gap-3">
-                                                        <div className="h-10 w-10 rounded-full overflow-hidden ring-2 ring-white/20">
-                                                            <Image
-                                                                src={heroPost.author.avatar_url || "/images/default-avatar.png"}
-                                                                alt={heroPost.author.full_name || "Author"}
-                                                                width={40}
-                                                                height={40}
-                                                                className="object-cover h-auto"
-                                                            />
-                                                        </div>
-                                                        <span className="text-white font-black uppercase tracking-widest text-xs">
+                                                    <div className="flex items-center gap-2">
+                                                        <Avatar className="h-6 w-6">
+                                                            <AvatarImage src={heroPost.author.avatar_url || ""} />
+                                                            <AvatarFallback>{heroPost.author.full_name?.charAt(0) || "A"}</AvatarFallback>
+                                                        </Avatar>
+                                                        <span className="font-medium text-foreground">
                                                             {heroPost.author.full_name}
                                                         </span>
                                                     </div>
                                                 )}
-                                                <span className="h-1 w-1 rounded-full bg-white/30" />
-                                                <span className="text-white/50 text-xs font-black uppercase tracking-widest">
+                                                <span>•</span>
+                                                <span>
                                                     {new Date(heroPost.published_at!).toLocaleDateString()}
                                                 </span>
                                             </div>
                                         </div>
                                     </Link>
                                 ) : (
-                                    <div className="relative aspect-video bg-muted/20 rounded-3xl flex items-center justify-center border-2 border-dashed border-border/50">
-                                        <p className="text-muted-foreground font-black uppercase tracking-widest">No featured content yet</p>
+                                    <div className="relative aspect-video bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border">
+                                        <p className="text-muted-foreground font-semibold text-sm">No featured content yet</p>
                                     </div>
                                 )}
                             </div>
 
                             {/* Side Featured Posts */}
-                            <div className="lg:col-span-4 flex flex-col gap-6">
+                            <div className="lg:col-span-4 flex flex-col gap-4">
                                 {sidePosts.length > 0 ? (
                                     sidePosts.map((post) => (
                                         <Link
                                             key={post.id}
                                             href={`/${lang}/posts/${post.slug}`}
-                                            className="group relative flex-1 overflow-hidden rounded-3xl sm:rounded-[2.5rem] bg-card/30 backdrop-blur-sm border border-border/50 hover:border-primary/30 transition-all duration-300"
+                                            className="group flex gap-4 p-4 rounded-2xl bg-card border border-border/80 hover:border-primary/20 transition-all duration-300"
                                         >
-                                            {post.cover_image_url ? (
-                                                <Image
-                                                    src={transformGoogleDriveUrl(post.cover_image_url)}
-                                                    alt={post.title}
-                                                    fill
-                                                    sizes="(max-width: 1024px) 100vw, 33vw"
-                                                    className="object-cover opacity-60 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-40"
-                                                />
-                                            ) : (
-                                                <div className="absolute inset-0 bg-primary/5" />
-                                            )}
-                                            <div className="absolute inset-0 bg-linear-to-t from-black/80 to-transparent" />
-                                            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                                                <h3 className="text-xl sm:text-2xl font-black text-white line-clamp-2 uppercase tracking-tighter leading-[1.1] group-hover:text-primary transition-colors">
+                                            <div className="relative w-24 h-24 rounded-lg overflow-hidden shrink-0">
+                                                {post.cover_image_url ? (
+                                                    <Image
+                                                        src={transformGoogleDriveUrl(post.cover_image_url)}
+                                                        alt={post.title}
+                                                        fill
+                                                        sizes="96px"
+                                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    />
+                                                ) : (
+                                                    <div className="absolute inset-0 bg-primary/5" />
+                                                )}
+                                            </div>
+                                            <div className="flex-1 flex flex-col justify-center min-w-0">
+                                                {post.categories?.[0] && (
+                                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-primary mb-1">
+                                                        {post.categories[0].name}
+                                                    </span>
+                                                )}
+                                                <h3 className="text-sm sm:text-base font-bold line-clamp-2 leading-tight group-hover:text-primary transition-colors">
                                                     {post.title}
                                                 </h3>
                                             </div>
                                         </Link>
                                     ))
                                 ) : (
-                                    <div className="flex-1 rounded-3xl bg-muted/10 border-2 border-dashed border-border/50" />
+                                    <div className="flex-1 rounded-2xl bg-muted/10 border border-dashed border-border" />
                                 )}
-                                <Link 
+                                <Link
                                     href={`/${lang}/posts`}
-                                    className="h-16 rounded-3xl border-2 border-primary/20 hover:bg-primary/5 flex items-center justify-center gap-3 transition-all"
+                                    className="h-12 rounded-xl border border-border hover:bg-muted/50 flex items-center justify-center gap-2 transition-all mt-2"
                                 >
-                                    <span className="text-sm font-black uppercase tracking-widest text-primary">View More Featured</span>
-                                    <ArrowRight className="h-4 w-4 text-primary" />
+                                    <span className="text-xs font-semibold text-foreground">View More Featured</span>
+                                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
                                 </Link>
                             </div>
                         </div>
@@ -277,36 +256,33 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             </section>
 
             {/* Categories Section */}
-            <section className="py-20 sm:py-24 bg-muted/20">
+            <section className="py-12 sm:py-16 bg-muted/10 border-b">
                 <div className="container mx-auto px-6 md:px-8">
-                    <div className="flex flex-col sm:flex-row items-end justify-between mb-12 sm:mb-20 gap-6">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-8 sm:mb-10 gap-4">
                         <div className="max-w-xl">
-                            <Badge className="mb-4 bg-primary/10 text-primary border-primary/10 font-black uppercase tracking-widest text-[10px]">Explore</Badge>
-                            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase leading-[0.9]">
+                            <Badge className="mb-2 bg-primary/10 text-primary border-none shadow-none rounded-md text-[10px] font-semibold">Explore</Badge>
+                            <h2 className="text-xl sm:text-3xl font-bold tracking-tight">
                                 What's on your <span className="gradient-text">Mind?</span>
                             </h2>
                         </div>
-                        <Button variant="ghost" className="font-black uppercase tracking-widest text-primary">
-                            Explore Categories <ChevronRight className="ml-2 h-4 w-4" />
+                        <Button variant="ghost" className="font-semibold text-xs text-primary hover:bg-primary/5 p-2 rounded-lg">
+                            Explore Categories <ChevronRight className="ml-1 h-3 w-3" />
                         </Button>
                     </div>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
                         {categories.map((category) => (
                             <Link
                                 key={category.id}
                                 href={`/${lang}/category/${category.slug}`}
-                                className="group relative p-8 h-48 rounded-[2.5rem] bg-card border hover:border-primary/50 transition-all duration-300 overflow-hidden"
+                                className="group relative p-5 rounded-xl bg-card border hover:border-primary/30 transition-all duration-200"
                             >
-                                <div className="absolute top-0 right-0 p-4 opacity-5 bg-primary/10 -rotate-12 transition-transform group-hover:scale-150 flex items-center justify-center">
-                                    <Globe className="h-16 w-16 sm:h-20 sm:w-20" />
-                                </div>
-                                <div className="relative z-10 flex flex-col h-full justify-between">
-                                    <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
-                                        <BookOpen className="h-6 w-6 text-primary group-hover:text-primary-foreground" />
+                                <div className="flex flex-col h-full justify-between">
+                                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-250">
+                                        <BookOpen className="h-5 w-5 text-primary group-hover:text-primary-foreground" />
                                     </div>
-                                    <div>
-                                        <h3 className="text-base sm:text-xl font-black uppercase tracking-tight leading-tight">{category.name}</h3>
-                                        <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-widest font-bold mt-1">Explore Stories</p>
+                                    <div className="mt-4">
+                                        <h3 className="text-sm sm:text-base font-bold tracking-tight">{category.name}</h3>
+                                        <p className="text-[10px] text-muted-foreground mt-0.5">Explore Stories</p>
                                     </div>
                                 </div>
                             </Link>
@@ -316,34 +292,34 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             </section>
 
             {/* Latest Content */}
-            <section className="py-20 sm:py-28">
+            <section className="py-12 sm:py-16">
                 <div className="container mx-auto px-6 md:px-8">
-                    <div className="mb-16 sm:mb-24 flex flex-col sm:flex-row items-end justify-between gap-6">
+                    <div className="mb-8 sm:mb-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
                         <div className="max-w-2xl">
-                            <Badge className="mb-4 bg-primary/10 text-primary border-primary/10 font-black uppercase tracking-widest">Feed</Badge>
-                            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tighter uppercase leading-none wrap-break-word">
-                                Latest <span className="gradient-text">Updates.</span>
+                            <Badge className="mb-2 bg-primary/10 text-primary border-none shadow-none rounded-md text-[10px] font-semibold">Feed</Badge>
+                            <h2 className="text-xl sm:text-3xl font-bold tracking-tight">
+                                Latest <span className="gradient-text">Updates</span>
                             </h2>
-                            <p className="text-muted-foreground mt-6 text-lg sm:text-xl font-medium max-w-lg">
+                            <p className="text-muted-foreground mt-2 text-sm sm:text-base max-w-lg">
                                 Fresh stories, deep dives, and tutorials straight from the universe of tech.
                             </p>
                         </div>
-                        <Button asChild size="lg" variant="outline" className="rounded-full px-8 py-6 font-black uppercase tracking-widest border-2">
+                        <Button asChild variant="outline" className="rounded-lg px-4 py-2 text-xs font-semibold border-border shadow-none">
                             <Link href={`/${lang}/posts`}>
                                 View Archive
                             </Link>
                         </Button>
                     </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                         {recentPosts.length > 0 ? (
                             recentPosts.map((post) => (
                                 <PostCard key={post.id} post={post} lang={lang} />
                             ))
                         ) : (
-                            <div className="col-span-full py-20 text-center">
-                                <Sparkles className="h-12 w-12 text-primary/30 mx-auto mb-4" />
-                                <p className="text-muted-foreground text-xl font-medium">New stories are landing soon. Stay tuned!</p>
+                            <div className="col-span-full py-12 text-center border rounded-xl bg-muted/5">
+                                <Sparkles className="h-8 w-8 text-primary/30 mx-auto mb-3 animate-pulse" />
+                                <p className="text-muted-foreground text-sm font-medium">New stories are landing soon. Stay tuned!</p>
                             </div>
                         )}
                     </div>

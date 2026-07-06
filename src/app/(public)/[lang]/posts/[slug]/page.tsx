@@ -193,7 +193,7 @@ export default async function PostPage({ params }: PostPageProps) {
                             )}
 
                             {/* Title */}
-                            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-3 sm:mb-4 wrap-break-word">
+                            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4 wrap-break-word">
                                 {post.title}
                             </h1>
 

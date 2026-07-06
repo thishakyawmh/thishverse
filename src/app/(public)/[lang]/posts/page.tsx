@@ -145,14 +145,14 @@ export default async function PostsPage({ searchParams, params }: PostsPageProps
                     <p className="text-muted-foreground">
                         Discover technology insights, tutorials, and stories
                     </p>
-                    <span className={`lang-badge text-[10px] ${lang === "en" ? "lang-badge-en" : "lang-badge-si"}`}>
-                        {langConfig.flag} {langConfig.name}
+                    <span className={`lang-badge text-[10px] whitespace-nowrap shrink-0 ${lang === "en" ? "lang-badge-en" : "lang-badge-si"}`}>
+                        {langConfig.name}
                     </span>
                 </div>
             </div>
 
             {/* Search and Filters */}
-            <div className="mb-6 sm:mb-8 flex flex-col md:flex-row gap-3 sm:gap-4">
+            <div className="mb-6 sm:mb-8 flex flex-col md:flex-row gap-3">
                 <form action={`/${lang}/posts`} method="GET" className="flex-1 flex gap-2">
                     <div className="relative flex-1">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -160,24 +160,24 @@ export default async function PostsPage({ searchParams, params }: PostsPageProps
                             name="q"
                             placeholder="Search articles..."
                             defaultValue={searchQuery}
-                            className="pl-10 h-10 sm:h-11"
+                            className="pl-10 h-10 rounded-lg bg-card border-border/80"
                         />
                     </div>
-                    <Button type="submit" className="px-4 sm:px-6">Search</Button>
+                    <Button type="submit" className="px-5 h-10 rounded-lg font-semibold shadow-none">Search</Button>
                 </form>
             </div>
 
             {/* Category Tags */}
             <div className="mb-6 sm:mb-8">
                 <div className="flex items-center gap-2 mb-3">
-                    <Filter className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm font-medium">Categories</span>
+                    <Filter className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span className="text-sm font-semibold">Categories</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                     <Link href={`/${lang}/posts`}>
                         <Badge
                             variant={!categorySlug ? "default" : "secondary"}
-                            className="cursor-pointer text-xs sm:text-sm"
+                            className="cursor-pointer text-xs rounded-lg px-3 py-1 shadow-none border-none font-medium"
                         >
                             All
                         </Badge>
@@ -186,7 +186,7 @@ export default async function PostsPage({ searchParams, params }: PostsPageProps
                         <Link key={category.id} href={`/${lang}/posts?category=${category.slug}`}>
                             <Badge
                                 variant={categorySlug === category.slug ? "default" : "secondary"}
-                                className="cursor-pointer text-xs sm:text-sm"
+                                className="cursor-pointer text-xs rounded-lg px-3 py-1 shadow-none border-none font-medium"
                             >
                                 {category.name}
                             </Badge>

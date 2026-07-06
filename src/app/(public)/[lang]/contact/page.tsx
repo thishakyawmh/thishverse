@@ -48,7 +48,7 @@ export default function ContactPage() {
                                 <div>
                                     <h3 className="font-semibold mb-1">Social</h3>
                                     <p className="text-sm text-muted-foreground">
-                                        @thishverse on Twitter
+                                        @thishverse on Threads
                                     </p>
                                 </div>
                             </CardContent>

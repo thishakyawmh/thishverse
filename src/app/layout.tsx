@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Lexend, Poppins, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
 
-const inter = Inter({
-  variable: "--font-inter",
+const lexend = Lexend({
+  variable: "--font-lexend",
   subsets: ["latin"],
   display: "swap",
 });
@@ -19,9 +19,15 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "ThishVerse - Explore the Universe of Technology",
+    default: "ThishVerse - Decoding the Unknown",
     template: "%s | ThishVerse",
   },
   description: "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech — Global & Sri Lankan editions.",
@@ -33,13 +39,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: process.env.NEXT_PUBLIC_SITE_URL,
     siteName: "ThishVerse",
-    title: "ThishVerse - Explore the Universe of Technology",
+    title: "ThishVerse - Decoding the Unknown",
     description: "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech.",
   },
   twitter: {
     card: "summary_large_image",
     title: "ThishVerse",
-    description: "Explore the Universe of Technology — Global & Sri Lankan Editions",
+    description: "Decoding the Unknown — Global & Sri Lankan Editions",
   },
   robots: {
     index: true,
@@ -100,7 +106,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${inter.variable} ${poppins.variable} font-sans antialiased`}
+        className={`${lexend.variable} ${poppins.variable} ${inter.variable} font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"
