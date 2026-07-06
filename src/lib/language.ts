@@ -1,7 +1,6 @@
 export const SUPPORTED_LANGUAGES = ["en", "si"] as const
 export type Language = (typeof SUPPORTED_LANGUAGES)[number]
 
-// Supported language configurations (Flag emojis removed for clean minimalist aesthetics)
 export const LANGUAGE_CONFIG: Record<Language, {
     name: string
     label: string
