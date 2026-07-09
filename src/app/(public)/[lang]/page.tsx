@@ -91,9 +91,11 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                 </span>
                             </Badge>
 
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-3 wrap-break-word" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
-                                <span className="opacity-90 leading-tight">Welcome to </span>
-                                <span className="gradient-text whitespace-nowrap">ThishVerse</span>
+                            <h1 className="text-[clamp(1.25rem,6.5vw,1.875rem)] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-3 wrap-break-word" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                                <span className="whitespace-nowrap">
+                                    <span className="opacity-90 leading-tight">Welcome to </span>
+                                    <span className="gradient-text">ThishVerse</span>
+                                </span>
                             </h1>
 
                             <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mb-5 leading-relaxed font-normal">
