@@ -80,38 +80,36 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     return (
         <div className="min-h-screen">
             {/* Hero Section */}
-            <section className="relative border-b py-8 md:py-12 bg-muted/10">
+            <section className="relative border-b pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-32 bg-muted/10">
                 <div className="container mx-auto px-6 md:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-10 items-center">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                         {/* Hero Content - Left Aligned */}
-                        <div className="text-left order-2 lg:order-1">
-                            <Badge className="mb-3 px-3 py-1 bg-primary/10 text-primary border-none shadow-none rounded-lg text-xs font-semibold w-fit">
+                        <div className="text-left order-2 lg:order-1 flex flex-col justify-center">
+                            <Badge className="mb-4 px-4 py-1.5 bg-primary/10 text-primary border-none shadow-none rounded-lg text-xs sm:text-sm font-semibold w-fit">
                                 <span className="uppercase tracking-wider">
                                     {isSriLankan ? "Decoding the Unknown" : "Decoding the Unknown"}
                                 </span>
                             </Badge>
 
-                            <h1 className="text-[clamp(1.25rem,6.5vw,1.875rem)] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-3 wrap-break-word" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
-                                <span className="whitespace-nowrap">
-                                    <span className="opacity-90 leading-tight">Welcome to </span>
-                                    <span className="gradient-text">ThishVerse</span>
-                                </span>
+                            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-4 wrap-break-word leading-[1.1]" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                                <span className="opacity-90">Welcome to </span>
+                                <span className="gradient-text">ThishVerse</span>
                             </h1>
 
-                            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mb-5 leading-relaxed font-normal">
+                            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mb-8 leading-relaxed font-normal">
                                 {isSriLankan
                                     ? "Unlocking the world's best tech secrets for Sri Lanka."
                                     : "Discovering the hidden corners of modern technology."
                                 }
                             </p>
 
-                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 w-full sm:w-fit">
-                                <Button asChild className="rounded-full w-full sm:w-auto px-6 py-3.5 sm:h-14 sm:px-10 text-sm sm:text-base font-semibold transition-all shadow-none">
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-4 w-full sm:w-fit">
+                                <Button asChild className="rounded-full w-full sm:w-auto px-8 py-4 sm:h-16 sm:px-12 text-base sm:text-lg font-semibold transition-all shadow-none">
                                     <Link href={`/${lang}/posts`}>
                                         Start Reading
                                     </Link>
                                 </Button>
-                                <Button variant="outline" className="rounded-full w-full sm:w-auto px-6 py-3.5 sm:h-14 sm:px-10 text-sm sm:text-base font-semibold transition-all border-border shadow-none">
+                                <Button variant="outline" className="rounded-full w-full sm:w-auto px-8 py-4 sm:h-16 sm:px-12 text-base sm:text-lg font-semibold transition-all border-border shadow-none">
                                     <Link href={`/${lang}/about`}>
                                         Our Story
                                     </Link>
@@ -120,16 +118,16 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                         </div>
 
                         {/* Hero Image - Right Side */}
-                        <div className="relative order-1 lg:order-2 flex justify-center lg:justify-start items-center">
-                            <div className="relative w-full max-w-[400px] lg:max-w-[500px]">
-                                <div className="relative w-full overflow-hidden flex justify-center lg:justify-start">
+                        <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end items-center">
+                            <div className="relative w-full max-w-[450px] md:max-w-[550px] lg:max-w-[650px] xl:max-w-[700px]">
+                                <div className="relative w-full overflow-hidden flex justify-center lg:justify-end">
                                     <Image
                                         src="/images/hero.webp"
                                         alt="ThishVerse Hero"
-                                        width={800}
-                                        height={800}
+                                        width={1000}
+                                        height={1000}
                                         unoptimized
-                                        sizes="(max-width: 1024px) 100vw, 500px"
+                                        sizes="(max-width: 1024px) 100vw, 700px"
                                         className="h-auto w-full object-contain select-none pointer-events-none"
                                         priority
                                     />
