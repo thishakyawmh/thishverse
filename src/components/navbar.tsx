@@ -21,6 +21,14 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { useAuth } from "@/components/auth-provider"
 import { cn } from "@/lib/utils"
@@ -207,13 +215,47 @@ export function Navbar() {
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         ) : (
-                            <Button
-                                onClick={signInWithGoogle}
-                                size="sm"
-                                className="rounded-lg px-4 bg-primary text-primary-foreground font-semibold transition-all hover:opacity-90 shadow-none border-0"
-                            >
-                                Sign In
-                            </Button>
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button
+                                        variant="ghost"
+                                        className="h-9 w-9 rounded-full p-0 ring-2 ring-border hover:ring-primary transition-all overflow-hidden cursor-pointer"
+                                        title="Sign In"
+                                    >
+                                        <Avatar className="h-9 w-9">
+                                            <AvatarFallback className="bg-muted/40 text-muted-foreground flex items-center justify-center">
+                                                <User className="h-4 w-4" />
+                                            </AvatarFallback>
+                                        </Avatar>
+                                    </Button>
+                                </DialogTrigger>
+                                <DialogContent className="sm:max-w-[400px] p-6 rounded-2xl border border-border/50 shadow-2xl bg-card">
+                                    <DialogHeader className="flex flex-col items-center text-center gap-4">
+                                        <div className="relative h-12 w-12 flex items-center justify-center bg-primary/10 rounded-full text-primary">
+                                            <User className="h-6 w-6" />
+                                        </div>
+                                        <div className="space-y-1">
+                                            <DialogTitle className="text-xl font-bold tracking-tight">
+                                                Sign in to ThishVerse
+                                            </DialogTitle>
+                                            <DialogDescription className="text-sm text-muted-foreground">
+                                                Join the community to bookmark articles, write comments, and share insights.
+                                            </DialogDescription>
+                                        </div>
+                                    </DialogHeader>
+                                    <div className="mt-4 flex flex-col gap-2">
+                                        <Button
+                                            onClick={signInWithGoogle}
+                                            className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold flex items-center justify-center gap-2 hover:opacity-90 shadow-none border-0 cursor-pointer"
+                                        >
+                                            <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                                                <path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.41 0-6.19-2.78-6.19-6.19s2.78-6.19 6.19-6.19c1.7 0 3.2.69 4.29 1.8l3.18-3.18C19.38 2.03 16.03 1 12.24 1c-6.08 0-11 4.92-11 11s4.92 11 11 11c5.78 0 10.7-4.11 11-10H12.24z"/>
+                                            </svg>
+                                            Sign In with Google
+                                        </Button>
+                                    </div>
+                                </DialogContent>
+                            </Dialog>
                         )}
 
                         {/* Mobile Menu Trigger */}
