@@ -12,7 +12,7 @@ import { CopyLinkButton } from "@/components/copy-link-button"
 import { CommentSection, CommentSectionSkeleton } from "@/components/comment-section"
 import { PostCard } from "@/components/post-card"
 import { ImageCarousel } from "@/components/image-carousel"
-import { createClient } from "@/lib/supabase/server"
+import { createClient } from "@/lib/supabase/client"
 import { formatDate, getReadingTime, transformGoogleDriveUrl } from "@/lib/utils"
 import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
@@ -20,12 +20,29 @@ import type { Comment, Profile } from "@/lib/types"
 
 export const revalidate = 3600 // Revalidate at most once per hour
 
+export async function generateStaticParams() {
+    const supabase = createClient()
+
+    const { data: posts } = await supabase
+        .from("posts")
+        .select("slug, language")
+        .eq("status", "published")
+        .limit(100) // Pre-render top 100 posts
+
+    if (!posts) return []
+
+    return posts.map((post) => ({
+        lang: post.language,
+        slug: post.slug,
+    }))
+}
+
 interface PostPageProps {
     params: Promise<{ slug: string; lang: string }>
 }
 
 async function getPost(slug: string) {
-    const supabase = await createClient()
+    const supabase = createClient()
 
     const { data: post } = await supabase
         .from("posts")
@@ -57,7 +74,7 @@ async function getPost(slug: string) {
 }
 
 async function getComments(postId: string) {
-    const supabase = await createClient()
+    const supabase = createClient()
 
     const { data } = await supabase
         .from("comments")
@@ -73,7 +90,7 @@ async function getComments(postId: string) {
 }
 
 async function getRelatedPosts(postId: string, lang: string) {
-    const supabase = await createClient()
+    const supabase = createClient()
 
     const { data } = await supabase
         .from("posts")
@@ -164,7 +181,7 @@ export default async function PostPage({ params }: PostPageProps) {
             />
             <ViewTracker postId={post.id} />
 
-            <article className="container mx-auto px-6 md:px-8 py-6 sm:py-8 md:py-12 wrap-break-word">
+            <article className="container mx-auto px-6 md:px-8 py-6 sm:py-8 md:py-12 wrap-break-word animate-page-fade">
                 {/* Back link */}
                 <Link
                     href={`/${lang}/posts`}

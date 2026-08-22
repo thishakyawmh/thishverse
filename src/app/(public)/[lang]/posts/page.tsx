@@ -129,7 +129,7 @@ export default async function PostsPage({ searchParams, params }: PostsPageProps
     const langConfig = getLanguageConfig(lang)
 
     return (
-        <div className="container mx-auto px-6 md:px-8 py-8 sm:py-12 wrap-break-word">
+        <div className="container mx-auto px-6 md:px-8 py-8 sm:py-12 wrap-break-word animate-page-fade">
             {/* Header */}
             <div className="mb-8 sm:mb-10">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3">

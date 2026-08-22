@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
+import NextTopLoader from "nextjs-toploader";
 
 const lexend = Lexend({
   variable: "--font-lexend",
@@ -108,6 +109,17 @@ export default function RootLayout({
       <body
         className={`${lexend.variable} ${poppins.variable} ${inter.variable} font-sans antialiased`}
       >
+        <NextTopLoader
+          color="#4f46e5"
+          initialPosition={0.08}
+          crawlSpeed={200}
+          height={3}
+          crawl={true}
+          showSpinner={false}
+          easing="ease"
+          speed={200}
+          shadow="0 0 10px #4f46e5, 0 0 5px #4f46e5"
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

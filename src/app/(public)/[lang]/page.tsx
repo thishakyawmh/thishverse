@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { PostCard } from "@/components/post-card"
-import { createClient } from "@/lib/supabase/server"
+import { createClient } from "@/lib/supabase/client"
 import { getLanguageConfig, type Language } from "@/lib/language"
 import { ArrowRight, Sparkles, TrendingUp, Zap, BookOpen, Globe } from "lucide-react"
 import { transformGoogleDriveUrl } from "@/lib/utils"
@@ -12,7 +12,7 @@ import { transformGoogleDriveUrl } from "@/lib/utils"
 export const revalidate = 3600 // Revalidate at most once per hour
 
 async function getFeaturedPosts(lang: Language) {
-    const supabase = await createClient()
+    const supabase = createClient()
 
     const { data } = await supabase
         .from("posts")
@@ -34,7 +34,7 @@ async function getFeaturedPosts(lang: Language) {
 }
 
 async function getRecentPosts(lang: Language) {
-    const supabase = await createClient()
+    const supabase = createClient()
 
     const { data } = await supabase
         .from("posts")
@@ -55,7 +55,7 @@ async function getRecentPosts(lang: Language) {
 }
 
 async function getCategories() {
-    const supabase = await createClient()
+    const supabase = createClient()
     const { data } = await supabase
         .from("categories")
         .select("*")
@@ -78,7 +78,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     const sidePosts = featuredPosts.slice(1, 3)
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen animate-page-fade">
             {/* Hero Section */}
             <section className="relative border-b pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-32 bg-muted/10">
                 <div className="container mx-auto px-6 md:px-8">
