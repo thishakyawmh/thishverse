@@ -112,7 +112,7 @@ export function PostCard({ post, variant = "default", lang = "en" }: PostCardPro
                 )}
                 
                 {/* Status Badges */}
-                <div className="absolute top-3 left-3 z-20 flex gap-1.5">
+                <div className="absolute top-3 left-3 z-20 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     {post.categories?.[0] && (
                         <Badge className="bg-primary/95 text-primary-foreground border-none font-semibold text-[9px] uppercase tracking-wider px-2 py-0.5 shadow-none rounded-md">
                             {post.categories[0].name}
