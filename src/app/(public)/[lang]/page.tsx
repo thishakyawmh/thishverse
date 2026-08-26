@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { PostCard } from "@/components/post-card"
+import { FeaturedCarousel } from "@/components/featured-carousel"
 import { createClient } from "@/lib/supabase/client"
 import { getLanguageConfig, type Language } from "@/lib/language"
 import { ArrowRight, Sparkles, TrendingUp, Zap, BookOpen, Globe } from "lucide-react"
@@ -25,7 +26,7 @@ async function getFeaturedPosts(lang: Language) {
         .eq("language", lang)
         .eq("featured", true)
         .order("published_at", { ascending: false })
-        .limit(1)
+        .limit(5)
 
     return (data || []).map(post => ({
         ...post,
@@ -149,95 +150,16 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                             <div className="flex items-center gap-2 border-b pb-4 border-border/40">
                                 <Sparkles className="h-5 w-5 text-primary animate-pulse" />
                                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-                                    Featured <span className="gradient-text">Story</span>
+                                    {featuredPosts.length > 1 ? (
+                                        <>Featured <span className="gradient-text">Stories</span></>
+                                    ) : (
+                                        <>Featured <span className="gradient-text">Story</span></>
+                                    )}
                                 </h2>
                             </div>
 
-                            {/* Main Hero Split Post */}
-                            {heroPost ? (
-                                <div className="relative overflow-hidden rounded-3xl border border-border/50 bg-linear-to-br from-card via-card to-primary/5 p-6 sm:p-8 lg:p-10 shadow-xs hover:shadow-md transition-all duration-300 group/hero">
-                                    {/* Ambient Glow behind image on hover */}
-                                    <div className="absolute top-1/2 right-0 -translate-y-1/2 w-72 h-72 bg-primary/10 rounded-full blur-3xl opacity-0 group-hover/hero:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
-                                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-                                        {/* Left Side: Typography */}
-                                        <div className="lg:col-span-6 flex flex-col items-start order-2 lg:order-1">
-                                            {/* Category & Badge */}
-                                            <div className="flex items-center gap-2 mb-4">
-                                                {heroPost.categories?.[0] && (
-                                                    <span className="category-badge">
-                                                        {heroPost.categories[0].name}
-                                                    </span>
-                                                )}
-                                                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-muted px-2 py-0.5 rounded-sm">
-                                                    Spotlight
-                                                </span>
-                                            </div>
-                                            
-                                            {/* Title */}
-                                            <Link href={`/${lang}/posts/${heroPost.slug}`}>
-                                                <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight mb-4 text-foreground group-hover/hero:text-primary transition-colors duration-300 leading-tight">
-                                                    {heroPost.title}
-                                                </h2>
-                                            </Link>
-                                            
-                                            {/* Excerpt */}
-                                            <p className="text-muted-foreground/90 text-sm sm:text-base leading-relaxed mb-8 line-clamp-3 sm:line-clamp-4">
-                                                {heroPost.excerpt}
-                                            </p>
-                                            
-                                            {/* Meta Row & CTA */}
-                                            <div className="flex flex-wrap items-center justify-between w-full gap-4 pt-6 border-t border-border/50">
-                                                {heroPost.author && (
-                                                    <div className="flex items-center gap-3">
-                                                        <Avatar className="h-10 w-10 ring-2 ring-primary/20">
-                                                            <AvatarImage src={heroPost.author.avatar_url || ""} />
-                                                            <AvatarFallback>{heroPost.author.full_name?.charAt(0) || "A"}</AvatarFallback>
-                                                        </Avatar>
-                                                        <div className="flex flex-col">
-                                                            <span className="text-sm font-semibold text-foreground">
-                                                                {heroPost.author.full_name}
-                                                            </span>
-                                                            <span className="text-xs text-muted-foreground">
-                                                                {new Date(heroPost.published_at!).toLocaleDateString(undefined, { dateStyle: 'medium' })}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                )}
-                                                
-                                                <Button asChild className="btn-gradient shadow-xs hover:shadow-md hover:scale-102 transition-all duration-200 px-5 py-2.5 rounded-full text-xs font-semibold">
-                                                    <Link href={`/${lang}/posts/${heroPost.slug}`} className="inline-flex items-center gap-2 group/btn">
-                                                        Read Full Story 
-                                                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                                                    </Link>
-                                                </Button>
-                                            </div>
-                                        </div>
-
-                                        {/* Right Side: Cover Image */}
-                                        <div className="lg:col-span-6 order-1 lg:order-2">
-                                            <Link href={`/${lang}/posts/${heroPost.slug}`} className="block relative aspect-video w-full overflow-hidden rounded-2xl border border-border/80 shadow-md group-hover/hero:shadow-xl group-hover/hero:border-primary/20 transition-all duration-500 bg-muted/20">
-                                                {heroPost.cover_image_url ? (
-                                                    <Image
-                                                        src={transformGoogleDriveUrl(heroPost.cover_image_url)}
-                                                        alt={heroPost.title}
-                                                        fill
-                                                        sizes="(max-width: 1024px) 100vw, 55vw"
-                                                        className="object-cover transition-transform duration-700 group-hover/hero:scale-103"
-                                                        priority
-                                                    />
-                                                ) : (
-                                                    <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-purple-500/15 to-accent/20" />
-                                                )}
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="relative aspect-video bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border">
-                                    <p className="text-muted-foreground font-semibold text-sm">No featured content yet</p>
-                                </div>
-                            )}
+                            {/* Featured Carousel */}
+                            <FeaturedCarousel posts={featuredPosts} lang={lang} />
                         </div>
                     )}
                 </div>
