@@ -58,18 +58,19 @@ async function getPost(slug: string) {
 
     if (!post) return null
 
-    // Get stats
-    const [viewsResult, likesResult] = await Promise.all([
-        supabase.from("post_views").select("id", { count: "exact" }).eq("post_id", post.id),
-        supabase.from("post_likes").select("id", { count: "exact" }).eq("post_id", post.id),
-    ])
+    // Get stats from aggregated post_stats view to bypass Row Level Security filters on detail tables
+    const { data: stats } = await supabase
+        .from("post_stats")
+        .select("view_count, like_count")
+        .eq("post_id", post.id)
+        .maybeSingle()
 
     return {
         ...post,
         categories: post.categories?.map((pc: { category: unknown }) => pc.category) || [],
         tags: post.tags?.map((pt: { tag: unknown }) => pt.tag) || [],
-        view_count: viewsResult.count || 0,
-        like_count: likesResult.count || 0,
+        view_count: stats?.view_count || 0,
+        like_count: stats?.like_count || 0,
     }
 }
 
