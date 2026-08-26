@@ -77,12 +77,7 @@ export function PostCard({ post, variant = "default", lang = "en" }: PostCardPro
                     <span className="px-2 py-0.5 rounded-full bg-muted font-medium">
                         {formatDate(post.published_at || post.created_at)}
                     </span>
-                    {post.view_count !== undefined && (
-                        <span className="flex items-center gap-1">
-                            <Eye className="h-3 w-3" />
-                            {post.view_count} views
-                        </span>
-                    )}
+
                 </div>
             </Link>
         )
@@ -134,12 +129,7 @@ export function PostCard({ post, variant = "default", lang = "en" }: PostCardPro
                         <Clock className="h-3.5 w-3.5" />
                         {formatDate(post.published_at || post.created_at)}
                     </span>
-                    {post.view_count !== undefined && post.view_count > 0 && (
-                        <span className="flex items-center gap-1">
-                            <Eye className="h-3.5 w-3.5" />
-                            {post.view_count}
-                        </span>
-                    )}
+
                 </div>
 
                 {/* Title & Excerpt */}

@@ -248,11 +248,6 @@ export default async function PostPage({ params }: PostPageProps) {
                                     <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                                     {readingTime} min read
                                 </div>
-
-                                <div className="flex items-center gap-1">
-                                    <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                                    {post.view_count} views
-                                </div>
                             </div>
                         </header>
 
