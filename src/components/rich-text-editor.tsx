@@ -42,7 +42,7 @@ import {
     Minimize2,
 } from "lucide-react"
 import { useCallback, useState, useEffect } from "react"
-import { cn } from "@/lib/utils"
+import { cn, transformGoogleDriveUrl } from "@/lib/utils"
 
 interface RichTextEditorProps {
     content: string
@@ -119,6 +119,8 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
     const [tableRows, setTableRows] = useState(3)
     const [tableCols, setTableCols] = useState(3)
     const [isFullscreen, setIsFullscreen] = useState(false)
+    const [isLinkPopoverOpen, setIsLinkPopoverOpen] = useState(false)
+    const [isImagePopoverOpen, setIsImagePopoverOpen] = useState(false)
 
     useEffect(() => {
         if (isFullscreen) {
@@ -193,13 +195,16 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
             .run()
 
         setLinkUrl("")
+        setIsLinkPopoverOpen(false)
     }, [editor, linkUrl])
 
     const addImage = useCallback(() => {
         if (!editor || !imageUrl) return
 
-        editor.chain().focus().setImage({ src: imageUrl }).run()
+        const directUrl = transformGoogleDriveUrl(imageUrl)
+        editor.chain().focus().setImage({ src: directUrl }).run()
         setImageUrl("")
+        setIsImagePopoverOpen(false)
     }, [editor, imageUrl])
 
     const insertTable = useCallback(() => {
@@ -473,7 +478,7 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
 
                 {/* Link */}
                 <div className="flex items-center gap-0.5 pr-2 border-r mr-2">
-                    <Popover>
+                    <Popover open={isLinkPopoverOpen} onOpenChange={setIsLinkPopoverOpen}>
                         <PopoverTrigger asChild>
                             <Button
                                 variant="ghost"
@@ -490,6 +495,7 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
                                     value={linkUrl}
                                     onChange={(e) => setLinkUrl(e.target.value)}
                                     onKeyDown={(e) => e.key === "Enter" && setLink()}
+                                  className="h-8"
                                 />
                                 <Button size="sm" onClick={setLink}>
                                     Add
@@ -509,7 +515,7 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
                 </div>
 
                 {/* Image */}
-                <Popover>
+                <Popover open={isImagePopoverOpen} onOpenChange={setIsImagePopoverOpen}>
                     <PopoverTrigger asChild>
                         <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
                             <ImageIcon className="h-4 w-4" />
@@ -522,6 +528,7 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
                                 value={imageUrl}
                                 onChange={(e) => setImageUrl(e.target.value)}
                                 onKeyDown={(e) => e.key === "Enter" && addImage()}
+                              className="h-8"
                             />
                             <Button size="sm" onClick={addImage}>
                                 Add

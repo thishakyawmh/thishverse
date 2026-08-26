@@ -4,6 +4,7 @@ import rehypeSlug from "rehype-slug"
 import rehypeHighlight from "rehype-highlight"
 import rehypeRaw from "rehype-raw"
 import Image from "next/image"
+import { transformGoogleDriveUrl } from "@/lib/utils"
 
 interface MarkdownRendererProps {
     content: string
@@ -13,10 +14,11 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const components = {
         img: ({ src, alt }: { src?: string; alt?: string }) => {
             if (!src || typeof src !== "string") return null
+            const directUrl = transformGoogleDriveUrl(src)
             return (
                 <span className="block my-6">
                     <Image
-                        src={src}
+                        src={directUrl}
                         alt={alt || ""}
                         width={720}
                         height={400}
