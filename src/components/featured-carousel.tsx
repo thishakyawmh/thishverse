@@ -7,7 +7,7 @@ import useEmblaCarousel from "embla-carousel-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { cn, transformGoogleDriveUrl } from "@/lib/utils"
 import type { Post } from "@/lib/types"
 
@@ -89,23 +89,7 @@ export function FeaturedCarousel({ posts, lang }: FeaturedCarouselProps) {
                 </div>
             </div>
 
-            {/* Navigation Arrows (Large screens) */}
-            <Button
-                variant="secondary"
-                size="icon"
-                className="absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 shadow-md border border-border/60 hover:bg-muted hover:scale-105 z-20 hidden sm:flex"
-                onClick={scrollPrev}
-            >
-                <ChevronLeft className="h-4.5 w-4.5" />
-            </Button>
-            <Button
-                variant="secondary"
-                size="icon"
-                className="absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 shadow-md border border-border/60 hover:bg-muted hover:scale-105 z-20 hidden sm:flex"
-                onClick={scrollNext}
-            >
-                <ChevronRight className="h-4.5 w-4.5" />
-            </Button>
+
 
             {/* Dots Indicator */}
             <div className="flex justify-center gap-2 mt-6">
@@ -165,27 +149,27 @@ function renderPostCard(post: Post, lang: string, hasCarousel: boolean) {
                     </p>
                     
                     {/* Meta Row & CTA */}
-                    <div className="flex flex-wrap items-center justify-between w-full gap-4 pt-6 border-t border-border/50">
+                    <div className="flex items-center justify-between w-full gap-2 pt-6 border-t border-border/50">
                         {post.author && (
-                            <div className="flex items-center gap-3">
-                                <Avatar className="h-10 w-10 ring-2 ring-primary/20">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <Avatar className="h-10 w-10 ring-2 ring-primary/20 shrink-0">
                                     <AvatarImage src={post.author.avatar_url || ""} />
                                     <AvatarFallback>{post.author.full_name?.charAt(0) || "A"}</AvatarFallback>
                                 </Avatar>
-                                <div className="flex flex-col">
-                                    <span className="text-sm font-semibold text-foreground">
+                                <div className="flex flex-col min-w-0">
+                                    <span className="text-sm font-semibold text-foreground truncate">
                                         {post.author.full_name}
                                     </span>
-                                    <span className="text-xs text-muted-foreground">
+                                    <span className="text-xs text-muted-foreground truncate">
                                         {new Date(post.published_at || post.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
                                     </span>
                                 </div>
                             </div>
                         )}
                         
-                        <Button asChild className="btn-gradient shadow-xs hover:shadow-md hover:scale-102 transition-all duration-200 px-5 py-2.5 rounded-full text-xs font-semibold">
+                        <Button asChild className="btn-gradient shadow-xs hover:shadow-md hover:scale-102 transition-all duration-200 px-5 py-2.5 rounded-full text-xs font-semibold shrink-0">
                             <Link href={`/${lang}/posts/${post.slug}`} className="inline-flex items-center gap-2 group/btn">
-                                Read Full Story 
+                                Read 
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
                             </Link>
                         </Button>

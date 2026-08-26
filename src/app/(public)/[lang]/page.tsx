@@ -147,9 +147,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                     {(heroPost || recentPosts.length > 0) && (
                         <div className="flex flex-col gap-8 mt-6 sm:mt-8">
                             {/* Section Header */}
-                            <div className="flex items-center gap-2 border-b pb-4 border-border/40">
-                                <Sparkles className="h-5 w-5 text-primary animate-pulse" />
-                                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                            <div className="mb-8 sm:mb-10">
+                                <Badge className="mb-2 bg-primary/10 text-primary border-none shadow-none rounded-md text-[10px] font-semibold">Spotlight</Badge>
+                                <h2 className="text-xl sm:text-3xl font-bold tracking-tight">
                                     {featuredPosts.length > 1 ? (
                                         <>Featured <span className="gradient-text">Stories</span></>
                                     ) : (
