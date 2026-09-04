@@ -198,7 +198,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, [fetchProfile])
 
     const signInWithGoogle = async () => {
-        window.location.href = "/auth/signin"
+        const next = typeof window !== "undefined" ? window.location.pathname + window.location.search : "/en"
+        window.location.href = `/auth/signin?next=${encodeURIComponent(next)}`
     }
 
     const signOut = async () => {

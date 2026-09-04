@@ -77,14 +77,13 @@ export default function AdminTagsPage() {
             return
         }
 
-        const slug = formData.slug || slugify(formData.name)
-
         try {
             if (editingTag) {
+                const slug = formData.slug.trim() || slugify(formData.name.trim())
                 const { error } = await supabase
                     .from("tags")
                     .update({
-                        name: formData.name,
+                        name: formData.name.trim(),
                         slug,
                     })
                     .eq("id", editingTag.id)
@@ -92,13 +91,35 @@ export default function AdminTagsPage() {
                 if (error) throw error
                 toast.success("Tag updated")
             } else {
-                const { error } = await supabase.from("tags").insert({
-                    name: formData.name,
-                    slug,
-                })
+                const names = formData.name
+                    .split(",")
+                    .map((n) => n.trim())
+                    .filter(Boolean)
 
-                if (error) throw error
-                toast.success("Tag created")
+                if (names.length === 0) {
+                    toast.error("Name is required")
+                    return
+                }
+
+                if (names.length === 1) {
+                    const slug = formData.slug.trim() || slugify(names[0])
+                    const { error } = await supabase.from("tags").insert({
+                        name: names[0],
+                        slug,
+                    })
+
+                    if (error) throw error
+                    toast.success("Tag created")
+                } else {
+                    const inserts = names.map((name) => ({
+                        name,
+                        slug: slugify(name),
+                    }))
+                    const { error } = await supabase.from("tags").insert(inserts)
+
+                    if (error) throw error
+                    toast.success(`${names.length} tags created`)
+                }
             }
 
             setIsDialogOpen(false)
@@ -152,7 +173,9 @@ export default function AdminTagsPage() {
                         <DialogHeader>
                             <DialogTitle>{editingTag ? "Edit Tag" : "Create Tag"}</DialogTitle>
                             <DialogDescription>
-                                {editingTag ? "Update the tag details below." : "Add a new tag to label your posts."}
+                                {editingTag
+                                    ? "Update the tag details below."
+                                    : "Add a tag or multiple tags separated by commas."}
                             </DialogDescription>
                         </DialogHeader>
                         <div className="space-y-4 py-4">
@@ -166,9 +189,9 @@ export default function AdminTagsPage() {
                                             ...prev,
                                             name: e.target.value,
                                             slug: prev.slug || slugify(e.target.value),
-                                        }))
+                                         }))
                                     }
-                                    placeholder="JavaScript"
+                                    placeholder={editingTag ? "JavaScript" : "JavaScript, TypeScript, React"}
                                 />
                             </div>
                             <div className="space-y-2">

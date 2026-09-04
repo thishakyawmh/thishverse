@@ -146,17 +146,25 @@ export default function EditPostPage({ params }: EditPostPageProps) {
         }))
     }
 
-    const handleAddTag = () => {
-        const trimmed = tagInput.trim()
-        if (!trimmed) return
+    const handleAddTag = (overrideValue?: string) => {
+        const raw = typeof overrideValue === "string" ? overrideValue : tagInput
+        if (!raw) return
 
-        const isDuplicate = formData.selectedTags.some(t => t.toLowerCase() === trimmed.toLowerCase())
-        if (!isDuplicate) {
-            setFormData(prev => ({
+        const tagsToAdd = raw
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean)
+
+        if (tagsToAdd.length === 0) return
+
+        setFormData((prev) => {
+            const existingLower = new Set(prev.selectedTags.map((t) => t.toLowerCase()))
+            const uniqueNewTags = tagsToAdd.filter((t) => !existingLower.has(t.toLowerCase()))
+            return {
                 ...prev,
-                selectedTags: [...prev.selectedTags, trimmed]
-            }))
-        }
+                selectedTags: [...prev.selectedTags, ...uniqueNewTags],
+            }
+        })
         setTagInput("")
     }
 
@@ -579,17 +587,24 @@ export default function EditPostPage({ params }: EditPostPageProps) {
                         <CardContent className="space-y-4">
                             <div className="flex gap-2">
                                 <Input
-                                    placeholder="Type a tag and press Enter..."
+                                    placeholder="Add tags separated by commas, or press Enter..."
                                     value={tagInput}
-                                    onChange={(e) => setTagInput(e.target.value)}
+                                    onChange={(e) => {
+                                        const val = e.target.value
+                                        if (val.includes(",")) {
+                                            handleAddTag(val)
+                                        } else {
+                                            setTagInput(val)
+                                        }
+                                    }}
                                     onKeyDown={(e) => {
-                                        if (e.key === "Enter") {
+                                        if (e.key === "Enter" || e.key === ",") {
                                             e.preventDefault()
                                             handleAddTag()
                                         }
                                     }}
                                 />
-                                <Button type="button" variant="outline" onClick={handleAddTag}>
+                                <Button type="button" variant="outline" onClick={() => handleAddTag()}>
                                     Add
                                 </Button>
                             </div>

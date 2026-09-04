@@ -6,7 +6,8 @@ export async function GET(request: NextRequest) {
     const code = searchParams.get('code')
     const errorParam = searchParams.get('error')
     const errorDescription = searchParams.get('error_description')
-    const next = searchParams.get('next') ?? '/en'
+    const rawNext = searchParams.get('next') ?? '/en'
+    const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/en'
 
     const allCookies = request.cookies.getAll()
     console.log('🔐 Auth Callback hit - cookies present:', allCookies.map(c => c.name))
@@ -30,7 +31,7 @@ export async function GET(request: NextRequest) {
 
         // If PKCE verifier is missing, fall back to client-side handling
         if (error.message.includes('PKCE')) {
-            return NextResponse.redirect(`${origin}/auth/confirm?code=${code}&next=${next}`)
+            return NextResponse.redirect(`${origin}/auth/confirm?code=${code}&next=${encodeURIComponent(next)}`)
         }
 
         return NextResponse.redirect(

@@ -2,13 +2,15 @@ import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 
 export async function GET(request: Request) {
-    const { origin } = new URL(request.url)
+    const { origin, searchParams } = new URL(request.url)
+    const rawNext = searchParams.get('next') ?? '/en'
+    const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/en'
     const supabase = await createClient()
 
     const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: `${origin}/auth/callback`,
+            redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
             queryParams: {
                 access_type: 'offline',
                 prompt: 'consent',

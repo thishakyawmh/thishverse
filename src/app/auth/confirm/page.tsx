@@ -18,7 +18,8 @@ export default function ConfirmPage() {
 
         const searchParams = new URLSearchParams(window.location.search)
         const code = searchParams.get('code')
-        const next = searchParams.get('next') ?? '/en'
+        const rawNext = searchParams.get('next') ?? '/en'
+        const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/en'
 
         if (code) {
             supabase.auth.exchangeCodeForSession(code)
@@ -38,7 +39,7 @@ export default function ConfirmPage() {
         supabase.auth.getSession().then(({ data: { session } }) => {
             if (session) {
                 console.log("✅ Session found:", session.user.email)
-                router.replace("/en")
+                router.replace(next)
                 return
             }
 
@@ -47,7 +48,7 @@ export default function ConfirmPage() {
                 console.log("🔐 Auth event on confirm:", event)
                 if (event === "SIGNED_IN" && session) {
                     subscription.unsubscribe()
-                    router.replace("/en")
+                    router.replace(next)
                 } else if (event === "SIGNED_OUT") {
                     subscription.unsubscribe()
                     router.replace("/auth/error?error=sign_in_failed")
@@ -57,7 +58,7 @@ export default function ConfirmPage() {
             const timeout = setTimeout(() => {
                 subscription.unsubscribe()
                 supabase.auth.getSession().then(({ data: { session } }) => {
-                    router.replace(session ? "/en" : "/auth/error?error=timeout")
+                    router.replace(session ? next : "/auth/error?error=timeout")
                 })
             }, 8000)
 
