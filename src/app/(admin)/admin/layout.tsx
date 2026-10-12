@@ -116,8 +116,8 @@ function AdminHeader() {
     const { profile, signOut } = useAuth()
 
     return (
-        <header className="sticky top-0 z-50 h-16 border-b border-border/50 bg-background/80 backdrop-blur-xl">
-            <div className="flex h-full items-center justify-between px-6 md:px-8">
+        <header className="sticky top-0 z-50 h-16 border-b border-border/50 bg-background/80 backdrop-blur-xl w-full">
+            <div className="flex h-full items-center justify-between px-4 sm:px-6 md:px-8 w-full">
                 {/* Mobile menu trigger */}
                 <Sheet>
                     <SheetTrigger asChild className="lg:hidden">
@@ -271,16 +271,16 @@ function AdminContent({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <div className="flex min-h-screen bg-background text-foreground">
+        <div className="flex min-h-screen bg-background text-foreground w-full overflow-x-hidden">
             {/* Desktop Sidebar */}
-            <aside className="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0 border-r border-border/50">
+            <aside className="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0 border-r border-border/50 bg-background z-30">
                 <SidebarContent userRole={profile.role} />
             </aside>
 
             {/* Main Content */}
-            <div className="flex-1 lg:pl-60">
+            <div className="flex-1 lg:pl-60 min-w-0 w-full flex flex-col">
                 <AdminHeader />
-                <main className="p-6 md:p-8">{children}</main>
+                <main className="p-4 sm:p-6 md:p-8 flex-1 min-w-0 w-full">{children}</main>
             </div>
         </div>
     )
