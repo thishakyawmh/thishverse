@@ -12,6 +12,7 @@ import { CopyLinkButton } from "@/components/copy-link-button"
 import { CommentSection, CommentSectionSkeleton } from "@/components/comment-section"
 import { PostCard } from "@/components/post-card"
 import { ImageCarousel } from "@/components/image-carousel"
+import { AdSlot } from "@/components/ad-slot"
 import { createClient } from "@/lib/supabase/client"
 import { formatDate, getReadingTime, transformGoogleDriveUrl } from "@/lib/utils"
 import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
@@ -269,8 +270,14 @@ export default async function PostPage({ params }: PostPageProps) {
                             </div>
                         )}
 
+                        {/* Top Ad Unit */}
+                        <AdSlot slot="below-title" lang={lang} />
+
                         {/* Content */}
                         <MarkdownRenderer content={post.content} />
+
+                        {/* End of Article Ad Unit */}
+                        <AdSlot slot="end-article" lang={lang} />
 
                         {/* Tags */}
                         {post.tags && post.tags.length > 0 && (

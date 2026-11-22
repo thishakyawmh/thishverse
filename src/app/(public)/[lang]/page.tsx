@@ -141,7 +141,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
                             <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mb-8 leading-relaxed font-normal">
                                 {isSriLankan
-                                    ? "Unlocking the besttech secrets for Sri Lanka."
+                                    ? "Unlocking the best tech secrets for Sri Lanka."
                                     : "Discovering the hidden corners of modern technology."
                                 }
                             </p>

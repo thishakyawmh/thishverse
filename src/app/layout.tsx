@@ -64,6 +64,11 @@ export const metadata: Metadata = {
     shortcut: "/images/logo.png",
     apple: "/images/logo.png",
   },
+  other: {
+    ...(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && {
+      "google-adsense-account": process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID,
+    }),
+  },
 };
 
 export default function RootLayout({
@@ -87,6 +92,14 @@ export default function RootLayout({
             `,
           }}
         />
+        {process.env.NEXT_PUBLIC_ADS_ENABLED === "true" && process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
+          <Script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <>
             <Script
