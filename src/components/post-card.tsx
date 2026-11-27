@@ -156,7 +156,7 @@ export function PostCard({ post, variant = "default", lang = "en" }: PostCardPro
                         </div>
                     )}
                     <div className="z-20">
-                        <CopyLinkButton postId={post.id} variant="icon" />
+                        <CopyLinkButton postId={post.id} slug={post.slug} lang={post.language || lang} variant="icon" />
                     </div>
                 </div>
             </div>

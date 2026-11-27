@@ -123,6 +123,17 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
     const postLang = post.language || lang || "en"
     const canonicalPath = `/${postLang}/posts/${post.slug}`
+    const rawImage = post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined
+    const images = rawImage
+        ? [
+            {
+                url: rawImage,
+                width: 1200,
+                height: 630,
+                alt: post.title,
+            },
+        ]
+        : undefined
 
     return {
         title: post.title,
@@ -138,14 +149,14 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
             publishedTime: post.published_at || undefined,
             modifiedTime: post.updated_at || undefined,
             authors: post.author?.full_name ? [post.author.full_name] : undefined,
-            images: post.cover_image_url ? [post.cover_image_url] : undefined,
+            images,
             locale: postLang === "si" ? "si_LK" : "en_US",
         },
         twitter: {
             card: "summary_large_image",
             title: post.title,
             description: post.excerpt || "",
-            images: post.cover_image_url ? [post.cover_image_url] : undefined,
+            images: rawImage ? [rawImage] : undefined,
         },
     }
 }
@@ -322,7 +333,7 @@ export default async function PostPage({ params }: PostPageProps) {
                                     Did you find this article helpful?
                                 </p>
                                 <div className="flex items-center gap-2">
-                                    <CopyLinkButton postId={post.id} variant="outline" />
+                                    <CopyLinkButton postId={post.id} slug={post.slug} lang={lang} variant="outline" />
                                     <LikeButton postId={post.id} initialLikes={post.like_count} />
                                 </div>
                             </div>

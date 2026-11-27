@@ -13,19 +13,23 @@ import { cn } from "@/lib/utils"
 
 interface CopyLinkButtonProps {
     postId: string
+    slug?: string
+    lang?: string
     variant?: "default" | "ghost" | "outline" | "icon"
     className?: string
 }
 
-export function CopyLinkButton({ postId, variant = "ghost", className }: CopyLinkButtonProps) {
+export function CopyLinkButton({ postId, slug, lang, variant = "ghost", className }: CopyLinkButtonProps) {
     const [copied, setCopied] = useState(false)
 
     const handleCopy = useCallback(async (e: React.MouseEvent) => {
         e.preventDefault()
         e.stopPropagation()
 
-        // Build the shareable URL using the post's unique ID
-        const shareUrl = `${window.location.origin}/posts/id/${postId}`
+        // Build the shareable URL: prefer canonical slug URL, fallback to ID route
+        const shareUrl = slug && lang
+            ? `${window.location.origin}/${lang}/posts/${slug}`
+            : `${window.location.origin}/posts/id/${postId}`
 
         try {
             await navigator.clipboard.writeText(shareUrl)
