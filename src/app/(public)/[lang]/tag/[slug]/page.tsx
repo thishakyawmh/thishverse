@@ -45,16 +45,33 @@ async function getPostsByTag(tagId: string, lang: string) {
 }
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
-    const { slug } = await params
+    const { slug, lang } = await params
     const tag = await getTag(slug)
 
     if (!tag) {
         return { title: "Tag Not Found" }
     }
 
+    const currentLang = lang || "en"
+    const path = `/${currentLang}/tag/${tag.slug}`
+
     return {
         title: `Posts tagged "${tag.name}"`,
         description: `Browse all articles tagged with ${tag.name}`,
+        alternates: {
+            canonical: path,
+            languages: {
+                en: `/en/tag/${tag.slug}`,
+                si: `/si/tag/${tag.slug}`,
+                "x-default": `/en/tag/${tag.slug}`,
+            },
+        },
+        openGraph: {
+            title: `Posts tagged "${tag.name}" | ThishVerse`,
+            description: `Browse all articles tagged with ${tag.name}`,
+            url: path,
+            locale: currentLang === "si" ? "si_LK" : "en_US",
+        },
     }
 }
 

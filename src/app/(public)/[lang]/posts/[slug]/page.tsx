@@ -15,6 +15,7 @@ import { ImageCarousel } from "@/components/image-carousel"
 import { AdSlot } from "@/components/ad-slot"
 import { createClient } from "@/lib/supabase/client"
 import { formatDate, getReadingTime, transformGoogleDriveUrl } from "@/lib/utils"
+import { getAbsoluteUrl } from "@/lib/site-url"
 import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
 import type { Comment, Profile } from "@/lib/types"
@@ -113,23 +114,32 @@ async function getRelatedPosts(postId: string, lang: string) {
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
-    const { slug } = await params
+    const { slug, lang } = await params
     const post = await getPost(slug)
 
     if (!post) {
         return { title: "Post Not Found" }
     }
 
+    const postLang = post.language || lang || "en"
+    const canonicalPath = `/${postLang}/posts/${post.slug}`
+
     return {
         title: post.title,
         description: post.excerpt || "",
+        alternates: {
+            canonical: canonicalPath,
+        },
         openGraph: {
             title: post.title,
             description: post.excerpt || "",
             type: "article",
+            url: canonicalPath,
             publishedTime: post.published_at || undefined,
+            modifiedTime: post.updated_at || undefined,
             authors: post.author?.full_name ? [post.author.full_name] : undefined,
             images: post.cover_image_url ? [post.cover_image_url] : undefined,
+            locale: postLang === "si" ? "si_LK" : "en_US",
         },
         twitter: {
             card: "summary_large_image",
@@ -157,12 +167,18 @@ export default async function PostPage({ params }: PostPageProps) {
     const relatedPosts = await getRelatedPosts(post.id, lang)
 
     // Structured data for SEO
+    const postLang = post.language || lang || "en"
+    const postUrl = getAbsoluteUrl(`/${postLang}/posts/${post.slug}`)
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "Article",
+        mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": postUrl,
+        },
         headline: post.title,
         description: post.excerpt,
-        image: post.cover_image_url,
+        image: post.cover_image_url || undefined,
         datePublished: post.published_at,
         dateModified: post.updated_at,
         author: {
@@ -172,6 +188,10 @@ export default async function PostPage({ params }: PostPageProps) {
         publisher: {
             "@type": "Organization",
             name: "ThishVerse",
+            logo: {
+                "@type": "ImageObject",
+                url: getAbsoluteUrl("/images/logo.png"),
+            },
         },
     }
 

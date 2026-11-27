@@ -1,8 +1,28 @@
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-    title: "Privacy Policy",
-    description: "ThishVerse Privacy Policy - How we collect, use, and protect your information.",
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params
+    const currentLang = lang || "en"
+    const path = `/${currentLang}/privacy`
+
+    return {
+        title: "Privacy Policy",
+        description: "ThishVerse Privacy Policy - How we collect, use, and protect your information.",
+        alternates: {
+            canonical: path,
+            languages: {
+                en: "/en/privacy",
+                si: "/si/privacy",
+                "x-default": "/en/privacy",
+            },
+        },
+        openGraph: {
+            title: "Privacy Policy | ThishVerse",
+            description: "ThishVerse Privacy Policy - How we collect, use, and protect your information.",
+            url: path,
+            locale: currentLang === "si" ? "si_LK" : "en_US",
+        },
+    }
 }
 
 export default function PrivacyPage() {

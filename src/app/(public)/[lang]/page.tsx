@@ -9,8 +9,40 @@ import { createClient } from "@/lib/supabase/client"
 import { getLanguageConfig, type Language } from "@/lib/language"
 import { ArrowRight, Sparkles, TrendingUp, Zap, BookOpen, Globe } from "lucide-react"
 import { transformGoogleDriveUrl } from "@/lib/utils"
+import type { Metadata } from "next"
 
 export const revalidate = 3600 // Revalidate at most once per hour
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params
+    const isSriLankan = lang === "si"
+    const title = isSriLankan
+        ? "ThishVerse - Decoding the Unknown (Sri Lankan Edition)"
+        : "ThishVerse - Decoding the Unknown"
+    const description = isSriLankan
+        ? "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech — Sri Lankan edition."
+        : "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech — Global edition."
+    const path = `/${lang}`
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: path,
+            languages: {
+                en: "/en",
+                si: "/si",
+                "x-default": "/en",
+            },
+        },
+        openGraph: {
+            title,
+            description,
+            url: path,
+            locale: isSriLankan ? "si_LK" : "en_US",
+        },
+    }
+}
 
 async function getFeaturedPosts(lang: Language) {
     const supabase = createClient()

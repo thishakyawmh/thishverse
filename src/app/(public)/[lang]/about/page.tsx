@@ -5,9 +5,29 @@ import { Separator } from "@/components/ui/separator"
 import { Users, Globe, Lightbulb, Heart, Code, Cpu } from "lucide-react"
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-    title: "About",
-    description: "Learn more about ThishVerse — your gateway to the universe of technology in English and Sinhala.",
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params
+    const currentLang = lang || "en"
+    const path = `/${currentLang}/about`
+
+    return {
+        title: "About",
+        description: "Learn more about ThishVerse — your gateway to the universe of technology in English and Sinhala.",
+        alternates: {
+            canonical: path,
+            languages: {
+                en: "/en/about",
+                si: "/si/about",
+                "x-default": "/en/about",
+            },
+        },
+        openGraph: {
+            title: "About | ThishVerse",
+            description: "Learn more about ThishVerse — your gateway to the universe of technology in English and Sinhala.",
+            url: path,
+            locale: currentLang === "si" ? "si_LK" : "en_US",
+        },
+    }
 }
 
 const values = [

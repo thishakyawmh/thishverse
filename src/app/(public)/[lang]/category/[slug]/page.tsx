@@ -45,16 +45,33 @@ async function getPostsByCategory(categoryId: string, lang: string) {
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
-    const { slug } = await params
+    const { slug, lang } = await params
     const category = await getCategory(slug)
 
     if (!category) {
         return { title: "Category Not Found" }
     }
 
+    const currentLang = lang || "en"
+    const path = `/${currentLang}/category/${category.slug}`
+
     return {
         title: category.name,
         description: category.description || `Browse all articles in ${category.name}`,
+        alternates: {
+            canonical: path,
+            languages: {
+                en: `/en/category/${category.slug}`,
+                si: `/si/category/${category.slug}`,
+                "x-default": `/en/category/${category.slug}`,
+            },
+        },
+        openGraph: {
+            title: `${category.name} | ThishVerse`,
+            description: category.description || `Browse all articles in ${category.name}`,
+            url: path,
+            locale: currentLang === "si" ? "si_LK" : "en_US",
+        },
     }
 }
 

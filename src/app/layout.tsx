@@ -6,6 +6,7 @@ import { AuthProvider } from "@/components/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
+import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
 
 const lexend = Lexend({
   variable: "--font-lexend",
@@ -27,6 +28,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: getMetadataBase(),
   title: {
     default: "ThishVerse - Decoding the Unknown",
     template: "%s | ThishVerse",
@@ -38,15 +40,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: process.env.NEXT_PUBLIC_SITE_URL,
+    url: getSiteUrl(),
     siteName: "ThishVerse",
     title: "ThishVerse - Decoding the Unknown",
     description: "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech.",
+    images: [
+      {
+        url: "/images/logo.png",
+        width: 512,
+        height: 512,
+        alt: "ThishVerse",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ThishVerse",
     description: "Decoding the Unknown — Global & Sri Lankan Editions",
+    images: ["/images/logo.png"],
   },
   robots: {
     index: true,

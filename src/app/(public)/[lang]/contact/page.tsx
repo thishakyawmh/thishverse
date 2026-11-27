@@ -6,9 +6,29 @@ import { Label } from "@/components/ui/label"
 import { Mail, MessageSquare, MapPin } from "lucide-react"
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-    title: "Contact",
-    description: "Get in touch with the ThishVerse team. We'd love to hear from you!",
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params
+    const currentLang = lang || "en"
+    const path = `/${currentLang}/contact`
+
+    return {
+        title: "Contact",
+        description: "Get in touch with the ThishVerse team. We'd love to hear from you!",
+        alternates: {
+            canonical: path,
+            languages: {
+                en: "/en/contact",
+                si: "/si/contact",
+                "x-default": "/en/contact",
+            },
+        },
+        openGraph: {
+            title: "Contact | ThishVerse",
+            description: "Get in touch with the ThishVerse team. We'd love to hear from you!",
+            url: path,
+            locale: currentLang === "si" ? "si_LK" : "en_US",
+        },
+    }
 }
 
 export default function ContactPage() {

@@ -10,9 +10,29 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { getLanguageConfig } from "@/lib/language"
 
-export const metadata: Metadata = {
-    title: "All Posts",
-    description: "Browse all technology articles, tutorials, and insights on ThishVerse.",
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params
+    const currentLang = lang || "en"
+    const path = `/${currentLang}/posts`
+
+    return {
+        title: "All Posts",
+        description: "Browse all technology articles, tutorials, and insights on ThishVerse.",
+        alternates: {
+            canonical: path,
+            languages: {
+                en: "/en/posts",
+                si: "/si/posts",
+                "x-default": "/en/posts",
+            },
+        },
+        openGraph: {
+            title: "All Posts | ThishVerse",
+            description: "Browse all technology articles, tutorials, and insights on ThishVerse.",
+            url: path,
+            locale: currentLang === "si" ? "si_LK" : "en_US",
+        },
+    }
 }
 
 interface PostsPageProps {

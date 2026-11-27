@@ -1,8 +1,28 @@
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-    title: "Terms of Service",
-    description: "ThishVerse Terms of Service - The rules and guidelines for using our platform.",
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params
+    const currentLang = lang || "en"
+    const path = `/${currentLang}/terms`
+
+    return {
+        title: "Terms of Service",
+        description: "ThishVerse Terms of Service - The rules and guidelines for using our platform.",
+        alternates: {
+            canonical: path,
+            languages: {
+                en: "/en/terms",
+                si: "/si/terms",
+                "x-default": "/en/terms",
+            },
+        },
+        openGraph: {
+            title: "Terms of Service | ThishVerse",
+            description: "ThishVerse Terms of Service - The rules and guidelines for using our platform.",
+            url: path,
+            locale: currentLang === "si" ? "si_LK" : "en_US",
+        },
+    }
 }
 
 export default function TermsPage() {
