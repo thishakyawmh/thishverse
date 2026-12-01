@@ -38,7 +38,7 @@ import { useAuth } from "@/components/auth-provider"
 import { toast } from "sonner"
 import { ArrowLeft, Save, Loader2, Trash2, ExternalLink, Images, ShieldAlert } from "lucide-react"
 import type { Category, Tag } from "@/lib/types"
-import { slugify, transformGoogleDriveUrl } from "@/lib/utils"
+import { sanitizeSlug, slugify, transformGoogleDriveUrl } from "@/lib/utils"
 
 // Dynamic import for RichTextEditor to avoid SSR issues
 const RichTextEditor = dynamic(
@@ -195,9 +195,11 @@ export default function EditPostPage({ params }: EditPostPageProps) {
                 ? new Date().toISOString()
                 : formData.published_at
 
+            const finalSlug = sanitizeSlug(formData.slug, formData.title) || formData.slug
+
             const updateData: Record<string, unknown> = {
                 title: formData.title,
-                slug: formData.slug,
+                slug: finalSlug,
                 excerpt: formData.excerpt,
                 content: formData.content,
                 cover_image_url: transformGoogleDriveUrl(formData.cover_image_url) || null,
@@ -239,13 +241,13 @@ export default function EditPostPage({ params }: EditPostPageProps) {
             await supabase.from("post_tags").delete().eq("post_id", id)
             if (formData.selectedTags.length > 0) {
                 console.log("🏷️ Resolving tag IDs for names:", formData.selectedTags)
-                
+
                 // 1. Fetch existing tags matching selected tag names
                 const { data: existingTags, error: fetchError } = await supabase
                     .from("tags")
                     .select("id, name")
                     .in("name", formData.selectedTags)
-                
+
                 if (fetchError) {
                     console.error("⚠️ Fetching existing tags failed:", fetchError)
                     throw fetchError
@@ -443,6 +445,14 @@ export default function EditPostPage({ params }: EditPostPageProps) {
                                     id="slug"
                                     value={formData.slug}
                                     onChange={(e) => setFormData((prev) => ({ ...prev, slug: e.target.value }))}
+                                    onBlur={() => {
+                                        if (formData.slug.trim()) {
+                                            setFormData((prev) => ({
+                                                ...prev,
+                                                slug: sanitizeSlug(prev.slug, prev.title),
+                                            }))
+                                        }
+                                    }}
                                 />
                             </div>
 

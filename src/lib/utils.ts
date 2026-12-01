@@ -34,18 +34,24 @@ export function slugify(text: string): string {
 
 /**
  * Normalizes a user-provided or auto-generated slug into a URL-safe slug.
+ * Decodes percent-encoded characters (e.g. %20) first so pasting encoded URLs converts cleanly.
  * Falls back to replacing whitespace with hyphens for non-ASCII slugs (e.g. Sinhala).
  */
 export function sanitizeSlug(rawSlug: string, fallbackTitle: string = ""): string {
-  const source = rawSlug.trim() || fallbackTitle.trim()
+  let source = rawSlug.trim() || fallbackTitle.trim()
+  try {
+    source = decodeURIComponent(source)
+  } catch {
+    // Keep original if malformed percent-encoding
+  }
   const asciiSlug = slugify(source).replace(/^-+|-+$/g, "")
   if (asciiSlug) return asciiSlug
   return source.toLowerCase().replace(/\s+/g, "-").replace(/--+/g, "-").replace(/^-+|-+$/g, "")
 }
 
 /**
- * Returns unique raw and URL-decoded candidates for a dynamic route slug param.
- * Handles cases where Next.js passes percent-encoded segments (e.g. spaces as %20).
+ * Returns unique raw, URL-decoded, and sanitized candidates for a dynamic route slug param.
+ * Handles cases where Next.js passes percent-encoded segments or legacy un-slugified URLs.
  */
 export function getSlugCandidates(rawSlug: string): string[] {
   let decoded = rawSlug
@@ -54,7 +60,8 @@ export function getSlugCandidates(rawSlug: string): string[] {
   } catch {
     decoded = rawSlug
   }
-  return Array.from(new Set([rawSlug, decoded]))
+  const sanitized = sanitizeSlug(decoded)
+  return Array.from(new Set([rawSlug, decoded, sanitized].filter(Boolean)))
 }
 
 export function getReadingTime(content: string): number {
@@ -77,24 +84,24 @@ export function generateExcerpt(content: string, maxLength: number = 160): strin
     .replace(/`{1,3}[^`]*`{1,3}/g, '')
     .replace(/\n+/g, ' ')
     .trim()
-  
+
   return truncate(plainText, maxLength)
 }
 
 export function transformGoogleDriveUrl(url: string | null | undefined): string {
   if (!url) return ""
-  
+
   if (url.includes("drive.google.com") || url.includes("docs.google.com")) {
     const fileIdMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)
     if (fileIdMatch && fileIdMatch[1]) {
       return `https://drive.google.com/uc?export=download&id=${fileIdMatch[1]}`
     }
-    
+
     const idParamMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/)
     if (idParamMatch && idParamMatch[1]) {
       return `https://drive.google.com/uc?export=download&id=${idParamMatch[1]}`
     }
   }
-  
+
   return url
 }

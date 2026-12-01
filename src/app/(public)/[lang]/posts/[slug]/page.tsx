@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
@@ -175,6 +175,17 @@ export default async function PostPage({ params }: PostPageProps) {
 
     if (!post) {
         notFound()
+    }
+
+    let decodedSlug = slug
+    try {
+        decodedSlug = decodeURIComponent(slug)
+    } catch {
+        decodedSlug = slug
+    }
+
+    if (decodedSlug !== post.slug) {
+        permanentRedirect(`/${post.language || lang}/posts/${encodeURIComponent(post.slug)}`)
     }
 
     const readingTime = getReadingTime(post.content)
