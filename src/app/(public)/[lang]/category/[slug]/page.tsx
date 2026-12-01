@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { PostCard } from "@/components/post-card"
 import { createClient } from "@/lib/supabase/server"
+import { getSlugCandidates } from "@/lib/utils"
 import type { Metadata } from "next"
 export const revalidate = 3600 // Revalidate at most once per hour
 
@@ -10,13 +11,14 @@ interface CategoryPageProps {
 
 async function getCategory(slug: string) {
     const supabase = await createClient()
+    const candidates = getSlugCandidates(slug)
     const { data } = await supabase
         .from("categories")
         .select("*")
-        .eq("slug", slug)
-        .single()
+        .in("slug", candidates)
+        .limit(1)
 
-    return data
+    return data?.[0] || null
 }
 
 async function getPostsByCategory(categoryId: string, lang: string) {

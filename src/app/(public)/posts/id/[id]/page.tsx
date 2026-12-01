@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PostByIdRootPageProps): Promi
     }
 
     const postLang = post.language || "en"
-    const canonicalPath = `/${postLang}/posts/${post.slug}`
+    const canonicalPath = `/${postLang}/posts/${encodeURIComponent(post.slug)}`
     const rawImage = post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined
     const images = rawImage
         ? [
@@ -91,5 +91,5 @@ export default async function PostByIdRootPage({ params }: PostByIdRootPageProps
     }
 
     // Redirect to the post's canonical URL in its correct language code
-    redirect(`/${post.language || "en"}/posts/${post.slug}`)
+    redirect(`/${post.language || "en"}/posts/${encodeURIComponent(post.slug)}`)
 }

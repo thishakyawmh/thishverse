@@ -107,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const postPages: MetadataRoute.Sitemap = (posts || [])
         .filter((post) => Boolean(post.slug))
         .map((post) => ({
-            url: `${baseUrl}/${post.language || "en"}/posts/${post.slug}`,
+            url: `${baseUrl}/${post.language || "en"}/posts/${encodeURIComponent(post.slug)}`,
             lastModified: post.updated_at ? new Date(post.updated_at) : new Date(),
             changeFrequency: "weekly" as const,
             priority: 0.8,

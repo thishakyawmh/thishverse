@@ -23,7 +23,7 @@ import { Separator } from "@/components/ui/separator"
 import { GalleryEditor } from "@/components/image-carousel"
 import { createClient } from "@/lib/supabase/client"
 import { useAuth } from "@/components/auth-provider"
-import { slugify, transformGoogleDriveUrl } from "@/lib/utils"
+import { sanitizeSlug, slugify, transformGoogleDriveUrl } from "@/lib/utils"
 import { toast } from "sonner"
 import { ArrowLeft, Save, Loader2, Images } from "lucide-react"
 import type { Category, Tag } from "@/lib/types"
@@ -42,6 +42,7 @@ export default function NewPostPage() {
     const [isLoading, setIsLoading] = useState(false)
     const [categories, setCategories] = useState<Category[]>([])
     const [tagInput, setTagInput] = useState("")
+    const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false)
 
     const [formData, setFormData] = useState({
         title: "",
@@ -70,7 +71,7 @@ export default function NewPostPage() {
         setFormData((prev) => ({
             ...prev,
             title,
-            slug: prev.slug || slugify(title),
+            slug: isSlugManuallyEdited ? prev.slug : sanitizeSlug(title),
         }))
     }
 
@@ -135,9 +136,11 @@ export default function NewPostPage() {
             const status = publish ? "published" : formData.status
             const published_at = publish ? new Date().toISOString() : null
 
+            const finalSlug = sanitizeSlug(formData.slug, formData.title) || `post-${Date.now()}`
+
             const postData: Record<string, unknown> = {
                 title: formData.title,
-                slug: formData.slug || slugify(formData.title),
+                slug: finalSlug,
                 excerpt: formData.excerpt,
                 content: formData.content,
                 cover_image_url: transformGoogleDriveUrl(formData.cover_image_url) || null,
@@ -299,7 +302,19 @@ export default function NewPostPage() {
                                     id="slug"
                                     placeholder="post-url-slug"
                                     value={formData.slug}
-                                    onChange={(e) => setFormData((prev) => ({ ...prev, slug: e.target.value }))}
+                                    onChange={(e) => {
+                                        const val = e.target.value
+                                        setIsSlugManuallyEdited(val.trim().length > 0)
+                                        setFormData((prev) => ({ ...prev, slug: val }))
+                                    }}
+                                    onBlur={() => {
+                                        if (formData.slug.trim()) {
+                                            setFormData((prev) => ({
+                                                ...prev,
+                                                slug: sanitizeSlug(prev.slug, prev.title),
+                                            }))
+                                        }
+                                    }}
                                 />
                             </div>
 

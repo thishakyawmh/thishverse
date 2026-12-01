@@ -32,6 +32,31 @@ export function slugify(text: string): string {
     .trim()
 }
 
+/**
+ * Normalizes a user-provided or auto-generated slug into a URL-safe slug.
+ * Falls back to replacing whitespace with hyphens for non-ASCII slugs (e.g. Sinhala).
+ */
+export function sanitizeSlug(rawSlug: string, fallbackTitle: string = ""): string {
+  const source = rawSlug.trim() || fallbackTitle.trim()
+  const asciiSlug = slugify(source).replace(/^-+|-+$/g, "")
+  if (asciiSlug) return asciiSlug
+  return source.toLowerCase().replace(/\s+/g, "-").replace(/--+/g, "-").replace(/^-+|-+$/g, "")
+}
+
+/**
+ * Returns unique raw and URL-decoded candidates for a dynamic route slug param.
+ * Handles cases where Next.js passes percent-encoded segments (e.g. spaces as %20).
+ */
+export function getSlugCandidates(rawSlug: string): string[] {
+  let decoded = rawSlug
+  try {
+    decoded = decodeURIComponent(rawSlug)
+  } catch {
+    decoded = rawSlug
+  }
+  return Array.from(new Set([rawSlug, decoded]))
+}
+
 export function getReadingTime(content: string): number {
   const wordsPerMinute = 200
   const words = content.trim().split(/\s+/).length

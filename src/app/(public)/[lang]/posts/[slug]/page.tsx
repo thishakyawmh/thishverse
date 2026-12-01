@@ -14,7 +14,7 @@ import { PostCard } from "@/components/post-card"
 import { ImageCarousel } from "@/components/image-carousel"
 import { AdSlot } from "@/components/ad-slot"
 import { createClient } from "@/lib/supabase/client"
-import { formatDate, getReadingTime, transformGoogleDriveUrl } from "@/lib/utils"
+import { formatDate, getReadingTime, getSlugCandidates, transformGoogleDriveUrl } from "@/lib/utils"
 import { getAbsoluteUrl } from "@/lib/site-url"
 import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
@@ -43,10 +43,11 @@ interface PostPageProps {
     params: Promise<{ slug: string; lang: string }>
 }
 
-async function getPost(slug: string) {
+async function getPost(slug: string, lang?: string) {
     const supabase = createClient()
+    const slugCandidates = getSlugCandidates(slug)
 
-    const { data: post } = await supabase
+    const { data: posts } = await supabase
         .from("posts")
         .select(`
       *,
@@ -54,9 +55,11 @@ async function getPost(slug: string) {
       categories:post_categories(category:categories(*)),
       tags:post_tags(tag:tags(*))
     `)
-        .eq("slug", slug)
+        .in("slug", slugCandidates)
         .eq("status", "published")
-        .single()
+        .limit(5)
+
+    const post = (lang ? posts?.find((p) => p.language === lang) : undefined) || posts?.[0]
 
     if (!post) return null
 
@@ -115,14 +118,14 @@ async function getRelatedPosts(postId: string, lang: string) {
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
     const { slug, lang } = await params
-    const post = await getPost(slug)
+    const post = await getPost(slug, lang)
 
     if (!post) {
         return { title: "Post Not Found" }
     }
 
     const postLang = post.language || lang || "en"
-    const canonicalPath = `/${postLang}/posts/${post.slug}`
+    const canonicalPath = `/${postLang}/posts/${encodeURIComponent(post.slug)}`
     const rawImage = post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined
     const images = rawImage
         ? [
@@ -168,7 +171,7 @@ async function CommentsWrapper({ postId }: { postId: string }) {
 
 export default async function PostPage({ params }: PostPageProps) {
     const { slug, lang } = await params
-    const post = await getPost(slug)
+    const post = await getPost(slug, lang)
 
     if (!post) {
         notFound()
@@ -179,7 +182,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
     // Structured data for SEO
     const postLang = post.language || lang || "en"
-    const postUrl = getAbsoluteUrl(`/${postLang}/posts/${post.slug}`)
+    const postUrl = getAbsoluteUrl(`/${postLang}/posts/${encodeURIComponent(post.slug)}`)
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "Article",

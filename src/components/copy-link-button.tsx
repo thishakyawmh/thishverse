@@ -28,7 +28,7 @@ export function CopyLinkButton({ postId, slug, lang, variant = "ghost", classNam
 
         // Build the shareable URL: prefer canonical slug URL, fallback to ID route
         const shareUrl = slug && lang
-            ? `${window.location.origin}/${lang}/posts/${slug}`
+            ? `${window.location.origin}/${lang}/posts/${encodeURIComponent(slug)}`
             : `${window.location.origin}/posts/id/${postId}`
 
         try {

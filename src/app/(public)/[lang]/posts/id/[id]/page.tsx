@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PostByIdPageProps): Promise<M
     }
 
     const postLang = post.language || lang || "en"
-    const canonicalPath = `/${postLang}/posts/${post.slug}`
+    const canonicalPath = `/${postLang}/posts/${encodeURIComponent(post.slug)}`
     const rawImage = post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined
     const images = rawImage
         ? [
@@ -89,5 +89,5 @@ export default async function PostByIdPage({ params }: PostByIdPageProps) {
     }
 
     // Redirect to the canonical slug-based URL
-    redirect(`/${post.language || lang}/posts/${post.slug}`)
+    redirect(`/${post.language || lang}/posts/${encodeURIComponent(post.slug)}`)
 }

@@ -28,7 +28,7 @@ export async function GET() {
       const authorData = post.author as unknown as { full_name: string } | null
       const author = authorData?.full_name || siteName
       const postLang = post.language || "en"
-      const postLink = `${baseUrl}/${postLang}/posts/${post.slug}`
+      const postLink = `${baseUrl}/${postLang}/posts/${encodeURIComponent(post.slug)}`
 
       return `
     <item>
