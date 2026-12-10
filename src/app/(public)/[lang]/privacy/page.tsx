@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             <div className="max-w-3xl mx-auto prose dark:prose-invert">
                 <h1>Privacy Policy</h1>
                 <p className="lead">
-                    Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                    Last updated: December 10, 2026
                 </p>
 
                 <h2>Introduction</h2>
@@ -76,7 +76,39 @@ export default function PrivacyPage() {
                 <ul>
                     <li><strong>Google OAuth:</strong> For authentication</li>
                     <li><strong>Supabase:</strong> For database and authentication services</li>
-                    <li><strong>Google AdSense:</strong> For displaying advertisements (when enabled)</li>
+                    <li><strong>Google Analytics:</strong> For measuring website traffic and understanding reader engagement</li>
+                    <li><strong>Google AdSense:</strong> For displaying advertisements</li>
+                </ul>
+
+                <h2>Advertising &amp; Cookies (Google AdSense)</h2>
+                <p>
+                    Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior
+                    visits to this website or other websites on the internet.
+                </p>
+                <ul>
+                    <li>
+                        Google&apos;s use of advertising cookies enables it and its partners to serve ads to you
+                        based on your visit to ThishVerse and/or other sites on the internet.
+                    </li>
+                    <li>
+                        You may opt out of personalized advertising by visiting{" "}
+                        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+                            Google Ads Settings
+                        </a>
+                        . Alternatively, you can opt out of third-party vendors&apos; use of cookies for personalized
+                        advertising by visiting{" "}
+                        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
+                            www.aboutads.info
+                        </a>
+                        .
+                    </li>
+                    <li>
+                        For more details on how Google uses data when you use our site, please review{" "}
+                        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+                            How Google uses information from sites or apps that use our services
+                        </a>
+                        .
+                    </li>
                 </ul>
 
                 <h2>Your Rights</h2>

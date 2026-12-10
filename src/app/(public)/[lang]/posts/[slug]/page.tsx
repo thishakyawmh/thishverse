@@ -247,7 +247,7 @@ export default async function PostPage({ params }: PostPageProps) {
                             {post.categories && post.categories.length > 0 && (
                                 <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
                                     {post.categories.map((category: { id: string; name: string; slug: string }) => (
-                                        <Link key={category.id} href={`/category/${category.slug}`}>
+                                        <Link key={category.id} href={`/${lang}/category/${category.slug}`}>
                                             <Badge variant="secondary" className="hover:bg-primary hover:text-primary-foreground transition-colors text-xs sm:text-sm">
                                                 {category.name}
                                             </Badge>
@@ -330,7 +330,7 @@ export default async function PostPage({ params }: PostPageProps) {
                                 <div className="flex flex-wrap items-center gap-2">
                                     <span className="text-sm text-muted-foreground">Tags:</span>
                                     {post.tags.map((tag: { id: string; name: string; slug: string }) => (
-                                        <Link key={tag.id} href={`/tag/${tag.slug}`}>
+                                        <Link key={tag.id} href={`/${lang}/tag/${tag.slug}`}>
                                             <Badge variant="outline" className="hover:bg-secondary transition-colors">
                                                 {tag.name}
                                             </Badge>
