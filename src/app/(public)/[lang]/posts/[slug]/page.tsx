@@ -196,14 +196,15 @@ export default async function PostPage({ params }: PostPageProps) {
     const postUrl = getAbsoluteUrl(`/${postLang}/posts/${encodeURIComponent(post.slug)}`)
     const structuredData = {
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": "BlogPosting",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": postUrl,
         },
         headline: post.title,
         description: post.excerpt,
-        image: post.cover_image_url || undefined,
+        image: post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined,
+        inLanguage: postLang === "si" ? "si-LK" : "en",
         datePublished: post.published_at,
         dateModified: post.updated_at,
         author: {

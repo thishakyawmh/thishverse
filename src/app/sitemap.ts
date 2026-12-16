@@ -10,19 +10,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Get all published posts
     const { data: posts } = await supabase
         .from("posts")
-        .select("slug, language, updated_at")
+        .select("slug, language, updated_at, post_categories(category:categories(slug)), post_tags(tag:tags(slug))")
         .eq("status", "published")
         .order("published_at", { ascending: false })
-
-    // Get all categories
-    const { data: categories } = await supabase
-        .from("categories")
-        .select("slug")
-
-    // Get all tags
-    const { data: tags } = await supabase
-        .from("tags")
-        .select("slug")
 
     const langs = [...SUPPORTED_LANGUAGES]
 
@@ -103,51 +93,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })),
     ]
 
-    // Post pages with correct post language prefix
-    const postPages: MetadataRoute.Sitemap = (posts || [])
-        .filter((post) => Boolean(post.slug))
-        .map((post) => ({
-            url: `${baseUrl}/${post.language || "en"}/posts/${encodeURIComponent(post.slug)}`,
-            lastModified: post.updated_at ? new Date(post.updated_at) : new Date(),
-            changeFrequency: "weekly" as const,
-            priority: 0.8,
-        }))
-
-    // Category pages in both languages with alternates
-    const categoryPages: MetadataRoute.Sitemap = (categories || [])
-        .filter((category) => Boolean(category.slug))
-        .flatMap((category) =>
-            langs.map((lang) => ({
-                url: `${baseUrl}/${lang}/category/${category.slug}`,
-                lastModified: new Date(),
+    type PublishedPost = NonNullable<typeof posts>[number] & {
+        post_categories?: { category: { slug: string } | null }[] | null
+        post_tags?: { tag: { slug: string } | null }[] | null
+    }
+    const publishedPosts = (posts || []) as PublishedPost[]
+    const postPages: MetadataRoute.Sitemap = publishedPosts
+        .filter((post) => Boolean(post.slug) && langs.includes(post.language as typeof langs[number]))
+        .map((post) => {
+            const translated = publishedPosts.find((candidate) => candidate.language !== post.language && candidate.slug === post.slug)
+            const languageAlternates: Record<string, string> = {}
+            if (translated) {
+                languageAlternates[post.language] = `${baseUrl}/${post.language}/posts/${encodeURIComponent(post.slug)}`
+                languageAlternates[translated.language] = `${baseUrl}/${translated.language}/posts/${encodeURIComponent(translated.slug)}`
+            }
+            return {
+                url: `${baseUrl}/${post.language}/posts/${encodeURIComponent(post.slug)}`,
+                lastModified: post.updated_at ? new Date(post.updated_at) : new Date(),
                 changeFrequency: "weekly" as const,
-                priority: 0.6,
-                alternates: {
-                    languages: {
-                        en: `${baseUrl}/en/category/${category.slug}`,
-                        si: `${baseUrl}/si/category/${category.slug}`,
-                    },
-                },
-            }))
-        )
+                priority: 0.8,
+                ...(translated ? { alternates: { languages: languageAlternates } } : {}),
+            }
+        })
 
-    // Tag pages in both languages with alternates
-    const tagPages: MetadataRoute.Sitemap = (tags || [])
-        .filter((tag) => Boolean(tag.slug))
-        .flatMap((tag) =>
-            langs.map((lang) => ({
-                url: `${baseUrl}/${lang}/tag/${tag.slug}`,
-                lastModified: new Date(),
-                changeFrequency: "weekly" as const,
-                priority: 0.5,
-                alternates: {
-                    languages: {
-                        en: `${baseUrl}/en/tag/${tag.slug}`,
-                        si: `${baseUrl}/si/tag/${tag.slug}`,
-                    },
-                },
-            }))
-        )
+    const categoryLanguagePairs = new Set<string>()
+    const tagLanguagePairs = new Set<string>()
+    for (const post of publishedPosts) {
+        if (!langs.includes(post.language as typeof langs[number])) continue
+        for (const item of post.post_categories || []) if (item.category?.slug) categoryLanguagePairs.add(`${post.language}:${item.category.slug}`)
+        for (const item of post.post_tags || []) if (item.tag?.slug) tagLanguagePairs.add(`${post.language}:${item.tag.slug}`)
+    }
+    const categoryPages: MetadataRoute.Sitemap = [...categoryLanguagePairs].map((key) => {
+        const [lang, slug] = key.split(":")
+        return { url: `${baseUrl}/${lang}/category/${encodeURIComponent(slug)}`, changeFrequency: "weekly", priority: 0.6 }
+    })
+    const tagPages: MetadataRoute.Sitemap = [...tagLanguagePairs].map((key) => {
+        const [lang, slug] = key.split(":")
+        return { url: `${baseUrl}/${lang}/tag/${encodeURIComponent(slug)}`, changeFrequency: "weekly", priority: 0.5 }
+    })
 
     return [...staticPages, ...postPages, ...categoryPages, ...tagPages]
 }
