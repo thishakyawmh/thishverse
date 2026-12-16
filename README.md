@@ -56,7 +56,7 @@ The dashboard is available at `/admin` to users with the required permissions.
 - Article view tracking with duplicate-view protection per visitor and day.
 - Scheduled keep-alive endpoint configured through Vercel Cron.
 
-## Technology stack #
+## Technology stack 
 
 | Area | Technologies |
 |---|---|
