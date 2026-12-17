@@ -22,7 +22,7 @@ export function Footer() {
 
     return (
         <footer className="bg-card border-t py-6 sm:py-8 text-xs text-muted-foreground">
-            <div className="container mx-auto px-6 md:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="container mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                 {/* Brand & Copyright */}
                 <div className="flex flex-col sm:flex-row items-center gap-4">
                     <Link href={`/${lang}`} className="flex items-center gap-2 group">
@@ -33,7 +33,7 @@ export function Footer() {
                                 className="h-full w-full object-contain"
                             />
                         </div>
-                        <span className="text-base font-bold tracking-tight" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                        <span className="text-base font-bold tracking-tight" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>
                             <span className="gradient-text">THISH</span>
                             <span className="text-foreground">VERSE</span>
                         </span>

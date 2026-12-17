@@ -56,7 +56,7 @@ const values = [
 export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
     const { lang } = await params
     return (
-        <div className="container mx-auto px-6 md:px-8 py-12 wrap-break-word">
+        <div className="container mx-auto px-8 py-12 wrap-break-word">
             <div className="max-w-3xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12">
@@ -72,7 +72,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                             />
                         </div>
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-black tracking-tighter mb-4 uppercase wrap-break-word" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                    <h1 className="text-3xl sm:text-4xl font-black tracking-tighter mb-4 uppercase wrap-break-word" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>
                         About <span className="gradient-text">ThishVerse</span>
                     </h1>
                     <p className="text-xl text-muted-foreground font-medium italic opacity-70">

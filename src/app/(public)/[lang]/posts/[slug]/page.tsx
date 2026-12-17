@@ -229,7 +229,7 @@ export default async function PostPage({ params }: PostPageProps) {
             />
             <ViewTracker postId={post.id} />
 
-            <article className="container mx-auto px-6 md:px-8 py-6 sm:py-8 md:py-12 wrap-break-word animate-page-fade">
+            <article className="container mx-auto px-8 py-6 sm:py-8 md:py-12 wrap-break-word animate-page-fade">
                 {/* Back link */}
                 <Link
                     href={`/${lang}/posts`}

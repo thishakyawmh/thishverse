@@ -148,7 +148,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <div className="min-h-screen animate-page-fade">
             {/* Hero Section */}
             <section className="relative border-b pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-32 bg-muted/10">
-                <div className="container mx-auto px-6 md:px-8">
+                <div className="container mx-auto px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                         {/* Hero Content - Left Aligned */}
                         <div className="text-left order-2 lg:order-1 flex flex-col justify-center">
@@ -166,7 +166,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                 </Badge>
                             </div>
 
-                            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-4 wrap-break-word leading-[1.1]" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-4 wrap-break-word leading-[1.1]" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>
                                 <span className="opacity-90">Welcome to </span>
                                 <span className="gradient-text">ThishVerse</span>
                             </h1>
@@ -215,7 +215,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
             {/* Featured & Latest Content (Only show if there are posts) */}
             <section className="pt-10 sm:pt-12 pb-20 sm:pb-24">
-                <div className="container mx-auto px-6 md:px-8">
+                <div className="container mx-auto px-8">
                     {(heroPost || recentPosts.length > 0) && (
                         <div className="flex flex-col gap-8 mt-6 sm:mt-8">
                             {/* Section Header */}
@@ -239,7 +239,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
             {/* Categories Section */}
             <section className="py-12 sm:py-16 bg-muted/10 border-b">
-                <div className="container mx-auto px-6 md:px-8">
+                <div className="container mx-auto px-8">
                     <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-8 sm:mb-10 gap-4">
                         <div className="max-w-xl">
                             <Badge className="mb-2 bg-primary/10 text-primary border-none shadow-none rounded-md text-[10px] font-semibold">Explore</Badge>
@@ -284,7 +284,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
             {/* Latest Content */}
             <section className="py-12 sm:py-16">
-                <div className="container mx-auto px-6 md:px-8">
+                <div className="container mx-auto px-8">
                     <div className="mb-8 sm:mb-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
                         <div className="max-w-2xl">
                             <Badge className="mb-2 bg-primary/10 text-primary border-none shadow-none rounded-md text-[10px] font-semibold">Feed</Badge>

@@ -73,7 +73,7 @@ export function Navbar() {
                 ? "bg-background/85 backdrop-blur-xl border-b shadow-sm"
                 : "bg-background/60 backdrop-blur-md"
         )}>
-            <div className="container mx-auto px-6 md:px-8">
+            <div className="container mx-auto px-8">
                 <div className="flex h-16 sm:h-18 items-center justify-between py-2">
                     {/* Logo Section */}
                     <div className="flex-1 flex justify-start">
@@ -86,7 +86,7 @@ export function Navbar() {
                                 />
                             </div>
                             <div className="flex flex-col text-left">
-                                <span className="text-lg sm:text-xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                                <span className="text-lg sm:text-xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>
                                     <span className="gradient-text">THISH</span>
                                     <span className="text-foreground">VERSE</span>
                                 </span>

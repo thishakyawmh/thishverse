@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lexend, Poppins, Inter } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
@@ -8,22 +8,9 @@ import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
 import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
 
-const lexend = Lexend({
-  variable: "--font-lexend",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
+  subsets: ["latin", "sinhala"],
   display: "swap",
 });
 
@@ -131,7 +118,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${lexend.variable} ${poppins.variable} ${inter.variable} font-sans antialiased`}
+        className={`${googleSans.variable} font-sans antialiased`}
       >
         <NextTopLoader
           color="#4f46e5"

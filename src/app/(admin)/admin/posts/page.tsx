@@ -224,7 +224,7 @@ export default function AdminPostsPage() {
             {/* Top Bar with Title and New Post CTA */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-poppins)' }}>
+                    <h1 className="text-2xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>
                         Posts
                     </h1>
                     <p className="text-muted-foreground text-sm mt-0.5">

@@ -88,7 +88,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     const posts = await getPostsByCategory(category.id, lang)
 
     return (
-        <div className="container mx-auto px-6 md:px-8 py-12">
+        <div className="container mx-auto px-8 py-12">
             <div className="mb-10">
                 <h1 className="text-3xl md:text-4xl font-bold mb-3">{category.name}</h1>
                 {category.description && (

@@ -54,8 +54,8 @@ function SidebarContent({ onItemClick, userRole }: { onItemClick?: () => void; u
                     </div>
                     <div>
                         <div className="flex items-center gap-0.5 leading-none">
-                            <span className="text-lg font-black tracking-tighter gradient-text" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>Thish</span>
-                            <span className="text-lg font-black tracking-tighter" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>Verse</span>
+                            <span className="text-lg font-black tracking-tighter gradient-text" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>Thish</span>
+                            <span className="text-lg font-black tracking-tighter" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>Verse</span>
                         </div>
                         <p className="text-[10px] text-muted-foreground font-black tracking-widest uppercase mt-0.5 opacity-70">
                             Dashboard
@@ -143,7 +143,7 @@ function AdminHeader() {
                             className="object-contain" 
                         />
                     </div>
-                    <span className="text-base font-black tracking-tighter" style={{ fontFamily: 'var(--font-poppins)' }}>
+                    <span className="text-base font-black tracking-tighter" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>
                         <span className="gradient-text">THISH</span>VERSE
                     </span>
                 </div>
@@ -222,7 +222,7 @@ function AdminContent({ children }: { children: React.ReactNode }) {
                     />
                 </div>
                 <div className="flex flex-col items-center">
-                    <span className="text-xl font-black tracking-tighter" style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+                    <span className="text-xl font-black tracking-tighter" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>
                         <span className="gradient-text">THISH</span>VERSE
                     </span>
                     <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mt-1 opacity-60">
@@ -250,7 +250,7 @@ function AdminContent({ children }: { children: React.ReactNode }) {
                     <div className="h-14 w-14 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4 font-black text-2xl text-destructive">
                         !
                     </div>
-                    <h1 className="text-xl font-black mb-2 tracking-tight" style={{ fontFamily: 'var(--font-poppins)' }}>Access Denied</h1>
+                    <h1 className="text-xl font-black mb-2 tracking-tight" style={{ fontFamily: 'var(--font-google-sans), sans-serif' }}>Access Denied</h1>
                     <p className="text-sm text-muted-foreground mb-6 leading-relaxed font-medium">
                         {profile?.role === "reader"
                             ? "Your account has Reader access. Admin features are reserved for ThishVerse staff."

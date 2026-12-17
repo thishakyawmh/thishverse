@@ -5,7 +5,7 @@
 
 /* ═══════════════════════════════════════════════
    ThishVerse — Design System
-   Typography: Poppins (headings) + Inter (body)
+   Typography: Google Sans (headings & body)
    Accent: #4F46E5 (Indigo 600)
    ═══════════════════════════════════════════════ */
 
@@ -13,8 +13,8 @@
   --radius: 0.625rem;
 
   /* Font families */
-  --font-body: var(--font-lexend), "Lexend", system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-google-sans), "Google Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-google-sans), "Google Sans", system-ui, -apple-system, sans-serif;
 
   /* Light Mode — Clean, Crisp, Professional */
   --background: 0 0% 100%;          /* #FFFFFF */
@@ -131,14 +131,22 @@
   --font-sans: var(--font-body);
 }
 
+/* Fixed 32px horizontal margins up to 1400px max-width (no stepped breakpoint jumps) */
+@utility container {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
 @layer base {
   * {
     @apply border-border;
   }
 
   body {
-    --font-body: var(--font-lexend), "Lexend", system-ui, -apple-system, sans-serif;
-    --font-heading: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+    --font-body: var(--font-google-sans), "Google Sans", system-ui, -apple-system, sans-serif;
+    --font-heading: var(--font-google-sans), "Google Sans", system-ui, -apple-system, sans-serif;
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
     font-feature-settings: "rlig" 1, "calt" 1;
@@ -148,7 +156,7 @@
     scroll-behavior: smooth;
   }
 
-  /* Heading typography — Poppins */
+  /* Heading typography — Google Sans */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -263,7 +271,7 @@
 .prose {
   --tw-prose-links: hsl(var(--primary));
   --tw-prose-code: hsl(var(--primary));
-  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-google-sans), "Google Sans", system-ui, -apple-system, sans-serif;
 }
 
 .prose h1, .prose h2, .prose h3, .prose h4 {

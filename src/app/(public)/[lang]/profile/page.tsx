@@ -58,7 +58,7 @@ export default function ProfilePage() {
 
     if (loading || !profile) {
         return (
-            <div className="container mx-auto px-6 md:px-8 py-12">
+            <div className="container mx-auto px-8 py-12">
                 <div className="max-w-2xl mx-auto">
                     <Card>
                         <CardContent className="p-8">
@@ -78,7 +78,7 @@ export default function ProfilePage() {
     }
 
     return (
-        <div className="container mx-auto px-6 md:px-8 py-12">
+        <div className="container mx-auto px-8 py-12">
             <div className="max-w-2xl mx-auto space-y-6">
                 {/* Profile Card */}
                 <Card>

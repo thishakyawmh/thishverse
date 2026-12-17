@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default function ContactPage() {
     return (
-        <div className="container mx-auto px-6 md:px-8 py-12">
+        <div className="container mx-auto px-8 py-12">
             <div className="max-w-4xl mx-auto">
                 {/* Header.. */}
                 <div className="text-center mb-12">

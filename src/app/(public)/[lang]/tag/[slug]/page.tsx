@@ -88,7 +88,7 @@ export default async function TagPage({ params }: TagPageProps) {
     const posts = await getPostsByTag(tag.id, lang)
 
     return (
-        <div className="container mx-auto px-6 md:px-8 py-8 sm:py-12">
+        <div className="container mx-auto px-8 py-8 sm:py-12">
             <div className="mb-10">
                 <p className="text-muted-foreground mb-2">Posts tagged</p>
                 <h1 className="text-3xl md:text-4xl font-bold">#{tag.name}</h1>
