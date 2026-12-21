@@ -12,13 +12,6 @@ interface GoogleCredentialResponse {
     select_by?: string
 }
 
-interface PromptMomentNotification {
-    isNotDisplayed: () => boolean
-    isSkippedMoment: () => boolean
-    getNotDisplayedReason: () => string
-    getSkippedReason: () => string
-}
-
 interface GoogleIdConfiguration {
     client_id: string
     callback: (response: GoogleCredentialResponse) => void
@@ -35,7 +28,7 @@ declare global {
             accounts?: {
                 id?: {
                     initialize: (config: GoogleIdConfiguration) => void
-                    prompt: (momentListener?: (notification: PromptMomentNotification) => void) => void
+                    prompt: () => void
                     cancel: () => void
                 }
             }
@@ -77,9 +70,9 @@ export function GoogleOneTap() {
         // Avoid prompting on "/" which immediately redirects to "/en"
         if (pathname === "/") return
 
-        // Cancel any active One Tap prompt once authenticated
+        // Reset prompt guard once authenticated without calling .cancel(),
+        // as calling cancel() mid-FedCM triggers GIS AbortError logs.
         if (user) {
-            window.google?.accounts?.id?.cancel()
             hasPromptedThisPageLoad = false
             return
         }
@@ -136,13 +129,7 @@ export function GoogleOneTap() {
                     },
                 })
 
-                window.google.accounts.id.prompt((notification) => {
-                    if (notification.isNotDisplayed()) {
-                        console.debug("Google One Tap not displayed:", notification.getNotDisplayedReason())
-                    } else if (notification.isSkippedMoment()) {
-                        console.debug("Google One Tap skipped:", notification.getSkippedReason())
-                    }
-                })
+                window.google.accounts.id.prompt()
             } catch (err) {
                 console.debug("Google One Tap initialization skipped:", err)
             }

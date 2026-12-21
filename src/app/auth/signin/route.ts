@@ -13,8 +13,8 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url)
     const next = sanitizeNextPath(searchParams.get('next'))
 
-    const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
-    const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET
+    const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim()
+    const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim()
 
     // Use direct Google OAuth -> Supabase signInWithIdToken so Google displays
     // ThishVerse (www.thishverse.com) instead of *.supabase.co on the consent screen.

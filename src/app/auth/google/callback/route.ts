@@ -56,8 +56,8 @@ export async function GET(request: NextRequest) {
         return redirectWithError(origin, 'oauth_state_mismatch')
     }
 
-    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
-    const clientSecret = process.env.GOOGLE_CLIENT_SECRET
+    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim()
+    const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim()
 
     if (!clientId || !clientSecret) {
         return redirectWithError(origin, 'google_oauth_not_configured_on_server')
