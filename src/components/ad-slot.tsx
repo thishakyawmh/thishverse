@@ -35,7 +35,7 @@ export function AdSlot({
 }: AdSlotProps) {
   const adsEnabled = process.env.NEXT_PUBLIC_ADS_ENABLED === "true"
   const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID
-  const isPushed = useRef(false)
+  const insRef = useRef<HTMLModElement | null>(null)
 
   // Height / layout constraints to avoid Cumulative Layout Shift (CLS)
   const slotStyles: Record<string, string> = {
@@ -46,13 +46,15 @@ export function AdSlot({
   }
 
   useEffect(() => {
-    // Only push when AdSense script is enabled, configured, and hasn't been pushed yet
-    if (!adsEnabled || !clientId || !adSlotId || isPushed.current) return
+    // Only push in production when AdSense is enabled, configured, and this <ins> hasn't been pushed
+    if (process.env.NODE_ENV === "development" || !adsEnabled || !clientId || !adSlotId) return
+    const el = insRef.current
+    if (!el || el.dataset.adPushed === "true" || el.getAttribute("data-adsbygoogle-status")) return
 
     try {
       if (typeof window !== "undefined") {
-        (window.adsbygoogle = window.adsbygoogle || []).push({})
-        isPushed.current = true
+        el.dataset.adPushed = "true"
+        ;(window.adsbygoogle = window.adsbygoogle || []).push({})
       }
     } catch (err) {
       console.debug("AdSense push error (adblocker or duplicate call):", err)
@@ -110,6 +112,7 @@ export function AdSlot({
       aria-label="Advertisement"
     >
       <ins
+        ref={insRef}
         className="adsbygoogle"
         style={{ display: "block", width: "100%" }}
         data-ad-client={clientId}

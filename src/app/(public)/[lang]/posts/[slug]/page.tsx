@@ -239,9 +239,9 @@ export default async function PostPage({ params }: PostPageProps) {
                     Back to all posts
                 </Link>
 
-                <div className="w-full max-w-5xl">
+                <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_300px] gap-8 lg:gap-12 items-start">
                     {/* Main Content */}
-                    <div className="w-full">
+                    <div className="w-full max-w-4xl">
                         {/* Header */}
                         <header className="mb-6 sm:mb-8">
                             {/* Categories */}
@@ -258,13 +258,13 @@ export default async function PostPage({ params }: PostPageProps) {
                             )}
 
                             {/* Title */}
-                            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4 wrap-break-word">
+                            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.625rem] font-bold tracking-tight mb-3 sm:mb-4 wrap-break-word">
                                 {post.title}
                             </h1>
 
                             {/* Excerpt */}
                             {post.excerpt && (
-                                <p className="text-sm sm:text-base md:text-lg text-muted-foreground/80 mb-4 sm:mb-6 font-medium leading-relaxed">
+                                <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-4 sm:mb-6 font-medium leading-relaxed">
                                     {post.excerpt}
                                 </p>
                             )}
@@ -304,26 +304,38 @@ export default async function PostPage({ params }: PostPageProps) {
 
                         {/* Cover Image */}
                         {post.cover_image_url && (
-                            <div className="relative aspect-video mb-8 rounded-xl overflow-hidden">
+                            <div className="relative aspect-video w-full mb-8 rounded-xl overflow-hidden">
                                 <Image
                                     src={transformGoogleDriveUrl(post.cover_image_url)}
                                     alt={post.title}
                                     fill
                                     className="object-cover"
                                     priority
-                                    sizes="(max-width: 768px) 100vw, 720px"
+                                    sizes="(max-width: 1024px) 100vw, 896px"
                                 />
                             </div>
                         )}
 
                         {/* Top Ad Unit */}
-                        <AdSlot slot="below-title" lang={lang} />
+                        <AdSlot
+                            key={`${post.id}-below-title`}
+                            slot="below-title"
+                            adSlotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_BELOW_TITLE ?? "1647874454"}
+                            format="auto"
+                            lang={lang}
+                        />
 
                         {/* Content */}
                         <MarkdownRenderer content={post.content} />
 
                         {/* End of Article Ad Unit */}
-                        <AdSlot slot="end-article" lang={lang} />
+                        <AdSlot
+                            key={`${post.id}-end-article`}
+                            slot="end-article"
+                            adSlotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_END_ARTICLE ?? "1344622124"}
+                            format="auto"
+                            lang={lang}
+                        />
 
                         {/* Tags */}
                         {post.tags && post.tags.length > 0 && (
@@ -360,22 +372,26 @@ export default async function PostPage({ params }: PostPageProps) {
                                 <CommentsWrapper postId={post.id} />
                             </Suspense>
                         </div>
-
-
-
-                        {/* Related Posts */}
-                        {relatedPosts.length > 0 && (
-                            <section className="mt-8 sm:mt-12">
-                                <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Related Articles</h2>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
-                                    {relatedPosts.map((relatedPost) => (
-                                        <PostCard key={relatedPost.id} post={relatedPost} lang={lang} />
-                                    ))}
-                                </div>
-                            </section>
-                        )}
                     </div>
+
+                    {/* Reserved right-side space for future sidebar ads */}
+                    <aside
+                        className="hidden lg:block lg:sticky lg:top-24 min-h-[600px]"
+                        aria-label="Sidebar"
+                    />
                 </div>
+
+                {/* Related Posts */}
+                {relatedPosts.length > 0 && (
+                    <section className="mt-10 sm:mt-14 pt-8 border-t">
+                        <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Related Articles</h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                            {relatedPosts.map((relatedPost) => (
+                                <PostCard key={relatedPost.id} post={relatedPost} lang={lang} />
+                            ))}
+                        </div>
+                    </section>
+                )}
             </article>
 
 
