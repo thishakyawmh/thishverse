@@ -35,10 +35,10 @@ function AuthErrorContent() {
                 <div className="mb-6 text-left text-sm text-muted-foreground space-y-2 bg-muted/50 rounded-lg p-4">
                     <p className="font-semibold text-foreground">Common fixes:</p>
                     <ul className="list-disc list-inside space-y-1">
-                        <li>Check Supabase Google Provider is enabled</li>
-                        <li>Verify redirect URI in Google Console matches Supabase&apos;s</li>
-                        <li>Make sure Site URL is set to <code className="text-xs">http://localhost:3000</code></li>
-                        <li>Add your email as a Test User in Google Console</li>
+                        <li>Check Supabase Google Provider is enabled with your Google Client ID</li>
+                        <li>Verify <code className="text-xs">GOOGLE_CLIENT_SECRET</code> is set on the server</li>
+                        <li>Ensure <code className="text-xs">/auth/google/callback</code> is in Authorised redirect URIs in Google Console</li>
+                        <li>Add your email as a Test User if the OAuth app is in Testing mode</li>
                     </ul>
                 </div>
 

@@ -12,6 +12,8 @@ const googleSans = Google_Sans({
   variable: "--font-google-sans",
   subsets: ["latin", "sinhala"],
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
 });
 
 export const metadata: Metadata = {
