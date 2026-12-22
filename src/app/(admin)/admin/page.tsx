@@ -123,31 +123,36 @@ export default async function AdminDashboard() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="h-64 flex items-end justify-between gap-2">
+                        <div className="h-64 flex items-end justify-between gap-2 sm:gap-4 pt-6">
                             {analytics.length > 0 ? (
-                                analytics.map((day: { date: string; views: number; likes: number; comments: number }, index: number) => {
+                                (() => {
                                     const maxViews = Math.max(...analytics.map((d: { views: number }) => d.views), 1)
-                                    const height = (day.views / maxViews) * 100
+                                    return analytics.map((day: { date: string; views: number; likes: number; comments: number }, index: number) => {
+                                        const heightPercent = day.views > 0 ? Math.max((day.views / maxViews) * 100, 8) : 4
 
-                                    return (
-                                        <div key={index} className="flex-1 flex flex-col items-center gap-2">
-                                            <div className="w-full flex flex-col items-center">
-                                                <div
-                                                    className="w-full max-w-8 bg-primary/20 rounded-t-sm relative overflow-hidden"
-                                                    style={{ height: `${Math.max(height, 4)}%` }}
-                                                >
-                                                    <div
-                                                        className="absolute bottom-0 w-full bg-primary rounded-t-sm transition-all"
-                                                        style={{ height: `${(day.views / maxViews) * 100}%` }}
-                                                    />
+                                        return (
+                                            <div key={index} className="h-full flex-1 flex flex-col items-center gap-2">
+                                                <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-end gap-1.5">
+                                                    <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
+                                                        {formatNumber(day.views)}
+                                                    </span>
+                                                    <div className="w-full max-w-10 flex-1 min-h-0 rounded-t-md bg-muted/30 flex items-end overflow-hidden">
+                                                        <div
+                                                            className={`w-full min-h-[4px] rounded-t-md transition-all duration-300 ${
+                                                                day.views > 0 ? "bg-primary" : "bg-primary/25"
+                                                            }`}
+                                                            style={{ height: `${heightPercent}%` }}
+                                                            title={`${day.date}: ${day.views} views`}
+                                                        />
+                                                    </div>
                                                 </div>
+                                                <span className="text-xs text-muted-foreground shrink-0">
+                                                    {new Date(`${day.date}T00:00:00Z`).toLocaleDateString('en', { weekday: 'short', timeZone: 'UTC' })}
+                                                </span>
                                             </div>
-                                            <span className="text-xs text-muted-foreground">
-                                                {new Date(day.date).toLocaleDateString('en', { weekday: 'short' })}
-                                            </span>
-                                        </div>
-                                    )
-                                })
+                                        )
+                                    })
+                                })()
                             ) : (
                                 <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                                     No data available

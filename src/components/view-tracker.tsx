@@ -2,7 +2,6 @@
 
 import { useEffect } from "react"
 import { v4 as uuidv4 } from "uuid"
-import { supabase } from "@/lib/supabase/client"
 
 const VISITOR_ID_KEY = "visitor_id"
 
@@ -26,16 +25,18 @@ interface ViewTrackerProps {
 export function ViewTracker({ postId }: ViewTrackerProps) {
     useEffect(() => {
         const recordView = async () => {
-            if (!supabase) return
             const visitorId = getVisitorId()
             if (!visitorId) return
 
             try {
-                // Use shared supabase singleton
-                await supabase.rpc("record_post_view", {
-                    p_post_id: postId,
-                    p_visitor_id: visitorId,
+                const res = await fetch("/api/views", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ postId, visitorId }),
                 })
+                if (!res.ok) {
+                    console.error("Failed to record view:", res.status)
+                }
             } catch (error) {
                 console.error("Failed to record view:", error)
             }
