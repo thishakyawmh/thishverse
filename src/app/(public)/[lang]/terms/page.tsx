@@ -42,9 +42,9 @@ export default function TermsPage() {
 
                 <h2>2. Description of Service</h2>
                 <p>
-                    ThishVerse is a technology blog platform that provides articles, tutorials,
-                    and insights about technology topics. Users can read content, create accounts,
-                    like posts, and leave comments.
+                    ThishVerse is a bilingual publication and blog platform covering technology, science,
+                    business, history, culture, health, and world affairs. Users can read content,
+                    create accounts, like posts, and leave comments.
                 </p>
 
                 <h2>3. User Accounts</h2>

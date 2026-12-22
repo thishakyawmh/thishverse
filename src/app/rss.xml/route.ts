@@ -4,7 +4,7 @@ import { getSiteUrl } from "@/lib/site-url"
 export async function GET() {
   const baseUrl = getSiteUrl()
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "ThishVerse"
-  const siteDescription = process.env.NEXT_PUBLIC_SITE_DESCRIPTION || "Technology stories, explained clearly."
+  const siteDescription = process.env.NEXT_PUBLIC_SITE_DESCRIPTION || "Stories, deep dives, and clear explainers across technology, science, business, culture, and more."
 
   const supabase = await createClient()
 

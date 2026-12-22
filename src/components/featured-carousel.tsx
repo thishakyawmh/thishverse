@@ -2,12 +2,8 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { useState, useEffect, useCallback } from "react"
-import useEmblaCarousel from "embla-carousel-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { ArrowRight } from "lucide-react"
+import { useState, useEffect, useCallback, useRef } from "react"
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { cn, transformGoogleDriveUrl } from "@/lib/utils"
 import type { Post } from "@/lib/types"
 
@@ -16,184 +12,245 @@ interface FeaturedCarouselProps {
     lang: string
 }
 
+/**
+ * Returns the shortest signed circular offset from `selectedIndex` to `index`
+ * so flanking cards wrap symmetrically around the active center card.
+ */
+function getCircularOffset(index: number, selectedIndex: number, total: number): number {
+    let offset = index - selectedIndex
+    if (total > 2) {
+        if (offset > total / 2) offset -= total
+        if (offset < -total / 2) offset += total
+    }
+    return offset
+}
+
+/** Maps a circular deck offset to its layered 3D position, scale, and visibility classes. */
+function getDeckLayerClasses(offset: number): string {
+    switch (offset) {
+        case 0:
+            return "z-30 translate-x-0 scale-100 opacity-100"
+        case -1:
+            return "z-20 -translate-x-[11%] sm:-translate-x-[16%] scale-[0.88] sm:scale-[0.86] opacity-95 cursor-pointer"
+        case 1:
+            return "z-20 translate-x-[11%] sm:translate-x-[16%] scale-[0.88] sm:scale-[0.86] opacity-95 cursor-pointer"
+        case -2:
+            return "z-10 -translate-x-[20%] sm:-translate-x-[30%] scale-[0.76] sm:scale-[0.73] opacity-0 sm:opacity-85 pointer-events-none sm:pointer-events-auto cursor-pointer"
+        case 2:
+            return "z-10 translate-x-[20%] sm:translate-x-[30%] scale-[0.76] sm:scale-[0.73] opacity-0 sm:opacity-85 pointer-events-none sm:pointer-events-auto cursor-pointer"
+        default:
+            return "z-0 translate-x-0 scale-75 opacity-0 pointer-events-none"
+    }
+}
+
 export function FeaturedCarousel({ posts, lang }: FeaturedCarouselProps) {
-    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
     const [selectedIndex, setSelectedIndex] = useState(0)
     const [isHovered, setIsHovered] = useState(false)
+    const touchStartX = useRef<number | null>(null)
+
+    const total = posts?.length || 0
+    const safeIndex = total > 0 ? selectedIndex % total : 0
 
     const scrollPrev = useCallback(() => {
-        if (emblaApi) emblaApi.scrollPrev()
-    }, [emblaApi])
+        if (total <= 1) return
+        setSelectedIndex((prev) => (prev - 1 + total) % total)
+    }, [total])
 
     const scrollNext = useCallback(() => {
-        if (emblaApi) emblaApi.scrollNext()
-    }, [emblaApi])
+        if (total <= 1) return
+        setSelectedIndex((prev) => (prev + 1) % total)
+    }, [total])
 
-    const scrollTo = useCallback((index: number) => {
-        if (emblaApi) emblaApi.scrollTo(index)
-    }, [emblaApi])
-
-    // Update selected index on scroll
-    useEffect(() => {
-        if (!emblaApi) return
-        
-        const onSelect = () => {
-            setSelectedIndex(emblaApi.selectedScrollSnap())
-        }
-        
-        emblaApi.on("select", onSelect)
-        return () => {
-            emblaApi.off("select", onSelect)
-        }
-    }, [emblaApi])
+    const scrollTo = useCallback(
+        (index: number) => {
+            if (total <= 1) return
+            setSelectedIndex(((index % total) + total) % total)
+        },
+        [total]
+    )
 
     // Autoplay logic (pauses on hover)
     useEffect(() => {
-        if (!emblaApi || posts.length <= 1 || isHovered) return
+        if (total <= 1 || isHovered) return
 
         const interval = setInterval(() => {
-            emblaApi.scrollNext()
-        }, 5500) // 5.5 seconds slide timer
+            setSelectedIndex((prev) => (prev + 1) % total)
+        }, 5500)
 
         return () => clearInterval(interval)
-    }, [emblaApi, posts.length, isHovered])
+    }, [total, isHovered])
 
-    if (!posts || posts.length === 0) {
+    if (!posts || total === 0) {
         return (
-            <div className="relative aspect-video bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border">
+            <div className="relative aspect-video max-w-[780px] mx-auto bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border">
                 <p className="text-muted-foreground font-semibold text-sm">No featured content yet</p>
             </div>
         )
     }
 
-    // Single post layout (no carousel functionality needed)
-    if (posts.length === 1) {
-        const post = posts[0]
-        return renderPostCard(post, lang, false)
+    const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+        touchStartX.current = e.changedTouches[0]?.clientX ?? null
+    }
+
+    const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+        if (touchStartX.current === null || total <= 1) return
+        const endX = e.changedTouches[0]?.clientX ?? touchStartX.current
+        const deltaX = endX - touchStartX.current
+        touchStartX.current = null
+
+        if (Math.abs(deltaX) < 40) return
+        if (deltaX < 0) {
+            scrollNext()
+        } else {
+            scrollPrev()
+        }
+    }
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+        if (e.key === "ArrowLeft") {
+            e.preventDefault()
+            scrollPrev()
+        } else if (e.key === "ArrowRight") {
+            e.preventDefault()
+            scrollNext()
+        }
     }
 
     return (
-        <div 
-            className="relative group/carousel w-full"
+        <div
+            className="relative w-full select-none focus:outline-none"
+            tabIndex={total > 1 ? 0 : undefined}
+            aria-roledescription="carousel"
+            aria-label="Featured stories"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onKeyDown={handleKeyDown}
         >
-            {/* Viewport */}
-            <div className="overflow-hidden rounded-3xl" ref={emblaRef}>
-                <div className="flex">
-                    {posts.map((post) => (
-                        <div key={post.id} className="relative flex-[0_0_100%] min-w-0">
-                            {renderPostCard(post, lang, true)}
-                        </div>
-                    ))}
+            {/* Layered Coverflow Deck Stage */}
+            <div className="relative w-full py-4 sm:py-6 overflow-x-clip overflow-y-visible">
+                <div
+                    className={cn(
+                        "relative mx-auto aspect-video",
+                        total === 1 ? "w-full max-w-[780px]" : "w-[82%] sm:w-[74%] max-w-[780px]"
+                    )}
+                >
+                    {posts.map((post, index) => {
+                        const offset = getCircularOffset(index, safeIndex, total)
+                        const isActive = offset === 0
+                        const postHref = `/${lang}/posts/${encodeURIComponent(post.slug)}`
+
+                        return (
+                            <div
+                                key={post.id}
+                                onClick={!isActive ? () => scrollTo(index) : undefined}
+                                className={cn(
+                                    "absolute inset-0 rounded-2xl overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center",
+                                    isActive
+                                        ? "shadow-[0_18px_40px_-14px_rgba(0,0,0,0.28)] dark:shadow-[0_22px_50px_-12px_rgba(0,0,0,0.65)] ring-1 ring-black/10 dark:ring-white/15"
+                                        : "shadow-[0_10px_25px_-10px_rgba(0,0,0,0.2)] dark:shadow-lg ring-1 ring-black/10 dark:ring-white/10 hover:brightness-105",
+                                    getDeckLayerClasses(offset)
+                                )}
+                                aria-hidden={!isActive}
+                            >
+                                {isActive ? (
+                                    <Link
+                                        href={postHref}
+                                        className="group/active relative block h-full w-full"
+                                    >
+                                        <CoverMedia post={post} isActive />
+                                        <span className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-background/90 dark:bg-black/75 backdrop-blur-md border border-border/70 dark:border-white/15 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-foreground shadow-lg group-hover/active:bg-primary group-hover/active:text-primary-foreground group-hover/active:border-primary transition-all duration-200">
+                                            Read Story
+                                            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/active:translate-x-1" />
+                                        </span>
+                                    </Link>
+                                ) : (
+                                    <div className="relative h-full w-full">
+                                        <CoverMedia post={post} isActive={false} />
+                                        {/* Subtle recession veil so the front card clearly pops */}
+                                        <div className="absolute inset-0 bg-black/30 dark:bg-black/50 transition-opacity duration-500" />
+                                    </div>
+                                )}
+                            </div>
+                        )
+                    })}
+
+                    {/* Previous / Next Navigation Arrows */}
+                    {total > 1 && (
+                        <>
+                            <button
+                                type="button"
+                                onClick={scrollPrev}
+                                aria-label="Previous featured story"
+                                className="absolute -left-4 sm:-left-5 top-1/2 -translate-y-1/2 z-40 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-background/90 backdrop-blur-md border border-border/80 shadow-lg flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 cursor-pointer"
+                            >
+                                <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={scrollNext}
+                                aria-label="Next featured story"
+                                className="absolute -right-4 sm:-right-5 top-1/2 -translate-y-1/2 z-40 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-background/90 backdrop-blur-md border border-border/80 shadow-lg flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 cursor-pointer"
+                            >
+                                <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                            </button>
+                        </>
+                    )}
                 </div>
             </div>
 
-
-
             {/* Dots Indicator */}
-            <div className="flex justify-center gap-2 mt-6">
-                {posts.map((_, index) => (
-                    <button
-                        key={index}
-                        className={cn(
-                            "h-2.5 rounded-full transition-all duration-350",
-                            index === selectedIndex
-                                ? "bg-primary w-6"
-                                : "bg-muted-foreground/30 hover:bg-muted-foreground/50 w-2.5"
-                        )}
-                        onClick={() => scrollTo(index)}
-                        aria-label={`Go to slide ${index + 1}`}
-                    />
-                ))}
-            </div>
+            {total > 1 && (
+                <div className="flex justify-center gap-2 mt-5 sm:mt-6">
+                    {posts.map((post, index) => (
+                        <button
+                            key={post.id}
+                            type="button"
+                            className={cn(
+                                "h-2 rounded-full transition-all duration-350 cursor-pointer",
+                                index === safeIndex
+                                    ? "bg-primary w-6"
+                                    : "bg-muted-foreground/30 hover:bg-muted-foreground/50 w-2"
+                            )}
+                            onClick={() => scrollTo(index)}
+                            aria-label={`Go to slide ${index + 1}`}
+                            aria-current={index === safeIndex ? "true" : undefined}
+                        />
+                    ))}
+                </div>
+            )}
         </div>
     )
 }
 
-// Reusable card renderer matching Option 2
-function renderPostCard(post: Post, lang: string, hasCarousel: boolean) {
+function CoverMedia({ post, isActive }: { post: Post; isActive: boolean }) {
+    if (post.cover_image_url) {
+        return (
+            <Image
+                src={transformGoogleDriveUrl(post.cover_image_url)}
+                alt={post.title}
+                fill
+                sizes="(max-width: 768px) 85vw, 780px"
+                className={cn(
+                    "object-cover transition-transform duration-700",
+                    isActive && "group-hover/active:scale-[1.02]"
+                )}
+                priority={isActive}
+            />
+        )
+    }
+
     return (
-        <div className={cn(
-            "relative overflow-hidden border border-border/50 bg-linear-to-br from-card via-card to-primary/5 shadow-xs hover:shadow-md transition-all duration-300 group/hero h-full",
-            hasCarousel ? "rounded-3xl p-6 sm:p-8 lg:p-10 mx-1" : "rounded-3xl p-6 sm:p-8 lg:p-10"
-        )}>
-            {/* Ambient Glow behind image on hover */}
-            <div className="absolute top-1/2 right-0 -translate-y-1/2 w-72 h-72 bg-primary/10 rounded-full blur-3xl opacity-0 group-hover/hero:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-                {/* Left Side: Typography */}
-                <div className="lg:col-span-6 flex flex-col items-start order-2 lg:order-1">
-                    {/* Category & Badge */}
-                    <div className="flex items-center gap-2 mb-4">
-                        {post.categories?.[0] && (
-                            <span className="category-badge">
-                                {post.categories[0].name}
-                            </span>
-                        )}
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-muted px-2 py-0.5 rounded-sm">
-                            Spotlight
-                        </span>
-                    </div>
-                    
-                    {/* Title */}
-                    <Link href={`/${lang}/posts/${post.slug}`}>
-                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight mb-4 text-foreground group-hover/hero:text-primary transition-colors duration-300 leading-tight">
-                            {post.title}
-                        </h2>
-                    </Link>
-                    
-                    {/* Excerpt */}
-                    <p className="text-muted-foreground/90 text-sm sm:text-base leading-relaxed mb-8 line-clamp-3 sm:line-clamp-4">
-                        {post.excerpt}
-                    </p>
-                    
-                    {/* Meta Row & CTA */}
-                    <div className="flex items-center justify-between w-full gap-2 pt-6 border-t border-border/50">
-                        {post.author && (
-                            <div className="flex items-center gap-3 min-w-0">
-                                <Avatar className="h-10 w-10 ring-2 ring-primary/20 shrink-0">
-                                    <AvatarImage src={post.author.avatar_url || ""} />
-                                    <AvatarFallback>{post.author.full_name?.charAt(0) || "A"}</AvatarFallback>
-                                </Avatar>
-                                <div className="flex flex-col min-w-0">
-                                    <span className="text-sm font-semibold text-foreground truncate">
-                                        {post.author.full_name}
-                                    </span>
-                                    <span className="text-xs text-muted-foreground truncate">
-                                        {new Date(post.published_at || post.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
-                                    </span>
-                                </div>
-                            </div>
-                        )}
-                        
-                        <Button asChild className="btn-gradient shadow-xs hover:shadow-md hover:scale-102 transition-all duration-200 px-5 py-2.5 rounded-full text-xs font-semibold shrink-0">
-                            <Link href={`/${lang}/posts/${post.slug}`} className="inline-flex items-center gap-2 group/btn">
-                                Read 
-                                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                            </Link>
-                        </Button>
-                    </div>
-                </div>
-
-                {/* Right Side: Cover Image */}
-                <div className="lg:col-span-6 order-1 lg:order-2">
-                    <Link href={`/${lang}/posts/${post.slug}`} className="block relative aspect-video w-full overflow-hidden rounded-2xl border border-border/80 shadow-md group-hover/hero:shadow-xl group-hover/hero:border-primary/20 transition-all duration-500 bg-muted/20">
-                        {post.cover_image_url ? (
-                            <Image
-                                src={transformGoogleDriveUrl(post.cover_image_url)}
-                                alt={post.title}
-                                fill
-                                sizes="(max-width: 1024px) 100vw, 55vw"
-                                className="object-cover transition-transform duration-700 group-hover/hero:scale-103"
-                                priority
-                            />
-                        ) : (
-                            <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-purple-500/15 to-accent/20" />
-                        )}
-                    </Link>
-                </div>
-            </div>
+        <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-card to-purple-500/20 flex flex-col items-center justify-center p-6 text-center">
+            {post.categories?.[0] && (
+                <span className="category-badge mb-3">
+                    {post.categories[0].name}
+                </span>
+            )}
+            <h3 className="text-lg sm:text-2xl font-bold text-foreground line-clamp-2 max-w-lg">
+                {post.title}
+            </h3>
         </div>
     )
 }

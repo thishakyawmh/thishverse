@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     default: "ThishVerse - Decoding the Unknown",
     template: "%s | ThishVerse",
   },
-  description: "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech — Global & Sri Lankan editions.",
-  keywords: ["technology", "programming", "tutorials", "tech news", "software development", "AI", "web development", "sri lanka tech"],
+  description: "Explore deep dives, explainers, and untold stories across technology, science, business, history, psychology, and culture — Global & Sri Lankan editions.",
+  keywords: ["ThishVerse", "technology", "AI", "science", "business", "finance", "psychology", "history", "culture", "explainers", "Sri Lanka"],
   authors: [{ name: "ThishVerse" }],
   creator: "ThishVerse",
   openGraph: {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     url: getSiteUrl(),
     siteName: "ThishVerse",
     title: "ThishVerse - Decoding the Unknown",
-    description: "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech.",
+    description: "Explore deep dives, explainers, and untold stories across technology, science, business, history, psychology, and culture.",
     images: [
       {
         url: "/images/logo.png",

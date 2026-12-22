@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
     return {
         title: "About",
-        description: "Learn more about ThishVerse — your gateway to the universe of technology in English and Sinhala.",
+        description: "Learn more about ThishVerse — decoding ideas across technology, science, business, history, and culture in English and Sinhala.",
         alternates: {
             canonical: path,
             languages: {
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         },
         openGraph: {
             title: "About | ThishVerse",
-            description: "Learn more about ThishVerse — your gateway to the universe of technology in English and Sinhala.",
+            description: "Learn more about ThishVerse — decoding ideas across technology, science, business, history, and culture in English and Sinhala.",
             url: path,
             locale: currentLang === "si" ? "si_LK" : "en_US",
         },
@@ -34,7 +34,7 @@ const values = [
     {
         icon: Lightbulb,
         title: "Clarity First",
-        description: "We believe complex technology concepts can be explained simply without losing accuracy.",
+        description: "We believe complex ideas in any field can be explained simply without losing depth or accuracy.",
     },
     {
         icon: Globe,
@@ -48,8 +48,8 @@ const values = [
     },
     {
         icon: Heart,
-        title: "Passion for Tech",
-        description: "We're genuinely excited about technology and its potential to improve lives.",
+        title: "Curiosity Driven",
+        description: "We explore ideas across disciplines with genuine curiosity and turn dense subjects into clear stories.",
     },
 ]
 
@@ -86,10 +86,10 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                     <CardContent className="p-10 bg-card/50 backdrop-blur-sm">
                         <h2 className="text-2xl font-black mb-4 tracking-tight uppercase">Our Mission</h2>
                         <p className="text-muted-foreground text-lg leading-relaxed font-medium">
-                            ThishVerse was founded with a simple mission: to make technology accessible to everyone,
-                            everywhere. We believe that understanding technology shouldn&apos;t require a computer science degree.
-                            Our team crafts content in both English and Sinhala, bridging the gap between global tech
-                            and the Sri Lankan community.
+                            ThishVerse was founded with a simple mission: to decode complex ideas and make deep knowledge
+                            accessible to everyone, everywhere. From artificial intelligence and space exploration to
+                            economics, history, psychology, and film breakdowns, our team crafts content in both English
+                            and Sinhala — bridging global perspectives with the Sri Lankan community.
                         </p>
                     </CardContent>
                 </Card>
@@ -106,7 +106,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                                 </div>
                             </div>
                             <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                                In-depth articles, tutorials, and industry analysis for the worldwide tech community.
+                                Deep dives, clear explainers, and analytical stories across diverse fields for a curious worldwide audience.
                             </p>
                         </CardContent>
                     </Card>
@@ -120,7 +120,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                                 </div>
                             </div>
                             <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                                Technology guides and tutorials in Sinhala, designed for the local Sri Lankan tech community.
+                                Thoughtful guides, explainers, and stories in Sinhala, crafted for the Sri Lankan community.
                             </p>
                         </CardContent>
                     </Card>
@@ -151,12 +151,14 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                     <h2 className="text-2xl font-black mb-8 uppercase tracking-tight">What We Cover</h2>
                     <div className="prose dark:prose-invert max-w-none">
                         <ul className="grid sm:grid-cols-2 gap-y-4 gap-x-8 list-none p-0 text-muted-foreground font-medium">
-                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Technology News</strong></li>
-                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Programming Tutorials</strong></li>
-                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>AI & Machine Learning</strong></li>
-                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Web Development</strong></li>
-                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Gadget Reviews</strong></li>
-                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Industry Analysis</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Technology &amp; AI</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Science &amp; Space</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Business &amp; Finance</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Mind &amp; Productivity</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>History &amp; Mysteries</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Media &amp; Culture</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>Health &amp; Wellness</strong></li>
+                            <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> <strong>World &amp; Society</strong></li>
                         </ul>
                     </div>
                 </div>

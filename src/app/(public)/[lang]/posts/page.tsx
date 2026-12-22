@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
     return {
         title: "All Posts",
-        description: "Browse all technology articles, tutorials, and insights on ThishVerse.",
+        description: "Browse deeply researched articles, explainers, and stories across technology, science, business, history, and culture on ThishVerse.",
         alternates: {
             canonical: path,
             languages: {
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         },
         openGraph: {
             title: "All Posts | ThishVerse",
-            description: "Browse all technology articles, tutorials, and insights on ThishVerse.",
+            description: "Browse deeply researched articles, explainers, and stories across technology, science, business, history, and culture on ThishVerse.",
             url: path,
             locale: currentLang === "si" ? "si_LK" : "en_US",
         },
@@ -163,7 +163,7 @@ export default async function PostsPage({ searchParams, params }: PostsPageProps
                 </h1>
                 <div className="flex items-center gap-2">
                     <p className="text-muted-foreground">
-                        Discover technology insights, tutorials, and stories
+                        Discover stories, deep dives, and clear explainers across every topic
                     </p>
                     <span className={`lang-badge text-[10px] whitespace-nowrap shrink-0 ${lang === "en" ? "lang-badge-en" : "lang-badge-si"}`}>
                         {langConfig.name}

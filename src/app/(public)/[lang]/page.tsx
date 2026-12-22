@@ -7,7 +7,18 @@ import { PostCard } from "@/components/post-card"
 import { FeaturedCarousel } from "@/components/featured-carousel"
 import { createClient } from "@/lib/supabase/client"
 import { getLanguageConfig, type Language } from "@/lib/language"
-import { ArrowRight, Sparkles, TrendingUp, Zap, BookOpen, Globe } from "lucide-react"
+import { ArrowRight, Sparkles, TrendingUp, Zap, BookOpen, Globe, Cpu, Atom, Brain, Compass, Film, HeartPulse, type LucideIcon } from "lucide-react"
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+    technology: Cpu,
+    science: Atom,
+    business: TrendingUp,
+    "mind-productivity": Brain,
+    "history-mysteries": Compass,
+    "media-culture": Film,
+    "health-wellness": HeartPulse,
+    "world-society": Globe,
+}
 import { transformGoogleDriveUrl } from "@/lib/utils"
 import type { Metadata } from "next"
 
@@ -20,8 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         ? "ThishVerse - Decoding the Unknown (Sri Lankan Edition)"
         : "ThishVerse - Decoding the Unknown"
     const description = isSriLankan
-        ? "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech — Sri Lankan edition."
-        : "Discover technology stories, tutorials, and insights. Your gateway to the universe of tech — Global edition."
+        ? "Explore deep dives, explainers, and stories across technology, science, business, history, psychology, and culture — Sri Lankan edition."
+        : "Explore deep dives, explainers, and stories across technology, science, business, history, psychology, and culture — Global edition."
     const path = `/${lang}`
 
     return {
@@ -172,10 +183,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                             </h1>
 
                             <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mb-8 leading-relaxed font-normal">
-                                {isSriLankan
-                                    ? "Unlocking the best tech secrets for Sri Lanka."
-                                    : "Discovering the hidden corners of modern technology."
-                                }
+                                Exploring the world beyond the obvious.
                             </p>
 
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-4 w-full sm:w-fit">
@@ -257,6 +265,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                         {categories.map((category) => {
                             const count = typeof category.post_count === "number" ? category.post_count : (category.post_count?.[0]?.count || 0)
                             const displayCount = count < 10 ? `0${count}` : count
+                            const CategoryIcon = CATEGORY_ICONS[category.slug] || BookOpen
                             return (
                                 <Link
                                     key={category.id}
@@ -265,7 +274,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                 >
                                     <div className="flex flex-col h-full justify-between relative z-10">
                                         <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-250">
-                                            <BookOpen className="h-5 w-5 text-primary group-hover:text-primary-foreground" />
+                                            <CategoryIcon className="h-5 w-5 text-primary group-hover:text-primary-foreground" />
                                         </div>
                                         <div className="mt-4">
                                             <h3 className="text-sm sm:text-base font-bold tracking-tight">{category.name}</h3>
@@ -292,7 +301,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                                 Latest <span className="gradient-text">Updates</span>
                             </h2>
                             <p className="text-muted-foreground mt-2 text-sm sm:text-base max-w-lg">
-                                Fresh stories, deep dives, and tutorials straight from the universe of tech.
+                                Fresh stories, deep dives, and clear explainers across everything worth knowing.
                             </p>
                         </div>
                         <Button asChild variant="outline" className="rounded-lg px-4 py-2 text-xs font-semibold border-border shadow-none">

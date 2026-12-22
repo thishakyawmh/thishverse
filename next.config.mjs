@@ -23,6 +23,12 @@ const nextConfig = {
                 destination: "https://www.thishverse.com/:path",
                 permanent: true,
             },
+            {
+                // Redirect consolidated legacy tech categories to the unified Technology & AI category
+                source: "/:lang(en|si)/category/:slug(cloud-computing|cybersecurity|devops|gadgets|networking|programming|tech-news|web-development)",
+                destination: "/:lang/category/technology",
+                permanent: true,
+            },
         ]
     },
 }

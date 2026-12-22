@@ -18,7 +18,7 @@ import { formatDate, getReadingTime, getSlugCandidates, transformGoogleDriveUrl 
 import { getAbsoluteUrl } from "@/lib/site-url"
 import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
-import type { Comment, Profile } from "@/lib/types"
+import type { Category, Comment, Post, Profile } from "@/lib/types"
 
 export const revalidate = 3600 // Revalidate at most once per hour
 
@@ -95,25 +95,63 @@ async function getComments(postId: string) {
     return (data || []) as (Comment & { user: Profile })[]
 }
 
-async function getRelatedPosts(postId: string, lang: string) {
+async function getRelatedPosts(postId: string, lang: string, categoryIds: string[] = []) {
     const supabase = createClient()
-
-    const { data } = await supabase
-        .from("posts")
-        .select(`
+    const selectClause = `
       *,
       categories:post_categories(category:categories(*))
-    `)
+    `
+    type RawRelatedPost = Omit<Post, "categories"> & {
+        categories?: { category: Category | null }[] | null
+    }
+    const mapCategories = (rows: RawRelatedPost[]): Array<Post & { categories: Category[] }> =>
+        rows.map((post) => ({
+            ...post,
+            categories: (post.categories || [])
+                .map((pc) => pc.category)
+                .filter((cat): cat is Category => Boolean(cat)),
+        }))
+
+    let sameCategoryPosts: RawRelatedPost[] = []
+
+    if (categoryIds.length > 0) {
+        const { data: matchingLinks } = await supabase
+            .from("post_categories")
+            .select("post_id")
+            .in("category_id", categoryIds)
+            .neq("post_id", postId)
+
+        const candidateIds = Array.from(new Set((matchingLinks || []).map((row) => row.post_id)))
+
+        if (candidateIds.length > 0) {
+            const { data } = await supabase
+                .from("posts")
+                .select(selectClause)
+                .eq("status", "published")
+                .eq("language", lang)
+                .in("id", candidateIds)
+                .order("published_at", { ascending: false })
+                .limit(3)
+
+            sameCategoryPosts = (data as RawRelatedPost[] | null) || []
+        }
+    }
+
+    if (sameCategoryPosts.length >= 3) {
+        return mapCategories(sameCategoryPosts)
+    }
+
+    const excludedIds = [postId, ...sameCategoryPosts.map((p) => p.id)]
+    const { data: fallbackData } = await supabase
+        .from("posts")
+        .select(selectClause)
         .eq("status", "published")
         .eq("language", lang)
-        .neq("id", postId)
+        .not("id", "in", `(${excludedIds.join(",")})`)
         .order("published_at", { ascending: false })
-        .limit(3)
+        .limit(3 - sameCategoryPosts.length)
 
-    return (data || []).map(post => ({
-        ...post,
-        categories: post.categories?.map((pc: { category: unknown }) => pc.category) || [],
-    }))
+    return mapCategories([...sameCategoryPosts, ...((fallbackData as RawRelatedPost[] | null) || [])])
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
@@ -189,7 +227,10 @@ export default async function PostPage({ params }: PostPageProps) {
     }
 
     const readingTime = getReadingTime(post.content)
-    const relatedPosts = await getRelatedPosts(post.id, lang)
+    const categoryIds = (post.categories || [])
+        .map((cat: { id?: string } | null) => cat?.id)
+        .filter((id: string | undefined): id is string => Boolean(id))
+    const relatedPosts = await getRelatedPosts(post.id, lang, categoryIds)
 
     // Structured data for SEO
     const postLang = post.language || lang || "en"
