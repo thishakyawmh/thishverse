@@ -1,6 +1,8 @@
 import { createHash, timingSafeEqual } from "node:crypto"
 import { NextResponse } from "next/server"
 import { AiPublishingError } from "@/lib/ai-publishing"
+import { verifyOAuthAccessToken } from "@/lib/mcp-oauth"
+import { getSiteUrl } from "@/lib/site-url"
 
 function sha256Buffer(value: string): Buffer {
     return createHash("sha256").update(value, "utf8").digest()
@@ -22,8 +24,8 @@ function extractToken(request: Request): string | null {
 }
 
 /**
- * Verifies the private THISHVERSE_AI_API_KEY bearer token using constant-time digest comparison.
- * Returns null when authorized, or a NextResponse error when unconfigured or unauthorized.
+ * Verifies either the static THISHVERSE_AI_API_KEY bearer token or a signed MCP OAuth access token.
+ * Includes RFC 9728 WWW-Authenticate discovery headers on 401 responses for ChatGPT OAuth discovery.
  */
 export function authenticateAiRequest(request: Request): NextResponse | null {
     const expectedKey = process.env.THISHVERSE_AI_API_KEY?.trim()
@@ -34,19 +36,27 @@ export function authenticateAiRequest(request: Request): NextResponse | null {
         )
     }
 
+    const wwwAuthHeader = `Bearer resource_metadata="${getSiteUrl()}/.well-known/oauth-protected-resource"`
     const providedKey = extractToken(request)
     if (!providedKey) {
         return NextResponse.json(
-            { error: "Unauthorized. Provide Authorization: Bearer <THISHVERSE_AI_API_KEY>." },
-            { status: 401 }
+            { error: "Unauthorized. Provide Authorization: Bearer token." },
+            { status: 401, headers: { "WWW-Authenticate": wwwAuthHeader } }
         )
+    }
+
+    if (verifyOAuthAccessToken(providedKey)) {
+        return null
     }
 
     const expectedHash = sha256Buffer(expectedKey)
     const providedHash = sha256Buffer(providedKey)
 
     if (!timingSafeEqual(expectedHash, providedHash)) {
-        return NextResponse.json({ error: "Unauthorized. Invalid API key." }, { status: 401 })
+        return NextResponse.json(
+            { error: "Unauthorized. Invalid or expired token." },
+            { status: 401, headers: { "WWW-Authenticate": wwwAuthHeader } }
+        )
     }
 
     return null

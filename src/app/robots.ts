@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next"
 import { getSiteUrl } from "@/lib/site-url"
 
-const PRIVATE_PATHS = ["/admin/", "/auth/", "/api/"]
+const PRIVATE_PATHS = ["/admin/", "/auth/", "/api/", "/mcp/"]
 
 // Explicitly permit major search and Generative AI retrieval/citation bots on public content
 const CRAWLER_USER_AGENTS = [
