@@ -6,7 +6,7 @@ import { AuthProvider } from "@/components/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
-import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
+import { getAbsoluteUrl, getMetadataBase, getSiteUrl } from "@/lib/site-url";
 
 const googleSans = Google_Sans({
   variable: "--font-google-sans",
@@ -76,9 +76,71 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteUrl = getSiteUrl();
+  const siteGraphJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: "ThishVerse",
+        url: siteUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: getAbsoluteUrl("/images/logo.png"),
+        },
+        email: "info@thishverse.com",
+        sameAs: ["https://www.threads.net/@thishverse"],
+        knowsAbout: [
+          "Technology & AI",
+          "Science & Space",
+          "Business & Finance",
+          "Mind & Productivity",
+          "History & Mysteries",
+          "Media & Culture",
+          "Health & Wellness",
+          "World & Society",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: "ThishVerse",
+        description:
+          "Explore deep dives, explainers, and untold stories across technology, science, business, history, psychology, and culture.",
+        inLanguage: ["en", "si-LK"],
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${siteUrl}/en/posts?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="ThishVerse RSS Feed"
+          href="/rss.xml"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="ThishVerse LLMs Index"
+          href="/llms.txt"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphJsonLd) }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

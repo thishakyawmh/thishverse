@@ -15,7 +15,7 @@ import { ImageCarousel } from "@/components/image-carousel"
 import { AdSlot } from "@/components/ad-slot"
 import { createClient } from "@/lib/supabase/client"
 import { formatDate, getReadingTime, getSlugCandidates, transformGoogleDriveUrl } from "@/lib/utils"
-import { getAbsoluteUrl } from "@/lib/site-url"
+import { getAbsoluteUrl, getSiteUrl } from "@/lib/site-url"
 import { Eye, Clock, Calendar, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
 import type { Category, Comment, Post, Profile } from "@/lib/types"
@@ -72,8 +72,8 @@ async function getPost(slug: string, lang?: string) {
 
     return {
         ...post,
-        categories: post.categories?.map((pc: { category: unknown }) => pc.category) || [],
-        tags: post.tags?.map((pt: { tag: unknown }) => pt.tag) || [],
+        categories: (post.categories?.map((pc: { category: unknown }) => pc.category) || []).filter(Boolean),
+        tags: (post.tags?.map((pt: { tag: unknown }) => pt.tag) || []).filter(Boolean),
         view_count: stats?.view_count || 0,
         like_count: stats?.like_count || 0,
     }
@@ -164,6 +164,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
     const postLang = post.language || lang || "en"
     const canonicalPath = `/${postLang}/posts/${encodeURIComponent(post.slug)}`
+    const categoryNames = (post.categories || [])
+        .map((c: { name?: string } | null) => c?.name)
+        .filter((name: string | undefined): name is string => Boolean(name))
+    const tagNames = (post.tags || [])
+        .map((t: { name?: string } | null) => t?.name)
+        .filter((name: string | undefined): name is string => Boolean(name))
+    const keywordList = Array.from(new Set([...categoryNames, ...tagNames]))
     const rawImage = post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined
     const images = rawImage
         ? [
@@ -179,6 +186,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     return {
         title: post.title,
         description: post.excerpt || "",
+        ...(keywordList.length > 0 ? { keywords: keywordList } : {}),
         alternates: {
             canonical: canonicalPath,
         },
@@ -190,6 +198,8 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
             publishedTime: post.published_at || undefined,
             modifiedTime: post.updated_at || undefined,
             authors: post.author?.full_name ? [post.author.full_name] : undefined,
+            ...(categoryNames[0] ? { section: categoryNames[0] } : {}),
+            ...(tagNames.length > 0 ? { tags: tagNames } : {}),
             images,
             locale: postLang === "si" ? "si_LK" : "en_US",
         },
@@ -232,34 +242,84 @@ export default async function PostPage({ params }: PostPageProps) {
         .filter((id: string | undefined): id is string => Boolean(id))
     const relatedPosts = await getRelatedPosts(post.id, lang, categoryIds)
 
-    // Structured data for SEO
+    // Structured data for SEO & GEO (BlogPosting + BreadcrumbList)
     const postLang = post.language || lang || "en"
     const postUrl = getAbsoluteUrl(`/${postLang}/posts/${encodeURIComponent(post.slug)}`)
+    const primaryCategory = (post.categories?.[0] as { name?: string; slug?: string } | undefined) || null
+    const articleKeywords = Array.from(
+        new Set([
+            ...(post.categories || []).map((c: { name?: string }) => c?.name).filter(Boolean),
+            ...(post.tags || []).map((t: { name?: string }) => t?.name).filter(Boolean),
+        ])
+    )
+    const wordCount = post.content ? post.content.trim().split(/\s+/).filter(Boolean).length : 0
+
     const structuredData = {
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": postUrl,
-        },
-        headline: post.title,
-        description: post.excerpt,
-        image: post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined,
-        inLanguage: postLang === "si" ? "si-LK" : "en",
-        datePublished: post.published_at,
-        dateModified: post.updated_at,
-        author: {
-            "@type": "Person",
-            name: post.author?.full_name || "ThishVerse",
-        },
-        publisher: {
-            "@type": "Organization",
-            name: "ThishVerse",
-            logo: {
-                "@type": "ImageObject",
-                url: getAbsoluteUrl("/images/logo.png"),
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": `${postUrl}#article`,
+                mainEntityOfPage: {
+                    "@type": "WebPage",
+                    "@id": postUrl,
+                },
+                url: postUrl,
+                headline: post.title,
+                description: post.excerpt,
+                image: post.cover_image_url ? transformGoogleDriveUrl(post.cover_image_url) : undefined,
+                inLanguage: postLang === "si" ? "si-LK" : "en",
+                ...(primaryCategory?.name ? { articleSection: primaryCategory.name } : {}),
+                ...(articleKeywords.length > 0 ? { keywords: articleKeywords.join(", ") } : {}),
+                ...(wordCount > 0 ? { wordCount } : {}),
+                isAccessibleForFree: true,
+                datePublished: post.published_at,
+                dateModified: post.updated_at,
+                author: {
+                    "@type": "Person",
+                    name: post.author?.full_name || "ThishVerse",
+                },
+                publisher: {
+                    "@type": "Organization",
+                    "@id": `${getSiteUrl()}/#organization`,
+                    name: "ThishVerse",
+                    logo: {
+                        "@type": "ImageObject",
+                        url: getAbsoluteUrl("/images/logo.png"),
+                    },
+                },
             },
-        },
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: getAbsoluteUrl(`/${postLang}`),
+                    },
+                    primaryCategory?.slug && primaryCategory?.name
+                        ? {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: primaryCategory.name,
+                            item: getAbsoluteUrl(`/${postLang}/category/${primaryCategory.slug}`),
+                        }
+                        : {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: "All Posts",
+                            item: getAbsoluteUrl(`/${postLang}/posts`),
+                        },
+                    {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: post.title,
+                        item: postUrl,
+                    },
+                ],
+            },
+        ],
     }
 
     return (
